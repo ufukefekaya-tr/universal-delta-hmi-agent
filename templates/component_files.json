@@ -156,7 +156,7 @@
         },
         {
           "path": "docs/SUPPORT_MATRIX.md",
-          "sha256": "25dd30d83b67f73e3983eed7c972f5477b2790d120a220dcce385228dce39aa0"
+          "sha256": "81ffcbe7d0d3624a6f4992736e967ea749a88c124a165d1dba8f742185d4086b"
         },
         {
           "path": "docs/WORKFLOW.md",
@@ -1612,7 +1612,7 @@
         },
         {
           "path": "src/universal_hmi/mcp_server.py",
-          "sha256": "001de42b4a24880f94495d179355d5766ae6a3fcbe57aa3bdc69cd82d47c6d5d"
+          "sha256": "d74fb11d77d394a90d8bfad57a1d9a7e70da953975117998d0b1f2a05b646881"
         },
         {
           "path": "src/universal_hmi/model.py",
@@ -1620,7 +1620,7 @@
         },
         {
           "path": "src/universal_hmi/native/__init__.py",
-          "sha256": "86f7a9c7aa86146fd57bbb4d8931d609a2de043505f4c731b0cd6662b69976e4"
+          "sha256": "33beb6dc50cfa1d7e76ea26de09f667311488efd93cdd87256b1762d2ce457d2"
         },
         {
           "path": "src/universal_hmi/native/address_contract.py",
@@ -1628,7 +1628,7 @@
         },
         {
           "path": "src/universal_hmi/native/codec.py",
-          "sha256": "efd83897989120f021ee600ca6c8ee1aa0458ffebc2fef880bcdcba91ee2f8b3"
+          "sha256": "55662a20a28e58c505e8be74a8eae3295c3b6067b4bcf5ae44e325ccf5962476"
         },
         {
           "path": "src/universal_hmi/native/diascreen_address.py",
@@ -1696,11 +1696,11 @@
         },
         {
           "path": "src/universal_hmi/native/records.py",
-          "sha256": "ddf823d3f87f197a45001d3a6a6a2f4422afb5c6ef03029ece5dae72ccd1d787"
+          "sha256": "04b17ecb9261d8b91f1b762b01578d8d71aaa7f0793f3a30696d7917c5757a29"
         },
         {
           "path": "src/universal_hmi/native/resources.py",
-          "sha256": "f3c0a1f9178ef8636ec97205e432020c70d24857faa902f614ee64d64b15c2d7"
+          "sha256": "5711cbc1bb23c9bcf5eca1f821b29631a5bd50a93f2508b31de6ff4ff825a29a"
         },
         {
           "path": "src/universal_hmi/native/storage_conversion.py",
@@ -1720,7 +1720,7 @@
         },
         {
           "path": "src/universal_hmi/service.py",
-          "sha256": "df14054533fc819ae42e281dd6a3d6ce406a8c97e6c820283aacb4055c92bc86"
+          "sha256": "a2a41afeeec4c8b01476d22af81c0bf5eb2e7198866876947cdc9226d9d3a9b7"
         },
         {
           "path": "src/universal_hmi/validation.py",
@@ -1905,6 +1905,10 @@
         {
           "path": "tests/test_service.py",
           "sha256": "6e4630b2f4abd2089364670d92c3b1d03c89bd7d8be69b24bb7825f58cd8fccb"
+        },
+        {
+          "path": "tests/test_source_copy.py",
+          "sha256": "0ab0762feb73dc0d2d386f5198ccc99c3b67dfcebb5b62c9c97d6bd83fd7d781"
         },
         {
           "path": "tests/test_stdio.py",

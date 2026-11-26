@@ -49,8 +49,8 @@ class Record:
     def set_value(self, value, force=False):
         if self.value == value and not force:
             return
-        if self.kind == "inline_binary":
-            raise HmiError("NATIVE_OPAQUE_FIELD", "Opaque inline binary fields are read-only", field=self.key)
+        if self.kind in {"inline_binary", "opaque_blob"}:
+            raise HmiError("NATIVE_OPAQUE_FIELD", "Opaque binary fields are read-only", field=self.key)
         self.value = value
         self.raw = self.key.encode("ascii") + b"=" + value + b"\r\n"
         if self.blob is not None:
@@ -69,6 +69,8 @@ class Record:
             raise HmiError("NATIVE_TEXT", "Native UTF-16 text is malformed", field=self.key) from exc
 
     def set_text(self, text):
+        if self.kind == "opaque_blob":
+            raise HmiError("NATIVE_OPAQUE_FIELD", "Opaque binary fields are read-only", field=self.key)
         if not isinstance(text, str) or "\0" in text:
             raise HmiError("INVALID_TEXT", "Text must be a string without embedded NUL")
         if self.kind == "wide" and self.text() == text:
@@ -188,6 +190,8 @@ class Document:
                 count, kind = unsigned(value, key), "macro"
             elif key in {"SysKeyPwd", "HmiID", "AppCommentMulti", "FTPPwdLen"}:
                 count, kind = unsigned(value, key), "blob"
+            elif current.name == "Application" and key == "CustomerLogoSize":
+                count, kind = unsigned(value, key), "opaque_blob"
             elif key == "CustomerPalette":
                 count, kind = unsigned(value, key) * 4, "blob"
             elif key == "PointLen":

@@ -1,5 +1,7 @@
 # Destek matrisi
 
+**0.2.2 DOP-B dosya desteği.** Okuyucu, doğrulanmış DOPSoft işareti ve gövde uzunluğuna sahip doğrudan gzip DPS biçimini de açar. Application logo verisi bayt uzunluğuyla okunur ve opak olarak korunur. Gözlemlenen DeviceTable sırası ile alarm kayıtları okunabilir. Ayrıştırılamayan kaynak bölümleri bayt olarak korunur. `save_as` çağrısında `source_copy=true` yeni bir hedefe kaynakla aynı baytları kaydeder ve ayrıştırmayı doğrular. Düzenlenmiş aday kaydı mevcut kaynak, adres, davranış ve onay sözleşmelerini kullanır. Testler `test_source_copy.py` dosyasındadır.
+
 **0.2.0 headless yolu:** [Tek görev başlangıç yetkisi, workflow/goals ve teslim sınırı](HEADLESS_RELEASE.md). Etkileşimli insan onayı kuralları legacy akışta korunur; headless işte güvenilen başlatıcı policy’si ve exact bağımsız teknik/sıralı estetik incelemeler uygulanır. İş girdisi kendine yetki veremez. Önceki V1/two-family/vendor/panel goals açık kalır.
 
 

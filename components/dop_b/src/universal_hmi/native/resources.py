@@ -113,7 +113,7 @@ def _record(data, start, line, pos, section):
     return Record(data[start:pos], key, value, blob, kind), pos
 
 
-def _suffix_boundary(suffix):
+def _suffix_boundary(suffix, *, allow_early_device_table=False):
     """Walk calibrated frames to END; no content search inside opaque blobs.
 
     The lengths, not the contents of a picture, tag block, database or XML,
@@ -123,6 +123,7 @@ def _suffix_boundary(suffix):
         return {"complete": True, "sections": [], "record_count": 0}
     pos = records = 0
     current = None
+    current_rank = -1
     seen, sections = set(), []
     while pos < len(suffix):
         start = pos
@@ -147,8 +148,13 @@ def _suffix_boundary(suffix):
             if name == "SysMessage" and not special:
                 return {"complete": False, "sections": sections, "record_count": records,
                         "unsupported": "SysMessage header framing"}
-            if current and _SUFFIX_ORDER[name] <= _SUFFIX_ORDER[current]:
+            rank = _SUFFIX_ORDER[name]
+            if allow_early_device_table and name == "DeviceTable" and current == "SysMessage":
+                # Observed thumbnail-less DOPSoft places DeviceTable before visual assets.
+                rank = (_SUFFIX_ORDER["SysMessage"] + _SUFFIX_ORDER["Picture"]) / 2
+            if rank <= current_rank:
                 raise HmiError("RESOURCE_ORDER", "Following resource section is out of order", section=name)
+            current_rank = rank
             seen.add(name)
             sections.append(name)
             current = name
@@ -290,7 +296,7 @@ class ResourceTables:
     suffix: bytes
 
     @classmethod
-    def parse(cls, tail):
+    def parse(cls, tail, *, allow_early_device_table=False):
         if not isinstance(tail, bytes) or len(tail) > MAX_PAYLOAD:
             raise HmiError("RESOURCE_LIMIT", "Resource tail must be bounded bytes")
         pos = records = 0
@@ -306,7 +312,7 @@ class ResourceTables:
                 name = header[1].decode("ascii") if header else "SysMessage"
                 if alarm is not None and name in _LATER:
                     suffix = tail[start:]
-                    _suffix_boundary(suffix)
+                    _suffix_boundary(suffix, allow_early_device_table=allow_early_device_table)
                     return cls(tail, tail[:alarm_start], alarm, suffix)
                 if name not in _ORDER:
                     raise HmiError("UNSUPPORTED_RESOURCE_SECTION", "Unknown section precedes the Alarm boundary", section=name)
@@ -333,7 +339,7 @@ class ResourceTables:
     def bytes(self):
         return self.prefix + self.alarm.bytes() + self.suffix
 
-    def inspect(self):
+    def inspect(self, *, allow_early_device_table=False):
         controlled = {"Version", "AlarmCount", "ContinueAddr"}
         controlled.update(r.key for r in self.alarm.records if r.key and _ENABLE.fullmatch(r.key))
         self.alarm.check_unique(controlled)
@@ -372,7 +378,7 @@ class ResourceTables:
             declared, actual = counts.get(identity), triggers.get(identity, {})
             if identity not in indexes or declared is None or len(actual) != declared or any(i < 1 or i > declared for i in actual) or any(parts != {"Operator", "Min", "Max"} for parts in actual.values()):
                 raise HmiError("RESOURCE_TRIGGER_COUNT", "Declared trigger count differs from complete serialized triggers", index=identity)
-        suffix = _suffix_boundary(self.suffix)
+        suffix = _suffix_boundary(self.suffix, allow_early_device_table=allow_early_device_table)
         return {"owner": "GLOBAL_ALARM", "semantic_qualification": "UNVERIFIED",
                 "alarm_sha256": _sha(self.alarm.bytes()), "tail_sha256": _sha(self.bytes()),
                 "prefix_sha256": _sha(self.prefix), "suffix_sha256": _sha(self.suffix),

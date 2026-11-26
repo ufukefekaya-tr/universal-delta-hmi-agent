@@ -3287,10 +3287,26 @@ class FileService:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
 
-    def save_as(self, session_id, output_path):
+    def save_as(self, session_id, output_path, *, source_copy=False):
         session = self._session(session_id)
         with session["lock"]:
             self._fresh(session)
+            if source_copy:
+                source = session["source_bytes"]
+                if source is None:
+                    raise HmiError("SOURCE_REQUIRED", "Open a native source before saving a source copy")
+                self._save_destination(session, output_path)
+
+                def verify(data):
+                    native = NativeAdapter(data, session["profile"]["family"])
+                    if native.document.bytes() != native.envelope.body:
+                        raise HmiError("SAVE_INTEGRITY", "Round-tripped source records differ from the original body")
+                    self._fresh(session)
+
+                receipt = self._write_new(output_path, source, verify)
+                return receipt | {"purpose": "UNCHANGED_SOURCE_COPY", "source_sha256": session["source_sha256"],
+                                  "byte_equal": True, "vendor": "NOT_RUN", "physical": "NOT_RUN", "native_visual": "NOT_RUN"}
+
             applied = session["applied"]
             if applied is None:
                 raise HmiError("NOT_APPLIED", "Apply an approved plan first")
@@ -3298,11 +3314,7 @@ class FileService:
             self._approval(session, plan, applied['approval_path'])
             if session.get('calibration') is not None and session['calibration']['mode'] == 'existing_edit':
                 self._edit_assets(plan['design'])
-            destination = self._path(output_path)
-            if destination == session["source"]:
-                raise HmiError("SOURCE_OVERWRITE", "Source overwrite is unavailable")
-            if destination.suffix.lower() != (".dpa" if session["profile"]["family"] == "delta_diascreen" else ".dps"):
-                raise HmiError("OUTPUT_FORMAT", "Output extension must match the selected adapter")
+            destination = self._save_destination(session, output_path)
             if output_path in applied["saved"]:
                 receipt = applied["saved"][output_path]
                 if destination.exists() and byte_hash(destination.read_bytes()) == receipt["sha256"]:
@@ -3337,6 +3349,15 @@ class FileService:
             receipt.update(vendor="NOT_RUN", physical="NOT_RUN", native_visual="NOT_RUN")
             applied["saved"][output_path] = receipt
             return copy.deepcopy(receipt)
+
+    def _save_destination(self, session, output_path):
+        destination = self._path(output_path)
+        if destination == session["source"]:
+            raise HmiError("SOURCE_OVERWRITE", "Source overwrite is unavailable")
+        extension = ".dpa" if session["profile"]["family"] == "delta_diascreen" else ".dps"
+        if destination.suffix.lower() != extension:
+            raise HmiError("OUTPUT_FORMAT", "Output extension must match the selected adapter")
+        return destination
 
     def diff(self, session_id):
         session = self._session(session_id)

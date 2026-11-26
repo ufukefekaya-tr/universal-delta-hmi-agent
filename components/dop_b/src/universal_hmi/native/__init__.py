@@ -372,7 +372,11 @@ class NativeAdapter:
         resources = {"status": "EMPTY", "byte_count": 0, "semantic_qualification": "UNVERIFIED"}
         if tail:
             try:
-                resources = ResourceTables.parse(tail).inspect() | {"status": "GLOBAL_RESOURCE_FRAMING_PASS"}
+                early_device_table = not self.envelope.thumbnail and self.family == "delta_dopsoft2"
+                resources = ResourceTables.parse(tail, allow_early_device_table=early_device_table).inspect(
+                    allow_early_device_table=early_device_table)
+                resources["status"] = ("PARTIAL_RESOURCE_FRAMING" if early_device_table and not resources["suffix_parsed"]
+                                       else "GLOBAL_RESOURCE_FRAMING_PASS")
             except HmiError as exc:
                 # Unqualified/malformed global resources remain byte-preserved
                 # during ordinary read-only access and unrelated native edits.

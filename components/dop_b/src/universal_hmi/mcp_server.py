@@ -82,9 +82,9 @@ def create_server(workspace, profiles_dir, *, job_policy=None, job_state=None):
 
     @server.tool(structured_output=True)
     @tool_errors
-    def save_as(session_id: str, output_path: str) -> dict[str, Any]:
-        """Create a new candidate atomically, then reopen and cross-check it."""
-        return service.save_as(session_id, output_path)
+    def save_as(session_id: str, output_path: str, source_copy: bool = False) -> dict[str, Any]:
+        """Save an approved candidate, or explicitly copy and verify the untouched native source."""
+        return service.save_as(session_id, output_path, source_copy=source_copy)
 
     @server.tool(structured_output=True)
     @tool_errors

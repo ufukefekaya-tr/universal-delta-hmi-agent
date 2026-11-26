@@ -359,7 +359,7 @@
     },
     {
       "path": "templates/component_files.json",
-      "sha256": "ba3961691cd528452dff3a09b94835857bda0b2e037d3a2bdc224b75d1173893"
+      "sha256": "33dcf3889b031ba7d3cd557585d30f3df9f49e79f3de7d0956c64dec43761633"
     },
     {
       "path": "templates/releases.lock.json",
