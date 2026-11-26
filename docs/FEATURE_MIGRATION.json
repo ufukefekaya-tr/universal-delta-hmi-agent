@@ -1170,5 +1170,17 @@
       "test_typed_visibility.VisibilityTests.test_existing_unsupported_visibility_is_preserved_without_acceptance_credit"
     ],
     "existing_other_families": "PRESERVED_ONLY; no visibility acceptance credit"
+  },
+  "opaque_numeric_display_digits_extension": {
+    "mode": "existing_numeric_display_digits",
+    "support": "SOURCE_PINNED_SINGLE_UINT16_F0_DISPLAY_INTNUM_5",
+    "separate_authority": true,
+    "opaque_other_bytes": "PRESERVED_EXACT",
+    "closed_graph_editor": "UNCHANGED",
+    "implementation": "components/dop_b/src/universal_hmi/native/opaque_numeric.py",
+    "tests": "components/dop_b/tests/test_opaque_numeric.py",
+    "vendor": "NOT_RUN",
+    "native_pixels": "NOT_RUN",
+    "physical": "NOT_RUN"
   }
 }

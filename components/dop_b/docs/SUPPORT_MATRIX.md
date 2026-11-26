@@ -1,5 +1,7 @@
 # Destek matrisi
 
+**Kaynakla sınırlı gösterge hanesi:** Ayrı `existing_numeric_display_digits` modu, B10/4.00.07.04 kaynaklarında tek hash-sabitli, salt okunur UINT16/F0 göstergenin ordinary `IntNum` alanını 5 yapar. Ayrı kayıtlı statik authority, kaynak/nesne/şema kalibrasyonu ve exact işlem onayı gerekir. Tüm diğer gövde, prefix, thumbnail ve opak tail baytları korunur; kapalı graph editörü gevşetilmez. Adres, veri tipi, ölçek, geometri, alarm veya makro değişikliği vermez. Test: `test_opaque_numeric.py`. Yalnız offline saklanan konfigürasyon; native piksel/vendor/panel kabulü değildir.
+
 **0.2.2 DOP-B dosya desteği.** Okuyucu, doğrulanmış DOPSoft işareti ve gövde uzunluğuna sahip doğrudan gzip DPS biçimini de açar. Application logo verisi bayt uzunluğuyla okunur ve opak olarak korunur. Gözlemlenen DeviceTable sırası ile alarm kayıtları okunabilir. Ayrıştırılamayan kaynak bölümleri bayt olarak korunur. `save_as` çağrısında `source_copy=true` yeni bir hedefe kaynakla aynı baytları kaydeder ve ayrıştırmayı doğrular. Düzenlenmiş aday kaydı mevcut kaynak, adres, davranış ve onay sözleşmelerini kullanır. Testler `test_source_copy.py` dosyasındadır.
 
 **0.2.0 headless yolu:** [Tek görev başlangıç yetkisi, workflow/goals ve teslim sınırı](HEADLESS_RELEASE.md). Etkileşimli insan onayı kuralları legacy akışta korunur; headless işte güvenilen başlatıcı policy’si ve exact bağımsız teknik/sıralı estetik incelemeler uygulanır. İş girdisi kendine yetki veremez. Önceki V1/two-family/vendor/panel goals açık kalır.

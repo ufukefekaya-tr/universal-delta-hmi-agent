@@ -285,6 +285,9 @@ class FileService:
         spec = schema.get('native_candidate') if isinstance(schema, dict) else None
         if spec is None:
             return None
+        if isinstance(spec, dict) and spec.get('mode') == 'existing_numeric_display_digits':
+            from .native.opaque_numeric import load
+            return load(self, session, spec)
         if isinstance(spec, dict) and spec.get('mode') == 'diascreen_control_append':
             return self._load_diascreen_control_calibration(session, spec)
         if isinstance(spec, dict) and spec.get('mode') == 'control_generation':
@@ -1037,6 +1040,9 @@ class FileService:
         return original, document
 
     def _candidate_operations(self, session, design):
+        if session['calibration']['mode'] == 'existing_numeric_display_digits':
+            from .native.opaque_numeric import operations
+            return operations(session, design)
         if session['calibration']['mode'] == 'diascreen_bound_buttons':
             return self._diascreen_bound_intent(session, design)[1]
         if session['calibration']['mode'] == 'diascreen_control_append':
@@ -1165,6 +1171,10 @@ class FileService:
         return operations
 
     def _candidate_matches(self, session, design, candidate):
+        if session['calibration']['mode'] == 'existing_numeric_display_digits':
+            from .native.opaque_numeric import verify
+            verify(session, design, candidate)
+            return
         if session['calibration']['mode'] == 'diascreen_bound_buttons':
             _, operations = self._diascreen_bound_intent(session, design)
             self._diascreen_bound_program(session).verify(candidate, operations)
@@ -2065,6 +2075,9 @@ class FileService:
 
     def _emit(self, session, operations, design=None):
         source = NativeAdapter(session['source_bytes'], session['profile']['family'])
+        if session.get('calibration') is not None and session['calibration']['mode'] == 'existing_numeric_display_digits':
+            from .native.opaque_numeric import emit
+            return emit(session, operations)
         if session.get('calibration') is not None and session['calibration']['mode'] == 'diascreen_bound_buttons':
             return self._diascreen_bound_program(session).apply(operations)
         if session.get('calibration') is not None and session['calibration']['mode'] == 'diascreen_control_append':
@@ -3054,7 +3067,8 @@ class FileService:
         if (session['calibration']['mode']=='existing_edit'
                 and 'existing_integer_numeric' in session['profile']['native_schema']):
             return 'SOURCE_PINNED_EXISTING_WORD_NUMERIC_PRESENTATION_BACKGROUND'
-        return {'diascreen_bound_buttons':'SOURCE_BOUND_MAINTAINED_NEW_EXPLICIT_ADDRESS_STORED_ONLY',
+        return {'existing_numeric_display_digits':'SOURCE_PINNED_UINT16_F0_DISPLAY_DIGITS_ONLY',
+                'diascreen_bound_buttons':'SOURCE_BOUND_MAINTAINED_NEW_EXPLICIT_ADDRESS_STORED_ONLY',
                 'diascreen_control_append':'STORED_CONTROL_APPEND_SHARED_SOURCE_BINDINGS',
                 'control_generation':'APPEND_SOURCE_CALIBRATED_CONTROLS',
                 'existing_edit':'SOURCE_PINNED_EXISTING_PRESENTATION_BACKGROUND',

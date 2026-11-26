@@ -67,7 +67,7 @@
     },
     {
       "path": "docs/FEATURE_MIGRATION.json",
-      "sha256": "1810f11aebf9d9ffa9fd46424baa16b95d009db9680918373fb6805bc189228b"
+      "sha256": "45f2de6797261efec768c4ac293443c8e229f440996aa9b97a57c18d9ead734e"
     },
     {
       "path": "docs/GAUGE_SOURCE_PROFILE.md",
@@ -359,7 +359,7 @@
     },
     {
       "path": "templates/component_files.json",
-      "sha256": "33dcf3889b031ba7d3cd557585d30f3df9f49e79f3de7d0956c64dec43761633"
+      "sha256": "4f978557cdb44f2ff3b4a12afebf8c4b42b949faf864e19f7c0ecfc88040cae8"
     },
     {
       "path": "templates/releases.lock.json",

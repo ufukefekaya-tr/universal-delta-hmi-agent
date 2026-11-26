@@ -156,7 +156,7 @@
         },
         {
           "path": "docs/SUPPORT_MATRIX.md",
-          "sha256": "81ffcbe7d0d3624a6f4992736e967ea749a88c124a165d1dba8f742185d4086b"
+          "sha256": "53cc7105bc9258a95245a2eff87c704d0d4d434f3b143c1c4d9f7637b182df02"
         },
         {
           "path": "docs/WORKFLOW.md",
@@ -1720,7 +1720,7 @@
         },
         {
           "path": "src/universal_hmi/service.py",
-          "sha256": "a2a41afeeec4c8b01476d22af81c0bf5eb2e7198866876947cdc9226d9d3a9b7"
+          "sha256": "2fd1118942b0cc8097cd5784152a5aa4dd6955f50ce1cb87baa89bef00821b18"
         },
         {
           "path": "src/universal_hmi/validation.py",
@@ -1937,6 +1937,14 @@
         {
           "path": "tools/session_guard.py",
           "sha256": "7b3a8baedbd528aabbb3c77f69bfd1bbb8ffb5079ba726bb3597cf233dbdaaff"
+        },
+        {
+          "path": "src/universal_hmi/native/opaque_numeric.py",
+          "sha256": "930fa28095c05a7d9823062dfb65a36f0aadd4cacdf10b9e9e50ff3b5bdeba34"
+        },
+        {
+          "path": "tests/test_opaque_numeric.py",
+          "sha256": "c52091759333cd1599f82d3845bcd8a534a5392fd3f7b328e0f345e73939a745"
         }
       ]
     },
