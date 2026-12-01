@@ -1,10 +1,12 @@
+Current correction: Type7/SubType1 is State Graphic, not a text lookup. Text generation/acceptance is withdrawn; see [withdrawal contract](docs/STATE_LOOKUP.md).
+
 # Universal Delta HMI Agent
 
 Portable, file-only MCP tools for Delta HMI engineering. DOP-B/DOPSoft 2 and DOP-100/DIAScreen run in separate backend processes, Python environments, profile registries, workspaces and job state. Original code is licensed under Apache-2.0.
 
 This release integrates the existing qualified offline capabilities of two independent components. It preserves unknown native bytes, requires explicit target/source/plan contracts, and saves new candidates. It does not claim support for every model, driver or native widget. See [support](docs/SUPPORT.md) before choosing a task.
 
-Current source update: [MCP consolidation](docs/MCP_CONSOLIDATION.md), umbrella 0.4.0 and DIAScreen 0.5.1. The source backend has 83 routes; published v0.2.1 offline archives remain historical 30-tool bundles.
+Current source update: [MCP consolidation](docs/MCP_CONSOLIDATION.md), umbrella 0.4.0 and DIAScreen 0.5.2. The source backend has 83 routes; published v0.2.1 offline archives remain historical 30-tool bundles.
 
 Earlier source additions: [gauge readback/profile intake](docs/GAUGE_SOURCE_PROFILE.md)
 and [state text lookup](docs/STATE_LOOKUP.md). They remain included.

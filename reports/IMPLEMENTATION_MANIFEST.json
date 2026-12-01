@@ -19,7 +19,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1c8eb70c4d492916b18a7c1d6b9466a6eaced520e63589b1808734076d2d4cc8"
+      "sha256": "18899b80097c805305672e109c5b7be940d1e8d516375a595c1d8c9b95f11059"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "abdf8e2b2493e52e40be6f781d1b590da4e7553d3aed33f7d38b0dc7d3db6007"
+      "sha256": "2bd835631672a601e5741b036ade4d067cbc4b0db877c647c5bc16ce506089d8"
     },
     {
       "path": "SECURITY.md",
@@ -67,7 +67,7 @@
     },
     {
       "path": "docs/FEATURE_MIGRATION.json",
-      "sha256": "9dd93095dfe9aefdffb4b3864b145bfe9b4d51efb4613da54e6229d7d621115e"
+      "sha256": "9198b2885c0d5f56de6966700dc9dbd23605f26187b47048396042032a81182e"
     },
     {
       "path": "docs/GAUGE_SOURCE_PROFILE.md",
@@ -91,7 +91,7 @@
     },
     {
       "path": "docs/MCP_CONSOLIDATION.md",
-      "sha256": "c36a89edbe7e82802b95337d2f5504d2f0f9ff58947d9f666d4a2ca2da0a19e6"
+      "sha256": "8810078a794b87e47b5f85ba93e2a0b7273df9194a67f62995b60b116bb6a857"
     },
     {
       "path": "docs/NATIVE_MIGRATION.json",
@@ -114,8 +114,12 @@
       "sha256": "13ed389a3c5ddcc4c434035f5d62ef6d5e3874a77072ed585c1df604f510cd69"
     },
     {
+      "path": "docs/STATE_FILL.md",
+      "sha256": "4840506a50aea65d14e60a107a1c2d644bc95924ef4ba5f75b8e9377024ff29c"
+    },
+    {
       "path": "docs/STATE_LOOKUP.md",
-      "sha256": "ea43dbbd17fdd1c3c5d22f2ea512d18e043cdf1410a393d493d422d30c8d26dd"
+      "sha256": "80bd61024b82b139f6b48174fa91178e7692d876386514c5738b70aa46514278"
     },
     {
       "path": "docs/SUPPORT.md",
@@ -139,7 +143,7 @@
     },
     {
       "path": "goals/hmi-skill-transition.json",
-      "sha256": "331a7cabd89b809971bacd9c19bbe4b3bb75c954a3f11fc2cf4a5a52814f1986"
+      "sha256": "ada54e269801cd7f54829e132bb3a6b278e658f24d564d942fa4af435a695e34"
     },
     {
       "path": "projects/README.md",
@@ -188,6 +192,14 @@
     {
       "path": "reports/U14_REAL_BAR.json",
       "sha256": "ef20a7c022460fd0ed38651abdf2e6e40bf7d1df0529344e3a96958396c3d6d0"
+    },
+    {
+      "path": "reports/U15_TEXT_WITHDRAWAL.json",
+      "sha256": "d46a35663eb7b373a9750e705fc514e1a8def94198a9aee776252c5f4447e167"
+    },
+    {
+      "path": "reports/U16_STATE_FILL.json",
+      "sha256": "d46a35663eb7b373a9750e705fc514e1a8def94198a9aee776252c5f4447e167"
     },
     {
       "path": "reports/VERIFICATION.json",
@@ -267,7 +279,7 @@
     },
     {
       "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
-      "sha256": "4db31ec2f75c8c3009167f411526986afc964c93fc9e321b259554c625dc2068"
+      "sha256": "45f7830740713639398531f36d37757a895388209b44f37685b568afe2d64be4"
     },
     {
       "path": "reports/hmi_skill/u14/G1_REVALIDATED.json",
@@ -292,6 +304,22 @@
     {
       "path": "reports/hmi_skill/u14/METADATA_PROPOSAL_CHECK_R02.json",
       "sha256": "3bac40e7bdf0ad6d840b8b183e9b45005b95f2b5545c27c2e964b5e11525b4bf"
+    },
+    {
+      "path": "reports/hmi_skill/u15/G1_REVALIDATED.json",
+      "sha256": "1b2e06293465b9c09cf80febaa98dfb8f38a52a08f737e94b12a70540d40ce53"
+    },
+    {
+      "path": "reports/hmi_skill/u15/G2_REVALIDATED.json",
+      "sha256": "2d6d16a8f21b3bc3396aba4d8714a5f8767a223e8236d86541477a0a5ca15d25"
+    },
+    {
+      "path": "reports/hmi_skill/u15/G3_REVALIDATED.json",
+      "sha256": "472a31cf8ee3296d6dd693557273ddf6577be720602cbd59e99ec832b427ef74"
+    },
+    {
+      "path": "reports/hmi_skill/u15/G4_REVALIDATED.json",
+      "sha256": "e65bc6528c0df57cc39d125f951d7be631ce5852159f860e47b600463b315c52"
     },
     {
       "path": "reports/releases/0.2.1/IMPLEMENTATION_MANIFEST.json",
@@ -355,7 +383,7 @@
     },
     {
       "path": "skills/delta-hmi/compatibility.json",
-      "sha256": "6ce308c3a31922acdb207b71f0b0a46671e933c170207670d96d173baed32f3d"
+      "sha256": "1b4dc37c666961c735349a5809320159a9c1b653a80b945ff8d085fd2345aafa"
     },
     {
       "path": "skills/delta-hmi/references/dop-100.md",
@@ -387,11 +415,11 @@
     },
     {
       "path": "templates/component_files.json",
-      "sha256": "a4be1c4a8d3385102f9a4dfdc149026b47db38872d5a7be4418532ec7cac1d25"
+      "sha256": "e4465ec265762a7e9ba6238ea3d5d9dd9a5e41e9b28b88fd5fd79f52589615df"
     },
     {
       "path": "templates/releases.lock.json",
-      "sha256": "af2fa29985d92121841a16c056d61f4ca705d59f38b9339d7a5aa2ae0dc09d3e"
+      "sha256": "b27c509fd49f78c0873e9e4d337d220c7443d9a2b7b80ffa3cc5f14b15b012a7"
     },
     {
       "path": "tests/behavioral/tasks.json",

@@ -14,11 +14,11 @@
     "source_export_sha256": "9c05351b23114371fa065874e5aebf4ddd7c9013df4b7806d357aea409c49355"
   },
   "dop_100": {
-    "version": "0.5.1",
+    "version": "0.5.2",
     "license": "Apache-2.0",
     "source_snapshot": "components/dop_100",
-    "accepted_runtime_commit": "06bce4b059f839d54abc60e64390d41bfa26f020",
-    "extended_source_manifest_sha256": "47c9094e574a7f79c7254d6edce9062154471b30d22d9884bd2027d187730426",
+    "accepted_runtime_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450",
+    "extended_source_manifest_sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64",
     "install_method": "Build this reviewed source snapshot locally with the pinned runtime/wheelhouse; never install the historical DIA archive as current",
     "status": "OFFLINE_SOURCE_ACCEPTED_VENDOR_UNQUALIFIED",
     "historical_archive": {

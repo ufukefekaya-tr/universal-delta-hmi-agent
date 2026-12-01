@@ -1,0 +1,51 @@
+{
+  "scope": "GENERIC_SOURCE_FILE_ONLY",
+  "source_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450",
+  "engine_sha256": "72d1ea5c2f184d504db1991da6a5e0c833ddd9cf02e9cbdd1aec76b48e86bb94",
+  "component_tests": 240,
+  "skipped": 1,
+  "skip_reason": "Historical neutral symbolic-link privilege unavailable",
+  "cli_mcp": [
+    {
+      "engine_sha256": "72d1ea5c2f184d504db1991da6a5e0c833ddd9cf02e9cbdd1aec76b48e86bb94",
+      "fresh_reopen_contract": "PASS",
+      "mode": "cli",
+      "native_qualified": false,
+      "qualification_only_canonical_page_headers": 24,
+      "qualification_only_navigation_owners": 163,
+      "runtime_qualified": false,
+      "source_originals_unchanged": true,
+      "state_fill_byte_readback": "PASS_ALL7_FIELDS",
+      "status": "PASS_FILE_ONLY",
+      "type7_text_generation_rejected": true,
+      "unowned_application_auth_resources_exact": true,
+      "vendor_compile": "NOT_RUN",
+      "version": "0.5.2",
+      "wrong_approval_rejected": true
+    },
+    {
+      "engine_sha256": "72d1ea5c2f184d504db1991da6a5e0c833ddd9cf02e9cbdd1aec76b48e86bb94",
+      "fresh_reopen_contract": "PASS",
+      "mode": "mcp",
+      "native_qualified": false,
+      "qualification_only_canonical_page_headers": 24,
+      "qualification_only_navigation_owners": 163,
+      "runtime_qualified": false,
+      "source_originals_unchanged": true,
+      "state_fill_byte_readback": "PASS_ALL7_FIELDS",
+      "status": "PASS_FILE_ONLY",
+      "type7_text_generation_rejected": true,
+      "unowned_application_auth_resources_exact": true,
+      "vendor_compile": "NOT_RUN",
+      "version": "0.5.2",
+      "wrong_approval_rejected": true
+    }
+  ],
+  "type7_text": "WITHDRAWN_NOT_SUPPORTED",
+  "word_text": "UNQUALIFIED_NATIVE_TEXT_WITNESS_MISSING",
+  "state_fill": "SEVEN_EXISTING_FIELDS_OWNER_STATE_HASH_AND_BYTE_PRESERVATION",
+  "vendor_compile": "NOT_RUN",
+  "runtime_qualified": false,
+  "component_tests_executed_successfully": 239,
+  "privacy": "No private native files, paths, addresses, source identities, witnesses, accounts or assets distributed"
+}
