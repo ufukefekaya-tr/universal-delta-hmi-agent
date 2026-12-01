@@ -11,3 +11,5 @@ A genuine WORD text path needs a manufacturer-saved same-version text-capable co
 Exclusive BOOL visibility can only use an actual mutually exclusive selector contract. A fault mask with multiple simultaneous TRUE bits is not a single primary-reason selector. Missing contracts or native witnesses remain explicit gaps.
 
 Historical0.4.3–0.5.1 commits and receipts remain unchanged and scoped to their original file observations. Vendor/panel/runtime and full portable distribution acceptance remain separate.
+
+Since0.5.4 an actual saved Type2 WORD witness and a separate source-qualified file constructor are available; see [WORD_LAMP.md](WORD_LAMP.md). The vendor-visible-text acceptance remains separate. This does not restore Type7 text acceptance.

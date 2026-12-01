@@ -1311,5 +1311,27 @@
       "Combinedoperations",
       "Ambiguousbanks"
     ]
+  },
+  "word_lamp_extension": {
+    "implemented": true,
+    "headless": true,
+    "native_qualified": false,
+    "operation": "word_lamp",
+    "native_family": [
+      2,
+      1
+    ],
+    "native_format": "WORD1_UNSIGNED",
+    "contract_view": "INT1_NONNEGATIVE_ENUM",
+    "source_observed_states": 4,
+    "file_constructor_max_states": 128,
+    "manufacturer_documented_word_limit": 256,
+    "state_expansion_vendor_qualified": false,
+    "style": 3,
+    "style_fill_visibility_qualified": false,
+    "three_languages": true,
+    "source_owner_inverse": true,
+    "state_template_inverse": true,
+    "raw_audit": "GUARDED_SHAPE_AND_ENUM_VIEW; NO_PROVENANCE_OR_RUNTIME_CREDIT"
   }
 }

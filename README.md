@@ -6,10 +6,11 @@ Portable, file-only MCP tools for Delta HMI engineering. DOP-B/DOPSoft 2 and DOP
 
 This release integrates the existing qualified offline capabilities of two independent components. It preserves unknown native bytes, requires explicit target/source/plan contracts, and saves new candidates. It does not claim support for every model, driver or native widget. See [support](docs/SUPPORT.md) before choosing a task.
 
-Current source update: [MCP consolidation](docs/MCP_CONSOLIDATION.md), umbrella 0.4.0 and DIAScreen 0.5.3. The source backend has 83 routes; published v0.2.1 offline archives remain historical 30-tool bundles.
+Current source update: [MCP consolidation](docs/MCP_CONSOLIDATION.md), umbrella 0.4.0 and DIAScreen 0.5.4. The source backend has 83 routes; published v0.2.1 offline archives remain historical 30-tool bundles.
 
 Earlier source additions: [gauge readback/profile intake](docs/GAUGE_SOURCE_PROFILE.md)
-and [state text lookup](docs/STATE_LOOKUP.md). They remain included.
+and the historical [State Graphic text withdrawal](docs/STATE_LOOKUP.md).
+The current source-qualified WORD text route is described in [WORD_LAMP.md](docs/WORD_LAMP.md).
 
 ## Install
 
@@ -93,3 +94,5 @@ Apache-2.0 provides the contributor patent grant described in section 3. Third-p
 
 
 Typed numeric/dash visibility is documented in [DIAScreen visibility](components/dop_100/docs/TYPED_VISIBILITY.md). Existing source conditions and macros are preserved; validity and numeric types are checked separately.
+
+Current WORD text route: [WORD_LAMP.md](docs/WORD_LAMP.md). Genuine Type2 WORD source witness and bounded frame construction are available; Type7 text remains withdrawn and vendor rendering/runtime remain separate.

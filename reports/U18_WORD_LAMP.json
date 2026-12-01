@@ -1,0 +1,60 @@
+{
+  "scope": "SOURCE_BOUND_FILE_ONLY",
+  "source_commit": "1139692102f86f536c2aaacfdd5ba1d4438d8bb9",
+  "version": "0.5.4",
+  "runtime_engine_sha256": "258576b38f51d5d1a9373933eacd76bc43b8e210fc420519f2c3dc88a59adf62",
+  "source_observation": {
+    "family": [
+      2,
+      1
+    ],
+    "word_states": 4,
+    "native_format": "WORD1_UNSIGNED",
+    "contract_view": "INT1_NONNEGATIVE_ENUM",
+    "model": "DOP-107EV800x480",
+    "native_version": "6.6.2.48"
+  },
+  "tests": {
+    "total": 255,
+    "executed_successfully": 254,
+    "skipped": 1,
+    "skip": "Historical host symbolic-link privilege",
+    "neutral_word_methods": 9,
+    "optional_visuals": "Pinned Pillow host; neutral renderer font tests do not establish vendor glyphs",
+    "source": "components/dop_100/tests/test_word_lamp.py"
+  },
+  "fresh_cli_mcp": {
+    "status": "PASS_FILE_ONLY",
+    "constructed_states": 71,
+    "languages": 3,
+    "source_originals_unchanged": true,
+    "application_auth_and_resources": "BYTE_EXACT",
+    "header_inverse": "ALL_BUT_WIDTH_BINDING",
+    "state_inverse": "EXACT_SOURCE_TEMPLATE",
+    "negative_write_flag": true,
+    "negative_approval": true,
+    "negative_witness_drift": true,
+    "newonlysave": true,
+    "freshreopen": true,
+    "synthetic_integer_selection": "0/1/2/3/24/62/70 and return to blank0",
+    "qualification_only_input_normalization": "Private source pre-stage uses24ASCIIpage names and163navigation aliases for existing strict public guard; not a production output"
+  },
+  "style": {
+    "qualified": 3,
+    "fill_visibility_qualified": false,
+    "unsupported_word_page_preview": "STRUCTURED_WHOLE_PAGE_REFUSAL"
+  },
+  "audit": {
+    "guarded_native_shape_and_enum_view": true,
+    "manufacturer_provenance_credit": false,
+    "runtime_credit": false
+  },
+  "independent_static": "PASS",
+  "metadata": "PASS_EXACT_PROPOSAL",
+  "native_qualified": false,
+  "state_expansion_vendor_qualified": false,
+  "vendor_compile": "NOT_RUN",
+  "runtime_qualified": false,
+  "full_portable_archive": "NOT_RELEASED_G5_PENDING",
+  "privacy": "No native/customer projects, witnesses, PLC addresses, caption maps, font files or manual assets distributed"
+}

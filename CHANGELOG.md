@@ -1,5 +1,9 @@
 # DIAScreen component0.5.2
 
+## 0.5.4
+
+Add source-qualified Type2 WORD text from an immutable four-state witness and current multilingual state frames. Guard readonly nonnegative INT views, Style3, exact schemas/endpoints/dependencies and bounded explicit frame expansion; preserve Type7 withdrawal. Read back all languages and select exact integer states in synthetic previews. Vendor/runtime acceptance remains separate.
+
 ## 0.5.3
 
 Add an exact hash-bound PNG append for one existing page, preserving shared source backgrounds and every other page. Static opaque RGB PNG only; APNG/transparency and ambiguous banks refuse. Vendor/runtime qualification remains separate.

@@ -1,6 +1,6 @@
 Current correction: Type7/SubType1 is State Graphic, not a text lookup. Text generation/acceptance is withdrawn; see [withdrawal contract](STATE_LOOKUP.md).
 
-# MCP consolidation 0.4.0 / DIAScreen 0.5.3
+# MCP consolidation 0.4.0 / DIAScreen 0.5.4
 
 The umbrella exposes the unchanged DOP-B 0.2.1 file/job backend and 83 DIAScreen
 routes, plus the gateway's project-session closer. The family backends remain
@@ -60,3 +60,5 @@ Goals and each goal's ordered inner workflow are tracked in
 `goals/hmi-skill-transition.json`. Accepted source changes reopen affected gates;
 historical receipts remain available. The companion skill cannot be authored
 before the hash-bound G2 MCP acceptance gate passes.
+
+Current WORD text route: [WORD_LAMP.md](WORD_LAMP.md). Genuine Type2 WORD source witness and bounded frame construction are available; Type7 text remains withdrawn and vendor rendering/runtime remain separate.
