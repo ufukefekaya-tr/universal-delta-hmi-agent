@@ -18,6 +18,8 @@ def address(v):
 def native_type(q,e):
     t,sub=family(q,e);s=e.section
     if t in (1,2) and q.index.number(s,'MemLen',-1)==0 and q.index.number(s,'MemFmt',-1)==2:return 'BOOL'
+    if (t,sub)==(3,1):
+        return {(1,2):'UINT_OR_WORD',(2,5):'REAL'}.get((q.index.number(s,'MemLen',-1),q.index.number(s,'MemFmt',-1)),'UNQUALIFIED')
     if (t,sub) in ((5,1),(6,1),(1,7)):
         return {(1,1):'INT',(2,1):'DINT',(2,5):'REAL',(1,2):'UINT_OR_WORD',(2,2):'UDINT_OR_DWORD'}.get((q.index.number(s,'MemLen',-1),q.index.number(s,'MemFmt',-1)),'UNQUALIFIED')
     return None
@@ -79,6 +81,12 @@ def check_binding(q,e,contract,tag_address=None):
         if b is None:continue
         if tag_address is not None and b['address']!=tag_address:continue
         t=tags.get(b['address']);require(t is not None,'TAG_MISSING','Binding missing from exact typed contract')
+        if family(q,e)==(3,1):
+            from .typed_bar import owner
+            owner(q,e)
+            require(role=='read' and t['type']=='REAL' and type(t['words']) is int and t['words']==2 and t['access']=='READ_ONLY','BAR_TAG','Bar audit credit is limited to readonly REAL2')
+            require(not any(k in t for k in ('HiWordFirst','HiDwordFirst','numeric_input','enum')),'BAR_ORDER','Unobserved bar order/scale contract excluded')
+            require(field(q,s,'MinValue')=='0' and field(q,s,'MaxValue')=='100' and q.index.number(s,'MinMaxVariation',-1)==0 and q.index.number(s,'Variation',-1)==0,'BAR_RANGE','Only constant0..100 bar receives contract acceptance')
         require(typ==t['type'],'TAG_TYPE','Native IEC type differs from contract')
         if role=='write':require(t['access']!='READ_ONLY' and b['address'] not in contract.get('forbidden_writes',[]),'READ_ONLY','Write to read-only/reserved register rejected')
         if 'level' in t and role=='write':require(q.index.number(s,'Level',0)==t['level'],'TAG_LEVEL','Native field security differs')

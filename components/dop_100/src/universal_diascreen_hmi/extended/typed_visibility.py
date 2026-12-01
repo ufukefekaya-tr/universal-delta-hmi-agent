@@ -6,7 +6,7 @@ from .hmi4_inspect import address,field,family,element_hash,contract_rows,native
 
 FAMILIES={(5,1),(10,6)}
 
-def shape(q,e):
+def shape(q,e,allow_none=False):
     s=e.section
     require(family(q,e) in FAMILIES,'VISIBILITY_FAMILY','Only source readonly numeric5/1 and static10/6 visibility is qualified')
     require(field(q,s,'WriteVar') in ('','None') and all(not t.blob(q.file.payload) for sec in [s,*e.states] for t in sec.tokens if t.kind=='macro'),'VISIBILITY_OWNER','Visibility edits require readonly macro-free owners')
@@ -21,7 +21,7 @@ def shape(q,e):
     original=field(q,s,'VisibleVar');link=q.index.number(s,'VisibleLink',-1)
     local=link==1 and re.fullmatch(r'\$[0-9]+\.0',original or '')
     direct=address(original)
-    require(local or (link==2 and direct and re.fullmatch('M[0-9]+',direct['address'])),'VISIBILITY_SOURCE','Source must already use a direct/local BOOL visibility operand')
+    require(local or (link==2 and direct and re.fullmatch('M[0-9]+',direct['address'])) or (allow_none and original=='None' and link==1 and condition==1),'VISIBILITY_SOURCE','Source must already use a direct/local BOOL or explicitly witnessed unbound visibility operand')
     return condition
 
 def readback(q,e,contract):
@@ -55,3 +55,19 @@ def values(q,e,spec,contract,profile):
             witnesses.append(dict(page_id=page.page_id,element_id=q.index.number(owner.section,'nPartsID'),element_sha256=element_hash(q,owner)))
     require(witnesses,'VISIBILITY_WITNESS','Same-source direct PLC BOOL numeric visibility witness is required')
     return dict(VisibleVar='{'+spec['link']+'}'+str(spec['station'])+'@'+spec['address'],VisibleLink=2),witnesses
+
+def none_values(q,e,spec):
+    shape(q,e,allow_none=True)
+    require(isinstance(spec,dict) and set(spec)=={'page_id','element_id','element_sha256'} and all(type(spec[k]) is int and 0<=spec[k]<=65534 for k in ('page_id','element_id')),'VISIBILITY_NONE_WITNESS','Exact same-source witness selector required')
+    w=q.element(spec['page_id'],spec['element_id']);shape(q,w,allow_none=True)
+    require(element_hash(q,w)==spec['element_sha256'],'VISIBILITY_NONE_HASH','Exact unbound visibility witness owner required')
+    require(family(q,w)==family(q,e) and field(q,w.section,'VisibleVar')=='None' and q.index.number(w.section,'VisibleLink')==1 and q.index.number(w.section,'VisibleCondition')==1,'VISIBILITY_NONE_WITNESS','Same-family native None/link1/condition1 witness required')
+    return dict(VisibleVar='None',VisibleLink=1,VisibleCondition=1)
+
+def none_readback(q,e,final,fe):
+    shape(final,fe,allow_none=True)
+    owned={'VisibleVar','VisibleLink','VisibleCondition'}
+    require(all(field(final,fe.section,k)==v for k,v in {'VisibleVar':'None','VisibleLink':'1','VisibleCondition':'1'}.items()),'VISIBILITY_NONE_READBACK','Exact unbound tuple must survive native encode/reopen')
+    restored=block(final,fe.section.start,fe.end,[token_patch(final,fe.section,k,field(q,e.section,k),'restore visibility owner')for k in owned])
+    require(restored==q.file.payload[e.section.start:e.end],'VISIBILITY_NONE_PRESERVE','All bytes outside the three visibility fields must be exact')
+    return dict(status='PASS_FILE_ONLY',binding='NONE',source_native_tuple=['None',1,1],all_other_owner_bytes_exact=True,native_qualified=False,runtime_qualified=False)

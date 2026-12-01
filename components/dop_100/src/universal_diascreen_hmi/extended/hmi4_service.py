@@ -71,6 +71,10 @@ class Service(CoreService):
         r['native_transactions']['operations']+=['delete_element','state_lookup']
         r['state_lookup']=dict(role='LOOKUP_WORD16_NONNEGATIVE',encoding='DENSE_STATE_INDEX',sparse_states=False,produced_enum_separate_from_view=True,source_expectation_audit=True,source_donor=True,states=128,native_qualified=False)
         r['native_transactions']['preserved_only_families']=[[3,1]]
+        r['native_transactions']['operations']+=['bar_real']
+        r['bar_real']=dict(implemented=True,headless=True,family=[3,1],types=['REAL'],words=2,access='READ_ONLY',range='EXISTING_CONSTANT_0_TO_100',witness='IMMUTABLE_NATIVE_REAL_BAR',general_bar_writer=False,native_qualified=False,runtime_qualified=False)
+        r['native_transactions']['operations']+=['visibility_none']
+        r['visibility_none']=dict(implemented=True,headless=True,families=[[5,1],[10,6]],witness='SAME_SOURCE_SAME_FAMILY_NONE_1_1',readonly_macrofree=True,native_qualified=False,runtime_qualified=False)
         r['source_login_clone']=dict(family=[12,3],credential_writer=False,retained_source_only=True)
         r['qualification_state']='SOURCE_BOUND_FILE_TESTED_VENDOR_UNQUALIFIED'
         from .tool_support import registry
@@ -195,6 +199,11 @@ class Service(CoreService):
         sources={};held=[]
         with ExitStack() as stack:
             for op in spec.get('operations',[]):
+                if isinstance(op,dict) and op.get('op')=='bar_real':
+                    d=op.get('witness');require(isinstance(d,dict) and set(d)=={'path','source_sha256','page_id','element_id','element_sha256'},'BAR_WITNESS','Exact native witness descriptor required')
+                    name=d['path'];require(isinstance(name,str) and name and ':' not in name and '\\' not in name and not Path(name).is_absolute() and all(p not in ('','.','..')for p in name.split('/')),'BAR_WITNESS_PATH','Normalized workspace-relative witness required')
+                    hash_value(d['source_sha256']);hash_value(d['element_sha256']);require(all(type(d[k])is int and 0<=d[k]<=65534 for k in ('page_id','element_id')),'BAR_WITNESS','Bounded exact witness selectors required')
+                    data,unchanged=stack.enter_context(immutable_read(self._path(name)));require(sha(data)==d['source_sha256'],'BAR_WITNESS_HASH','Immutable native bar witness changed');sources[d['source_sha256']]=source_intake.complete_prefix(Project(data));held.append(unchanged);continue
                 if not isinstance(op,dict) or op.get('op')!='state_lookup':continue
                 d=op.get('donor');require(isinstance(d,dict) and set(d)=={'path','source_sha256','page_id','element_id','element_sha256','template_state_value'},'LOOKUP_DONOR','Exact source donor descriptor required')
                 name=d['path'];require(isinstance(name,str) and name and ':'not in name and '\\'not in name and not Path(name).is_absolute() and all(p not in ('','.','..')for p in name.split('/')),'LOOKUP_DONOR_PATH','Normalized workspace-relative donor path required')
@@ -204,6 +213,9 @@ class Service(CoreService):
             for unchanged in held:unchanged()
             return result
     def plan_native_update(self,candidate_sha256,specification,specification_sha256):
+        ops=specification.get('operations') if isinstance(specification,dict) else None
+        if isinstance(ops,list) and any(isinstance(op,dict) and op.get('op') in ('bar_real','visibility_none') for op in ops):
+            require(self.allow_write,'WRITE_DISABLED','--allow-write required for new typed bar/visibility proposals')
         self.checked(candidate_sha256,inspected=True);self.write_scope();hash_value(specification_sha256)
         require(specification_sha256==sha(canonical(specification)),'SPEC_HASH','Exact immutable specification required')
         built=self.native_build(self.current,self.current_profile,specification)

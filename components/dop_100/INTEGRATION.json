@@ -216,7 +216,7 @@
     "runtime_dependencies": [],
     "installation_required": false
   },
-  "package_version": "0.5.0",
+  "package_version": "0.5.1",
   "proposal_review": {
     "tools": [
       "preview",
@@ -282,7 +282,7 @@
     "changes_native_bytes": false,
     "changes_render_order": false
   },
-  "version": "0.5.0",
+  "version": "0.5.1",
   "optional_dependencies": {
     "visual": "Pillow==12.2.0"
   },
@@ -329,5 +329,45 @@
     "arbitrary_model_conversion": false,
     "neutral_page_limit": 128
   },
-  "deletion_boundary": "Shared closed inert indexed graph only; macros/events/opaque resources/unknown fields refuse"
+  "deletion_boundary": "Shared closed inert indexed graph only; macros/events/opaque resources/unknown fields refuse",
+  "typed_bar": {
+    "operation": "bar_real",
+    "family": [
+      3,
+      1
+    ],
+    "type": "REAL",
+    "words": 2,
+    "access": "READ_ONLY",
+    "constant_range": [
+      0,
+      100
+    ],
+    "native_witness_required": true,
+    "geometry_style_preserved": true,
+    "native_qualified": false,
+    "runtime_qualified": false
+  },
+  "visibility_none": {
+    "operation": "visibility_none",
+    "families": [
+      [
+        5,
+        1
+      ],
+      [
+        10,
+        6
+      ]
+    ],
+    "same_source_same_family_witness": true,
+    "tuple": [
+      "None",
+      1,
+      1
+    ],
+    "all_other_fields_preserved": true,
+    "native_qualified": false,
+    "runtime_qualified": false
+  }
 }

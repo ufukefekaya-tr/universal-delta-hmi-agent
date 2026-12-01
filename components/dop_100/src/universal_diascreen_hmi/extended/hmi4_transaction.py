@@ -103,6 +103,8 @@ def build(raw,profile,spec,lookup_sources=None):
           'replace_element':common|{'donor_page_id','donor_element_id','donor_sha256','retain_bindings','retain_macros','visibility'},
           'delete_element':{'op','page_id','element_id','expected_element_sha256'},
           'state_lookup':common|{'donor','binding','view'},
+          'bar_real':{'op','page_id','element_id','expected_element_sha256','witness','binding'},
+          'visibility_none':{'op','page_id','element_id','expected_element_sha256','witness'},
           'edit_page':{'op','page_id','expected_page_sha256','titles','descriptions','name','background_page_id'},
           'clone_page':{'op','page_id','expected_page_sha256','new_page_id','name','titles','retain_macros','png_base64'},
           'navigation':common|{'target_page_id','target_name'},
@@ -150,6 +152,15 @@ def build(raw,profile,spec,lookup_sources=None):
             require(contract is not None and lookup_sources is not None and op['donor']['source_sha256'] in lookup_sources,'LOOKUP_DONOR','An immutable read donor context and typed contract are required')
             new,lookup_proof=lookup_build(q,e,op,lookup_sources[op['donor']['source_sha256']],contract,profile)
             replacements[(p,i)]=new;proof.append(dict(op=kind,page_id=p,element_id=i,target_page_id=p,target_element_id=i,new_block_sha256=sha(new),lookup=lookup_proof));continue
+        if kind=='visibility_none':
+            from .typed_visibility import none_values
+            values=none_values(q,e,op.get('witness'));new=make(e,op,values);replacements[(p,i)]=new
+            proof.append(dict(op=kind,page_id=p,element_id=i,target_page_id=p,target_element_id=i,new_block_sha256=sha(new),visibility_none_witness=op['witness']));continue
+        if kind=='bar_real':
+            from .typed_bar import values as bar_values
+            values,witness=bar_values(q,e,op,contract,profile,lookup_sources or {})
+            new=make(e,op,values);replacements[(p,i)]=new
+            proof.append(dict(op=kind,page_id=p,element_id=i,target_page_id=p,target_element_id=i,new_block_sha256=sha(new),bar_witness=witness));continue
         login=family(q,e)==(12,3) and kind in ('edit_element','clone_element','move_element','replace_element')
         require(family(q,e) in SUPPORTED or login,'ELEMENT_FAMILY','Unqualified source family cannot be written')
         if kind=='delete_element':
@@ -295,6 +306,17 @@ def build(raw,profile,spec,lookup_sources=None):
             if (p.page_id,eid) in claimed:continue
             fe=final.element(p.page_id,eid);require(element_hash(q,e)==element_hash(final,fe),'UNOWNED','Unowned native element changed');unowned+=1
     for op in operations:
+        if op['op']=='visibility_none':
+            from .typed_visibility import none_readback
+            p,i=op['page_id'],op['element_id'];detail=none_readback(q,q.element(p,i),final,final.element(p,i))
+            next(x for x in proof if x.get('op')=='visibility_none' and x['page_id']==p and x['element_id']==i)['visibility_none']=detail
+            continue
+        if op['op']=='bar_real':
+            from .typed_bar import readback as bar_readback
+            p,i=op['page_id'],op['element_id']
+            detail=bar_readback(q,q.element(p,i),final,final.element(p,i),op,contract)
+            next(x for x in proof if x.get('op')=='bar_real' and x['page_id']==p and x['element_id']==i)['bar']=detail
+            continue
         if 'visibility' in op:
             from .typed_visibility import readback as visibility_readback
             vp,vi=(op['new_page_id'],op['new_element_id']) if op['op'] in ('clone_element','move_element') else (op['page_id'],op['element_id'])
