@@ -22,9 +22,11 @@ def font(name,size,bold):
     f=ImageFont.truetype(BytesIO(raw),size);return f,pin
 def color(n):return n&255,n>>8&255,n>>16&255
 def fit(q,page_id=None):
-    rows=[];fontpins={}
+    rows=[];fontpins={};ignored=[]
     for p in ([q.page(page_id)] if page_id is not None else q.pages):
         for e in p.elements:
+            if family(q,e)==(7,1):
+                ignored.append(dict(page_id=p.page_id,element_id=q.index.number(e.section,'nPartsID'),reason='STATE_GRAPHIC_TEXT_METADATA_IGNORED_BY_VENDOR'));continue
             w=q.index.number(e.section,'Width');h=q.index.number(e.section,'Height')
             for s in e.states:
                 st=state_row(q,s)
@@ -33,7 +35,7 @@ def fit(q,page_id=None):
                     f,pin=font(st['font'][n],st['size'][n],st['bold']);fontpins[st['font'][n]+':'+str(st['bold'])]=pin
                     lines=text.split('\n');width=max(f.getlength(t) for t in lines);height=len(lines)*(st['size'][n]+2)
                     rows.append(dict(page_id=p.page_id,element_id=q.index.number(e.section,'nPartsID'),state=st['value'],language=n,width=round(width,3),height=height,available=[w,h],status='PASS' if width<=w and height<=h else 'OVERFLOW'))
-    return dict(scope='Actual native text/font fields; host glyph advances, not vendor pixels',checks=len(rows),overflows=[r for r in rows if r['status']!='PASS'],fonts=fontpins,rows=rows,native_qualified=False)
+    return dict(scope='Native text/font field host metrics, not vendor pixels; State Graphic text fields excluded',checks=len(rows),overflows=[r for r in rows if r['status']!='PASS'],fonts=fontpins,rows=rows,ignored_text_metadata=ignored,native_qualified=False)
 def render(q,profile,page_id,language,values=None):
     require(Image is not None,'DEPENDENCY_UNAVAILABLE','Pinned optional Pillow is required for visuals')
     require(type(language) is int and language in (0,1,2),'LANGUAGE','Indexed native language0/1/2 required');profile_check(q,profile)
@@ -43,6 +45,8 @@ def render(q,profile,page_id,language,values=None):
     b=decode_dib(q.file.payload[frame.blob_start:frame.blob_end],q.index.number(page.section,'PictureOffset'));im=Image.frombytes('RGB',(800,480),b['rgb']);d=ImageDraw.Draw(im);issues=[]
     for e in page.elements:
         s=e.section;typ=family(q,e);adr=field(q,s,'ReadVar','None');value=values.get(adr,0)
+        if typ==(7,1):
+            issues.append(dict(code='STATE_GRAPHIC_TEXT_IGNORED',element=q.index.number(s,'nPartsID'),family=typ));continue
         visible=field(q,s,'VisibleVar','None')
         if visible not in ('','None'):
             if visible not in values:issues.append(dict(code='VISIBILITY_UNEVALUATED',element=q.index.number(s,'nPartsID'),address=visible))

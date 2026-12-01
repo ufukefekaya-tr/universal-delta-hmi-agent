@@ -30,10 +30,10 @@ def numeric(q,e):
     factor=Decimal(1) if typ=='REAL' else Decimal(10)**dots
     return dict(iec_type=typ,words=q.index.number(s,'MemLen'),native_gain=str(gain),native_offset=str(offset),decimals=dots,effective_gain=str(gain/factor),effective_offset=str(offset/factor),formula='display=(raw*gain+offset)' if typ=='REAL' else 'display=(raw*gain+offset)/10^DotNum',inverse='raw=(display*factor-offset)/gain',factor=str(factor),display_min=field(q,s,'MinValue'),display_max=field(q,s,'MaxValue'),units=[q.index.text(s,'UnitTextLen'+str(j),'').rstrip('\0') for j in range(3)],runtime_qualified=False)
 def state_row(q,s):
-    return dict(value=q.index.number(s,'Value'),text=[q.index.text(s,'wTextLen'+str(n),'').rstrip('\0') for n in range(3)],font=[field(q,s,'FontName'+str(n),'Arial') for n in range(3)],size=[q.index.number(s,'FontSize'+str(n),14) for n in range(3)],bold=q.index.number(s,'FontBold',0),alignment=q.index.number(s,'FontAlign',34),colorref={k:q.index.number(s,k) for k in ('FontColor','BgColor','FgColor') if s.one(k,optional=True)})
+    return dict(value=q.index.number(s,'Value'),state_sha256=sha(q.file.payload[s.start:s.end]),foreground_fill_colorref={k:q.index.number(s,k)for k in ('FgFillColor','FgFillEndColor',*(f'FgFillStopColor{i}'for i in range(5)))if s.one(k,optional=True)},text=[q.index.text(s,'wTextLen'+str(n),'').rstrip('\0') for n in range(3)],font=[field(q,s,'FontName'+str(n),'Arial') for n in range(3)],size=[q.index.number(s,'FontSize'+str(n),14) for n in range(3)],bold=q.index.number(s,'FontBold',0),alignment=q.index.number(s,'FontAlign',34),colorref={k:q.index.number(s,k) for k in ('FontColor','BgColor','FgColor') if s.one(k,optional=True)})
 def row(q,p,e):
     s=e.section
-    return dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),element_sha256=element_hash(q,e),native={k:field(q,s,k) for k in NATIVE_FIELDS if s.one(k,optional=True)},iec_type=native_type(q,e),numeric=numeric(q,e),states=[state_row(q,st) for st in e.states],macros=[dict(field=t.key,bytes=len(t.blob(q.file.payload)),sha256=sha(t.blob(q.file.payload))) for sec in [s,*e.states] for t in sec.tokens if t.kind=='macro'])
+    return dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),element_sha256=element_hash(q,e),native={k:field(q,s,k) for k in NATIVE_FIELDS if s.one(k,optional=True)},iec_type=native_type(q,e),numeric=numeric(q,e),text_semantics='IGNORED_STATE_GRAPHIC_METADATA_NOT_TEXT' if family(q,e)==(7,1) else 'SOURCE_FIELDS_NOT_VENDOR_PIXELS',states=[state_row(q,st) for st in e.states],macros=[dict(field=t.key,bytes=len(t.blob(q.file.payload)),sha256=sha(t.blob(q.file.payload))) for sec in [s,*e.states] for t in sec.tokens if t.kind=='macro'])
 def inventory(q,profile,page_id=None):
     profile_check(q,profile);pages=[q.page(page_id)] if page_id is not None else q.pages
     require(not q.index.unqualified_records and (q.index.stop_reason=='end' or q.index.stop_reason.startswith('resource:')),'INDEX_INCOMPLETE','Partial native page counts are not a complete inventory')
@@ -74,6 +74,9 @@ def contract_rows(contract):
     require(isinstance(contract.get('forbidden_writes',[]),list),'CONTRACT','Explicit write restrictions required')
     return out
 def check_binding(q,e,contract,tag_address=None):
+    if family(q,e)==(7,1):
+        from .state_lookup import withdrawn
+        withdrawn()
     tags=contract_rows(contract);s=e.section;typ=native_type(q,e)
     reads=address(field(q,s,'ReadVar'));writes=address(field(q,s,'WriteVar'));uses=[('read',reads),('write',writes)]
     require(any(x for _,x in uses),'BINDING','No native register binding')

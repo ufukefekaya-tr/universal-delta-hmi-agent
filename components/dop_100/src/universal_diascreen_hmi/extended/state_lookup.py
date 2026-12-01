@@ -1,8 +1,30 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Source-template WORD16 lookup; never a general signed/unsigned type coercion."""
+"""Historical State Graphic metadata, never qualified as rendered text."""
 from .hmi4_bootstrap import *
 from .hmi4_inspect import field,family,element_hash,contract_rows,address
 from universal_diascreen_hmi.operations import token_patch
+
+def withdrawn():
+    require(False,'LOOKUP_TEXT_WITHDRAWN','Type7/Sub1 is State Graphic: observed vendor UI/emulator ignores text fields. A real text-capable native witness is required; metadata equality is not display qualification.')
+
+def retirement_donor(q,e,donor,page_id,element_id):
+    def plain(owner):
+        s=owner.section
+        known={'nPartsID','rPartID','RelatedFileBrowserPartID','EventID'}
+        if any(t.key and t.key not in known and t.key.endswith(('PartID','EventID'))for t in s.tokens):return False
+        return all(not t.blob(q.file.payload) for sec in [s,*owner.states]for t in sec.tokens if t.kind=='macro') and field(q,s,'WriteVar') in ('','None') and all(q.index.number(s,k,default)==default for k,default in [('CombineType',0),('rPartID',-1),('RelatedFileBrowserPartID',-1),('EventID',0)])
+    require(plain(e),'LOOKUP_RETIRE_DEPENDENCY','Retirement target must be readonly, macro/group/event/browser-free')
+    for other in q.page(page_id).elements:
+        if other is e:continue
+        for t in other.section.tokens:
+            if t.key and t.key!='nPartsID' and t.key.endswith('PartID'):
+                require(t.kind=='scalar' and __import__('re').fullmatch(rb'-?[0-9]{1,12}',t.value) is not None and int(t.value)!=element_id,'LOOKUP_RETIRE_DEPENDENCY','Incoming or unknown native object reference prevents retirement')
+    s=donor.section;fam=family(q,donor)
+    require(fam in ((2,1),(10,6)) and plain(donor),'LOOKUP_RETIRE_DONOR','Only same-source macro-free readonly BOOL lamp or static text donors')
+    if fam==(2,1):
+        b=address(field(q,s,'ReadVar'))
+        require(q.index.number(s,'MemLen',-1)==0 and q.index.number(s,'MemFmt',-1)==2 and q.index.number(s,'ReadMemType',0)==0 and q.index.number(s,'ReadLink',-1)==2 and q.index.number(s,'OffsetLength',0)==0 and field(q,s,'ReadOffsetVar') in ('','None') and b and b['address'].startswith('M'),'LOOKUP_RETIRE_DONOR','Actual direct native BOOL lamp required; no WORD/type coercion')
+    else:require(field(q,s,'ReadVar') in ('','None'),'LOOKUP_RETIRE_DONOR','Static text donor must be unbound')
 
 HEADER=set('Type SubType CombineType X Y Width Height Style BorderColor ReadMemType ReadLink ReadVar MemLen MemFmt Level antialiasing bFreeze AutoResizeByText AutoResizeMargin nPartsID RelatedFileBrowserPartID wDescTextLen0 wDescTextLen1 wDescTextLen2 ChangeTime VisibleLink VisibleVar VisibleCondition'.split())
 STATE=set('Value FgColor BgColor FillStyle BorderStyle FontColor FontAlign FontBold FontItalic FontUnderline FgFillType FgFillColor FgFillEndColor FgFillStyle FgFillAngleArg FgFillXArg FgFillYArg UsePictureCoord PictureAlign TransEffect TransColor StretchMode PictureStretch Twinkles'.split())|{s+str(n)for s in ('FontSize','FontRatio','FontName','wTextLen')for n in range(3)}|{s+str(n)for s in ('FgFillStopPos','FgFillStopColor')for n in range(5)}
@@ -41,6 +63,7 @@ def coverage(tag,view,states):
     return dict(encoding='DENSE_STATE_INDEX',produced_values=sorted(produced),view_values=indices,unknown_values=holes,view=view,text_map_sha256=sha(canonical(mapping)))
 
 def verify_donor(q,e,target):
+    withdrawn()
     from .source_intake import complete_prefix
     complete_prefix(q)
     require(q.metadata()==target.metadata(),'LOOKUP_TARGET','Donor model/native version/resolution must match source')
@@ -56,6 +79,7 @@ def verify_donor(q,e,target):
         require(all(field(q,st,'FontName'+str(n)) in fonts for n in range(3)),'LOOKUP_FONT','Donor fonts must already be present in the source; font names are preserved')
 
 def build(q,e,op,donor,contract,profile):
+    withdrawn()
     from .hmi4_transaction import macro_free,texts,rgb_colorref,rect_check,GEOMETRY,STYLE
     dq=donor;d=op['donor'];de=dq.element(d['page_id'],d['element_id']);require(element_hash(dq,de)==d['element_sha256'],'LOOKUP_DONOR_HASH','Donor owner differs');verify_donor(dq,de,q)
     require(family(q,e)in ((10,6),(2,1),(6,1),(7,1)) and macro_free(q,e) and field(q,e.section,'WriteVar')in ('','None'),'LOOKUP_TARGET','Only macro-free readonly source owners may be replaced')
@@ -85,6 +109,7 @@ def build(q,e,op,donor,contract,profile):
     result=head+b''.join(frames);return result,dict(role='LOOKUP_WORD16_NONNEGATIVE',page_id=op['page_id'],element_id=op['element_id'],address=b['address'],binding=dict(address=b['address'],link=b['link'],station=b['station']),values=covered['view_values'],**covered,owner_sha256=sha(result),donor=d,provenance='GENERATED_PLAN',unmapped_runtime_value='OUTSIDE_VIEW_UNQUALIFIED',native_qualified=False)
 
 def readback(q,e,marker,tag):
+    withdrawn()
     require(marker.get('role')=='LOOKUP_WORD16_NONNEGATIVE' and marker.get('owner_sha256')==element_hash(q,e),'LOOKUP_PROOF','Exact source-derived lookup owner proof required')
     require(family(q,e)==(7,1) and q.index.number(e.section,'MemLen')==1 and q.index.number(e.section,'MemFmt')==2 and field(q,e.section,'WriteVar')in ('','None') and field(q,e.section,'VisibleVar')=='None','LOOKUP_PROOF','Readonly WORD16 lookup changed')
     actual=text_map(q,e);covered=coverage(tag,marker.get('view'),actual)
@@ -96,6 +121,7 @@ def readback(q,e,marker,tag):
     return dict(role=marker['role'],owner_sha256=element_hash(q,e),binding=b,values=covered['view_values'],**covered,native_format=dict(MemLen=1,MemFmt=2),signed_native_type=False,unmapped_runtime_value='OUTSIDE_VIEW_UNQUALIFIED',provenance=marker.get('provenance','LEGACY_DENSE_OWNER_HASH'),status='PASS_FILE_ONLY',vendor_runtime_accepted=False)
 
 def source_expectation(q,e,expected,tag,profile):
+    withdrawn()
     require(isinstance(expected,dict) and set(expected)<= {'page_id','element_id','expected_element_sha256','states','view'} and {'page_id','element_id','expected_element_sha256','states'}<=set(expected),'LOOKUP_EXPECTATION','Exact source selector/hash and full expected text map required')
     require(expected['expected_element_sha256']==element_hash(q,e),'LOOKUP_OWNER_HASH','Source lookup owner differs from caller inspection')
     verify_donor(q,e,q)

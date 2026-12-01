@@ -6,7 +6,7 @@ from io import BytesIO
 import base64,re,struct
 from .hmi4_bootstrap import *
 from .hmi4_inspect import element_hash,family,native_type,field,dec,address,check_binding,contract_rows
-SUPPORTED={(1,3),(1,4),(1,7),(1,10),(2,1),(5,1),(6,1),(7,1),(10,6)}
+SUPPORTED={(1,3),(1,4),(1,7),(1,10),(2,1),(5,1),(6,1),(10,6)}
 GEOMETRY={'X','Y','Width','Height'}
 STYLE={'FontAlign':{33,34,36},'FontBold':{0,1}}
 def ident(v):require(type(v) is int and 0<=v<=65534,'SELECTOR','Bounded integer identity required');return v
@@ -93,6 +93,9 @@ def build(raw,profile,spec,lookup_sources=None):
         return block(q,s.start,e.end,patches)
     for op in operations:
         kind=op['op']
+        if kind=='state_lookup':
+            from .state_lookup import withdrawn
+            withdrawn()
         common={'op','page_id','element_id','expected_element_sha256','fields','states'}
         allowed={
           'edit_element':common|{'visibility'},
@@ -105,6 +108,7 @@ def build(raw,profile,spec,lookup_sources=None):
           'state_lookup':common|{'donor','binding','view'},
           'bar_real':{'op','page_id','element_id','expected_element_sha256','witness','binding'},
           'visibility_none':{'op','page_id','element_id','expected_element_sha256','witness'},
+          'state_fill':{'op','page_id','element_id','expected_element_sha256','color_space','states'},
           'edit_page':{'op','page_id','expected_page_sha256','titles','descriptions','name','background_page_id'},
           'clone_page':{'op','page_id','expected_page_sha256','new_page_id','name','titles','retain_macros','png_base64'},
           'navigation':common|{'target_page_id','target_name'},
@@ -147,6 +151,10 @@ def build(raw,profile,spec,lookup_sources=None):
             require(decoded['width']==800 and decoded['height']==480 and len(old)==1152040 and sha(old)==op.get('expected_dib_sha256') and end<=background.blob_end,'DIB_OWNER','Exact source800x480 24bit DIB owner required')
             new=png_dib(op['png_base64']);resource_patches.append(Patch(start,end,old,new,'native same-size source-qualified DIB'));proof.append(dict(op=kind,page_ids=owners,source_dib_sha256=sha(old),candidate_dib_sha256=sha(new)));continue
         p,i,e=checked_selector(q,op);claim(p,i);values={};donor=e
+        if kind=='state_fill':
+            from .state_fill import build as fill_build
+            new,detail=fill_build(q,e,op);replacements[(p,i)]=new
+            proof.append(dict(op=kind,page_id=p,element_id=i,target_page_id=p,target_element_id=i,new_block_sha256=sha(new),state_fill=detail));continue
         if kind=='state_lookup':
             from .state_lookup import build as lookup_build
             require(contract is not None and lookup_sources is not None and op['donor']['source_sha256'] in lookup_sources,'LOOKUP_DONOR','An immutable read donor context and typed contract are required')
@@ -162,7 +170,12 @@ def build(raw,profile,spec,lookup_sources=None):
             new=make(e,op,values);replacements[(p,i)]=new
             proof.append(dict(op=kind,page_id=p,element_id=i,target_page_id=p,target_element_id=i,new_block_sha256=sha(new),bar_witness=witness));continue
         login=family(q,e)==(12,3) and kind in ('edit_element','clone_element','move_element','replace_element')
-        require(family(q,e) in SUPPORTED or login,'ELEMENT_FAMILY','Unqualified source family cannot be written')
+        retiring_graphic=family(q,e)==(7,1) and kind=='replace_element'
+        if family(q,e)==(7,1) and not retiring_graphic:
+            from .state_lookup import withdrawn
+            withdrawn()
+        if retiring_graphic:require(macro_free(q,e) and field(q,e.section,'WriteVar') in ('','None'),'LOOKUP_RETIRE','Only a macro-free readonly State Graphic may be replaced with a qualified source donor')
+        require(family(q,e) in SUPPORTED or login or retiring_graphic,'ELEMENT_FAMILY','Unqualified source family cannot be written')
         if kind=='delete_element':
             require(family(q,e) in ((2,1),(10,6)) and field(q,e.section,'WriteVar') in ('','None') and macro_free(q,e),
                 'DELETE_SCOPE','Only source-owned macro-free read-only indicators/static labels may be removed')
@@ -192,6 +205,9 @@ def build(raw,profile,spec,lookup_sources=None):
             if kind=='replace_element':
                 donor=q.element(ident(op.get('donor_page_id')),ident(op.get('donor_element_id')))
                 require(op.get('donor_sha256')==element_hash(q,donor),'DONOR_DRIFT','Exact source donor hash required')
+                if retiring_graphic:
+                    from .state_lookup import retirement_donor
+                    retirement_donor(q,e,donor,p,i)
                 donor_login=family(q,donor)==(12,3)
                 require(family(q,donor) in SUPPORTED or donor_login,'ELEMENT_FAMILY','Unqualified donor family')
                 if donor_login:require(op.get('retain_bindings') is True and (op.get('retain_macros') is True or macro_free(q,donor)),'LOGIN_RETENTION','System-login donor actions/security must be retained exactly')
@@ -306,6 +322,11 @@ def build(raw,profile,spec,lookup_sources=None):
             if (p.page_id,eid) in claimed:continue
             fe=final.element(p.page_id,eid);require(element_hash(q,e)==element_hash(final,fe),'UNOWNED','Unowned native element changed');unowned+=1
     for op in operations:
+        if op['op']=='state_fill':
+            from .state_fill import readback as fill_readback
+            p,i=op['page_id'],op['element_id'];detail=fill_readback(q,q.element(p,i),final,final.element(p,i),op)
+            next(x for x in proof if x.get('op')=='state_fill' and x['page_id']==p and x['element_id']==i)['state_fill_readback']=detail
+            continue
         if op['op']=='visibility_none':
             from .typed_visibility import none_readback
             p,i=op['page_id'],op['element_id'];detail=none_readback(q,q.element(p,i),final,final.element(p,i))

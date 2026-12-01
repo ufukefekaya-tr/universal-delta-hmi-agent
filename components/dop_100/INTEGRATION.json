@@ -216,7 +216,7 @@
     "runtime_dependencies": [],
     "installation_required": false
   },
-  "package_version": "0.5.1",
+  "package_version": "0.5.2",
   "proposal_review": {
     "tools": [
       "preview",
@@ -282,7 +282,7 @@
     "changes_native_bytes": false,
     "changes_render_order": false
   },
-  "version": "0.5.1",
+  "version": "0.5.2",
   "optional_dependencies": {
     "visual": "Pillow==12.2.0"
   },
@@ -369,5 +369,37 @@
     "all_other_fields_preserved": true,
     "native_qualified": false,
     "runtime_qualified": false
+  },
+  "withdrawn_state_graphic_text": {
+    "family": [
+      7,
+      1
+    ],
+    "implemented": false,
+    "error": "LOOKUP_TEXT_WITHDRAWN",
+    "generation": false,
+    "text_acceptance": false,
+    "metadata_preserved": true,
+    "document": "docs/STATE_LOOKUP.md"
+  },
+  "state_fill": {
+    "operation": "state_fill",
+    "family": [
+      2,
+      1
+    ],
+    "native_type": "BOOL",
+    "fields": 7,
+    "states": [
+      0,
+      1
+    ],
+    "state_hash_field": "states[].state_sha256",
+    "color_readback_field": "states[].foreground_fill_colorref",
+    "color_spaces": [
+      "RGB",
+      "COLORREF"
+    ],
+    "native_qualified": false
   }
 }

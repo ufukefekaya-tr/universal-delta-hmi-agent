@@ -68,13 +68,15 @@ class Service(CoreService):
         r['retired_revisions_read_only']=True
         r['fresh_source_profile']=dict(tool='intake_source_profile',implemented=True,scope='COMPLETE_COUNTED_FRAMING_PROPOSAL; no old acceptance copied')
         r['incomplete_index']='OPEN_AND_PROJECT_VIEWS_REFUSE_INDEX_INCOMPLETE'
-        r['native_transactions']['operations']+=['delete_element','state_lookup']
-        r['state_lookup']=dict(role='LOOKUP_WORD16_NONNEGATIVE',encoding='DENSE_STATE_INDEX',sparse_states=False,produced_enum_separate_from_view=True,source_expectation_audit=True,source_donor=True,states=128,native_qualified=False)
-        r['native_transactions']['preserved_only_families']=[[3,1]]
+        r['native_transactions']['operations']+=['delete_element']
+        r['state_lookup']=dict(implemented=False,status='WITHDRAWN_STATE_GRAPHIC_NOT_TEXT',family=[7,1],text_fields='IGNORED_BY_VENDOR',source_expectation_audit=False,native_qualified=False,runtime_qualified=False,requires='Actual text-capable native witness; no guessed enum or macro')
+        r['native_transactions']['preserved_only_families']=[[3,1],[7,1]]
         r['native_transactions']['operations']+=['bar_real']
         r['bar_real']=dict(implemented=True,headless=True,family=[3,1],types=['REAL'],words=2,access='READ_ONLY',range='EXISTING_CONSTANT_0_TO_100',witness='IMMUTABLE_NATIVE_REAL_BAR',general_bar_writer=False,native_qualified=False,runtime_qualified=False)
         r['native_transactions']['operations']+=['visibility_none']
         r['visibility_none']=dict(implemented=True,headless=True,families=[[5,1],[10,6]],witness='SAME_SOURCE_SAME_FAMILY_NONE_1_1',readonly_macrofree=True,native_qualified=False,runtime_qualified=False)
+        r['native_transactions']['operations']+=['state_fill']
+        r['state_fill']=dict(implemented=True,headless=True,family=[2,1],native_type='BOOL',fields=7,exact_state_hash=True,arbitrary_native_writer=False,native_qualified=False)
         r['source_login_clone']=dict(family=[12,3],credential_writer=False,retained_source_only=True)
         r['qualification_state']='SOURCE_BOUND_FILE_TESTED_VENDOR_UNQUALIFIED'
         from .tool_support import registry
@@ -162,7 +164,7 @@ class Service(CoreService):
         return self.plan_native_update(candidate_sha256,specification,sha(canonical(specification)))
     def inspect_multilingual_text(self,candidate_sha256,page_id=None):
         data=self.inspect_native_catalog(candidate_sha256,page_id)
-        return dict(candidate_sha256=candidate_sha256,items=[dict(page_id=r['page_id'],element_id=r['element_id'],element_sha256=r['element_sha256'],states=r['states']) for r in data['items']],native_languages=[0,1,2])
+        return dict(candidate_sha256=candidate_sha256,items=[dict(page_id=r['page_id'],element_id=r['element_id'],element_sha256=r['element_sha256'],states=r['states'],text_semantics=r['text_semantics']) for r in data['items']],native_languages=[0,1,2])
     def inspect_navigation(self,candidate_sha256):self.checked(candidate_sha256);return inspect4.navigation(self._project())
     def inspect_endpoint(self,candidate_sha256,expected_endpoint=None):
         self.checked(candidate_sha256);result=inspect4.endpoint(self._project())
@@ -194,6 +196,9 @@ class Service(CoreService):
     def native_build(self,raw,profile,spec):
         if 'neutral_template_pins'in profile:template_catalog.require_pins(profile['neutral_template_pins'])
         require(isinstance(spec,dict) and isinstance(spec.get('operations'),list) and 1<=len(spec['operations'])<=1000,'SPEC','Bounded native specification required')
+        if any(isinstance(op,dict) and op.get('op')=='state_lookup' for op in spec['operations']):
+            from .state_lookup import withdrawn
+            withdrawn()
         if any(isinstance(o,dict) and o.get('op')=='create_neutral_screen' for o in spec['operations']):
             return neutral_screens.build(raw,profile,spec)
         sources={};held=[]
@@ -214,8 +219,8 @@ class Service(CoreService):
             return result
     def plan_native_update(self,candidate_sha256,specification,specification_sha256):
         ops=specification.get('operations') if isinstance(specification,dict) else None
-        if isinstance(ops,list) and any(isinstance(op,dict) and op.get('op') in ('bar_real','visibility_none') for op in ops):
-            require(self.allow_write,'WRITE_DISABLED','--allow-write required for new typed bar/visibility proposals')
+        if isinstance(ops,list) and any(isinstance(op,dict) and op.get('op') in ('bar_real','visibility_none','state_fill') for op in ops):
+            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed bar, visibility and state-fill proposals')
         self.checked(candidate_sha256,inspected=True);self.write_scope();hash_value(specification_sha256)
         require(specification_sha256==sha(canonical(specification)),'SPEC_HASH','Exact immutable specification required')
         built=self.native_build(self.current,self.current_profile,specification)
@@ -229,6 +234,16 @@ class Service(CoreService):
         record['source_path']=self.source_identity()
         h=sha(canonical(record));plan=dict(record=record,candidate=built['candidate'],profile=built['profile'],steps=steps);self.journal.save_plan(h,plan,self.applied[-1] if self.applied else None);self.plans[h]=plan
         return dict(plan_sha256=h,approval_sha256_required=h,candidate_sha256=record['candidate_sha256'],candidate_profile_sha256=record['candidate_profile_sha256'],specification_sha256=specification_sha256,engine_sha256=identity(),proof=built['proof'],applied=False)
+    def plan_changes(self,operations):
+        if isinstance(operations,list) and self.current is not None:
+            q=self._project()
+            for op in operations:
+                if not isinstance(op,dict):continue
+                text_edit=op.get('op')=='set_text' or op.get('op')=='set_property' and str(op.get('field','')).startswith(('Font','wText'))
+                if text_edit and type(op.get('page_id')) is int and type(op.get('element_id')) is int and inspect4.family(q,q.element(op['page_id'],op['element_id']))==(7,1):
+                    from .state_lookup import withdrawn
+                    withdrawn()
+        return super().plan_changes(operations)
     def strict(self,p):
         r=p['record']
         if 'hmi4_engine_sha256' not in r:return
@@ -267,6 +282,7 @@ class Service(CoreService):
     def validate_native_candidate(self,candidate_sha256,include_font_fit=False):
         self.checked(candidate_sha256);q=self._project();profile_check(q,self.current_profile);validate_references(q)
         result=dict(status='NATIVE_STRUCTURAL_FILE_PASS',candidate_sha256=candidate_sha256,profile_sha256=self.current_profile_sha256,pages=len(q.pages),objects=sum(len(p.elements) for p in q.pages),endpoint=inspect4.endpoint(q),navigation=inspect4.navigation(q),native_qualified=False,vendor_compile='NOT_RUN')
+        result['unqualified_state_graphic_text']=[dict(page_id=p.page_id,element_id=q.index.number(e.section,'nPartsID'),reason='TYPE7_STATE_GRAPHIC_IS_NOT_TEXT')for p in q.pages for e in p.elements if inspect4.family(q,e)==(7,1)]
         if include_font_fit:result['font_fit']=visual.fit(q)
         return result
     def check_text_fit(self,candidate_sha256,page_id=None):self.checked(candidate_sha256);return visual.fit(self._project(),page_id)

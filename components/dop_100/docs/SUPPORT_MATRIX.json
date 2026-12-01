@@ -2491,72 +2491,6 @@
       "prior_observation": "Neutral synthetic framing/source-retention/dependency regression; no vendor acceptance"
     },
     {
-      "test_name": "test_state_lookup.LookupTests.test_32_and_sparse_exact_domains_preserve_unowned_bytes",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "PASS_FOCUSED_OFFLINE_0.4.3",
-      "prior_observation": "Neutral source-derived lookup; vendor/runtime not run"
-    },
-    {
-      "test_name": "test_state_lookup.LookupTests.test_missing_duplicate_extra_negative_boolean_enum_refuse",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "PASS_FOCUSED_OFFLINE_0.4.3",
-      "prior_observation": "Neutral source-derived lookup; vendor/runtime not run"
-    },
-    {
-      "test_name": "test_state_lookup.LookupTests.test_dependency_and_font_variants_refuse",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "PASS_FOCUSED_OFFLINE_0.4.3",
-      "prior_observation": "Neutral source-derived lookup; vendor/runtime not run"
-    },
-    {
-      "test_name": "test_state_lookup.LookupTests.test_no_unsigned_or_bool_general_coercion_and_writer_refuse",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "PASS_FOCUSED_OFFLINE_0.4.3",
-      "prior_observation": "Neutral source-derived lookup; vendor/runtime not run"
-    },
-    {
-      "test_name": "test_state_lookup.LookupTests.test_fresh_session_donor_drift_restore_and_save",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "PASS_FOCUSED_OFFLINE_0.4.3",
-      "prior_observation": "Neutral source-derived lookup; vendor/runtime not run"
-    },
-    {
-      "test_name": "test_dense_lookup.DenseTests.test_dense_view_keeps_produced_enum_separate_and_numeric_unknowns",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "FOCUSED_NEUTRAL_PASS_0.4.4",
-      "prior_observation": "Dense indices/actual enum separation/readonly source-map audit; no vendor runtime claim"
-    },
-    {
-      "test_name": "test_dense_lookup.DenseTests.test_dense_holes_order_and_placeholder_guards",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "FOCUSED_NEUTRAL_PASS_0.4.4",
-      "prior_observation": "Dense indices/actual enum separation/readonly source-map audit; no vendor runtime claim"
-    },
-    {
-      "test_name": "test_dense_lookup.DenseTests.test_readback_rejects_same_set_in_wrong_order",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "FOCUSED_NEUTRAL_PASS_0.4.4",
-      "prior_observation": "Dense indices/actual enum separation/readonly source-map audit; no vendor runtime claim"
-    },
-    {
-      "test_name": "test_dense_lookup.DenseTests.test_marker_free_source_audit_does_not_change_profile_or_plan",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "FOCUSED_NEUTRAL_PASS_0.4.4",
-      "prior_observation": "Dense indices/actual enum separation/readonly source-map audit; no vendor runtime claim"
-    },
-    {
-      "test_name": "test_dense_lookup.DenseTests.test_source_audit_digest_owner_text_duplicates_and_station_refuse",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "FOCUSED_NEUTRAL_PASS_0.4.4",
-      "prior_observation": "Dense indices/actual enum separation/readonly source-map audit; no vendor runtime claim"
-    },
-    {
-      "test_name": "test_dense_lookup.DenseTests.test_no_fake_contract_enum_expansion_for_holes",
-      "availability_at_authoring": "EXISTS",
-      "execution_status": "FOCUSED_NEUTRAL_PASS_0.4.4",
-      "prior_observation": "Dense indices/actual enum separation/readonly source-map audit; no vendor runtime claim"
-    },
-    {
       "test_name": "test_consolidation_risks.RiskTests.test_shared_deletion_has_narrow_positive_and_opaque_negative",
       "scope": "Original neutral consolidation counterexamples; no vendor acceptance"
     },
@@ -2599,6 +2533,84 @@
       "availability_at_authoring": "EXISTS",
       "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
       "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_generation_and_source_expectations_fail_closed",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_modern_text_edit_rejected_and_inspection_is_metadata_only",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_marker_and_raw_binding_never_receive_text_acceptance",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_retire_graphic_with_existing_bool_lamp_preserves_unowned_bytes",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_capabilities_and_legacy_text_edits_are_withdrawn",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_font_metrics_exclude_ignored_graphic_text",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_retirement_rejects_writer_login_macro_and_grouped_target",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_legacy_preview_refuses_graphic_before_text_render",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_text_withdrawal.TextWithdrawalTests.test_retirement_refuses_unknown_outgoing_reference_and_read_offset",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_state_fill.StateFillTests.test_atomic_result_equals_seven_legacy_scalar_edits",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_state_fill.StateFillTests.test_two_state_rgb_colorref_and_unowned_preservation",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_state_fill.StateFillTests.test_hash_unknown_missing_boolean_color_and_macro_refusals",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
+    },
+    {
+      "test_name": "test_state_fill.StateFillTests.test_wrong_family_owner_and_state_hash_inspection",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_TARGETED_REFUSAL_OR_BYTE_EQUIVALENCE",
+      "prior_observation": "Native rendering remains unqualified"
     }
   ],
   "private_qualification": {
@@ -2670,36 +2682,68 @@
     "runtime": "NOT_RUN"
   },
   "state_lookup_extension": {
-    "version": "0.4.4",
+    "version": "0.5.2",
     "document": "STATE_LOOKUP.md",
-    "role": "LOOKUP_WORD16_NONNEGATIVE",
-    "support": "SOURCE_BOUND_FILE_ONLY",
-    "tests": [
-      "test_state_lookup.LookupTests.test_32_and_sparse_exact_domains_preserve_unowned_bytes",
-      "test_state_lookup.LookupTests.test_missing_duplicate_extra_negative_boolean_enum_refuse",
-      "test_state_lookup.LookupTests.test_dependency_and_font_variants_refuse",
-      "test_state_lookup.LookupTests.test_no_unsigned_or_bool_general_coercion_and_writer_refuse",
-      "test_state_lookup.LookupTests.test_fresh_session_donor_drift_restore_and_save",
-      "test_dense_lookup.DenseTests.test_dense_view_keeps_produced_enum_separate_and_numeric_unknowns",
-      "test_dense_lookup.DenseTests.test_dense_holes_order_and_placeholder_guards",
-      "test_dense_lookup.DenseTests.test_readback_rejects_same_set_in_wrong_order",
-      "test_dense_lookup.DenseTests.test_marker_free_source_audit_does_not_change_profile_or_plan",
-      "test_dense_lookup.DenseTests.test_source_audit_digest_owner_text_duplicates_and_station_refuse",
-      "test_dense_lookup.DenseTests.test_no_fake_contract_enum_expansion_for_holes"
+    "implemented": false,
+    "support": "WITHDRAWN_STATE_GRAPHIC_NOT_TEXT",
+    "disposition": "EXPLICITLY_UNSUPPORTED_AS_TEXT",
+    "family": [
+      7,
+      1
     ],
-    "simultaneous_mask_decoder": false,
-    "vendor_compile": "NOT_RUN",
-    "encoding": "DENSE_STATE_INDEX",
-    "sparse_serialized_values": "WITHDRAWN",
-    "produced_enum_separate_from_view": true,
-    "readonly_source_expectation_audit": true
+    "reason": "HumanactualvendorUI/emulatorignoreswText;metadataauditisnotvisibletext",
+    "tests": [
+      "test_text_withdrawal.TextWithdrawalTests.test_generation_and_source_expectations_fail_closed",
+      "test_text_withdrawal.TextWithdrawalTests.test_modern_text_edit_rejected_and_inspection_is_metadata_only",
+      "test_text_withdrawal.TextWithdrawalTests.test_marker_and_raw_binding_never_receive_text_acceptance",
+      "test_text_withdrawal.TextWithdrawalTests.test_retire_graphic_with_existing_bool_lamp_preserves_unowned_bytes",
+      "test_text_withdrawal.TextWithdrawalTests.test_capabilities_and_legacy_text_edits_are_withdrawn",
+      "test_text_withdrawal.TextWithdrawalTests.test_font_metrics_exclude_ignored_graphic_text",
+      "test_text_withdrawal.TextWithdrawalTests.test_retirement_rejects_writer_login_macro_and_grouped_target",
+      "test_text_withdrawal.TextWithdrawalTests.test_legacy_preview_refuses_graphic_before_text_render",
+      "test_text_withdrawal.TextWithdrawalTests.test_retirement_refuses_unknown_outgoing_reference_and_read_offset"
+    ],
+    "source_expectation_audit": false,
+    "native_qualified": false,
+    "runtime_qualified": false,
+    "required": "Sametargetmanufacturer-savedtext-capableWORDwitnessorqualifiedexclusiveBOOLpath",
+    "historical_extension": {
+      "version": "0.4.4",
+      "document": "STATE_LOOKUP.md",
+      "role": "LOOKUP_WORD16_NONNEGATIVE",
+      "support": "SOURCE_BOUND_FILE_ONLY",
+      "tests": [
+        "test_state_lookup.LookupTests.test_32_and_sparse_exact_domains_preserve_unowned_bytes",
+        "test_state_lookup.LookupTests.test_missing_duplicate_extra_negative_boolean_enum_refuse",
+        "test_state_lookup.LookupTests.test_dependency_and_font_variants_refuse",
+        "test_state_lookup.LookupTests.test_no_unsigned_or_bool_general_coercion_and_writer_refuse",
+        "test_state_lookup.LookupTests.test_fresh_session_donor_drift_restore_and_save",
+        "test_dense_lookup.DenseTests.test_dense_view_keeps_produced_enum_separate_and_numeric_unknowns",
+        "test_dense_lookup.DenseTests.test_dense_holes_order_and_placeholder_guards",
+        "test_dense_lookup.DenseTests.test_readback_rejects_same_set_in_wrong_order",
+        "test_dense_lookup.DenseTests.test_marker_free_source_audit_does_not_change_profile_or_plan",
+        "test_dense_lookup.DenseTests.test_source_audit_digest_owner_text_duplicates_and_station_refuse",
+        "test_dense_lookup.DenseTests.test_no_fake_contract_enum_expansion_for_holes"
+      ],
+      "simultaneous_mask_decoder": false,
+      "vendor_compile": "NOT_RUN",
+      "encoding": "DENSE_STATE_INDEX",
+      "sparse_serialized_values": "WITHDRAWN",
+      "produced_enum_separate_from_view": true,
+      "readonly_source_expectation_audit": true
+    }
   },
   "state_lookup_withdrawal": {
-    "previous_version": "0.4.3",
-    "withdrawn": "Sparse State.Value construction",
-    "reason": "Source-observed manufacturer resave normalizes values by ordinal without text reordering",
-    "old_tests": "File preservation tests; not vendor/runtime proof",
-    "replacement": "Explicit ordered dense view with actual PLC enum retained"
+    "previous_sparse_only_withdrawal": {
+      "previous_version": "0.4.3",
+      "withdrawn": "Sparse State.Value construction",
+      "reason": "Source-observed manufacturer resave normalizes values by ordinal without text reordering",
+      "old_tests": "File preservation tests; not vendor/runtime proof",
+      "replacement": "Explicit ordered dense view with actual PLC enum retained"
+    },
+    "current": "AllType7textgenerationandacceptancewithdrawn",
+    "error": "LOOKUP_TEXT_WITHDRAWN",
+    "replacement": "NO_QUALIFIED_WORD_TEXT_PRODUCER"
   },
   "fixed_bool_native_action": {
     "status": "NOT_QUALIFIED",
@@ -2742,5 +2786,35 @@
     "output_claims": "Held descriptor + operation/plan/path/size/SHA; no replay",
     "vendor_compile": "NOT_RUN",
     "runtime": "NOT_RUN"
+  },
+  "state_fill_extension": {
+    "version": "0.5.2",
+    "implemented": true,
+    "headless": true,
+    "family": [
+      2,
+      1
+    ],
+    "native_type": "BOOL",
+    "fields": [
+      "FgFillColor",
+      "FgFillEndColor",
+      "FgFillStopColor0",
+      "FgFillStopColor1",
+      "FgFillStopColor2",
+      "FgFillStopColor3",
+      "FgFillStopColor4"
+    ],
+    "exact_owner_state_hashes": true,
+    "legacy_byte_equivalence": true,
+    "scope": "Existingnativefieldbatchingonly; notvendorpixels",
+    "tests": [
+      "test_state_fill.StateFillTests.test_atomic_result_equals_seven_legacy_scalar_edits",
+      "test_state_fill.StateFillTests.test_two_state_rgb_colorref_and_unowned_preservation",
+      "test_state_fill.StateFillTests.test_hash_unknown_missing_boolean_color_and_macro_refusals",
+      "test_state_fill.StateFillTests.test_wrong_family_owner_and_state_hash_inspection"
+    ],
+    "native_qualified": false,
+    "runtime_qualified": false
   }
 }

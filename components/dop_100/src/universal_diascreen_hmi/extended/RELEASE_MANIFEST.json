@@ -1,6 +1,6 @@
 {
   "schema": "delta.hmi.source-release.v1",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "files": [
     {
       "path": "__init__.py",
@@ -59,13 +59,13 @@
     },
     {
       "path": "extended/hmi4_bootstrap.py",
-      "sha256": "ee67a58152a36c2e3d2cc3b0d142e5a9e9dc2eab9cdcb03a8362cc9474c68334",
+      "sha256": "cd2abb7e1534c8d0cd47996e0f0af8b184e08dcb2b838da4ed164d7f52026007",
       "bytes": 3350
     },
     {
       "path": "extended/hmi4_inspect.py",
-      "sha256": "922642ab9360756c248823f530e9385da10363d43d31bdcca79e7404b3036f2c",
-      "bytes": 14506
+      "sha256": "27e93c98231307450ad0e06ba451cb71fa5e913250ab58f3cafb76b32c1db0fb",
+      "bytes": 14920
     },
     {
       "path": "extended/hmi4_registry.py",
@@ -74,18 +74,18 @@
     },
     {
       "path": "extended/hmi4_service.py",
-      "sha256": "c0e96dfe676ad642f519e97506c82ae36c677880f31fdf623569ff5fe51cacd4",
-      "bytes": 31608
+      "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75",
+      "bytes": 33029
     },
     {
       "path": "extended/hmi4_transaction.py",
-      "sha256": "28e86f4c4e243a0a99c20e5c467609a98444d7a3a7d1be7369c3ad5a819a96ae",
-      "bytes": 34533
+      "sha256": "943a88c18bee0a3b35aee629e27868e30144fb7912d61be328a0ddd430ea5930",
+      "bytes": 35989
     },
     {
       "path": "extended/hmi4_visual.py",
-      "sha256": "86b96530bdd1dab77c895fd7d864a9715a15eb5e971d9dbd79b53146706c5003",
-      "bytes": 5510
+      "sha256": "3274c7c1d2044db27a933e5e87f9a39be2c61c0ea3cf6e31ed1aa3f59925c04e",
+      "bytes": 5921
     },
     {
       "path": "extended/journal.py",
@@ -123,9 +123,14 @@
       "bytes": 2620
     },
     {
+      "path": "extended/state_fill.py",
+      "sha256": "31c4be53f2af0bc636cd92f10acd10db6bb61c7dc0a11d1c0c694247b918a2e3",
+      "bytes": 4155
+    },
+    {
       "path": "extended/state_lookup.py",
-      "sha256": "ce8a25556bd29b459151b8fd2d9a8dc03fc66b2ccb7677576f795656a6039342",
-      "bytes": 13864
+      "sha256": "9c4cfe169c01bd9d7629ddf01af0b946f35dec3faaab2350eef70c9c3e4132cf",
+      "bytes": 16019
     },
     {
       "path": "extended/template_catalog.py",
