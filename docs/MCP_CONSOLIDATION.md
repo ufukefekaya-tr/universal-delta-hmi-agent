@@ -1,4 +1,4 @@
-# MCP consolidation 0.4.0 / DIAScreen 0.5.0
+# MCP consolidation 0.4.0 / DIAScreen 0.5.1
 
 The umbrella exposes the unchanged DOP-B 0.2.1 file/job backend and 83 DIAScreen
 routes, plus the gateway's project-session closer. The family backends remain

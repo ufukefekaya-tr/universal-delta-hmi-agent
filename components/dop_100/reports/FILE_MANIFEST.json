@@ -32,8 +32,8 @@
     },
     {
       "path": "SOURCE_MANIFEST.json",
-      "sha256": "a59270c4f1917c248b1fb4fae9ebf1d5ed13f5eabdcb7487250f2819432e8d68",
-      "size": 16958
+      "sha256": "0e4bb1a496a3e43eea9ebceaaf809ad91bfc1980ba6a50f9c661aeacc8a8c791",
+      "size": 17482
     },
     {
       "path": "SYSTEM_PROMPT.md",
@@ -87,13 +87,13 @@
     },
     {
       "path": "docs/SUPPORT_MATRIX.json",
-      "sha256": "f1820545136e0c815cd4f11279b3c9911c81ac5c1c5a8da9276a2d799ed15476",
-      "size": 120975
+      "sha256": "5f38d3139459eef246923d73d7dac957828a650e97752fcc037028f098ce444c",
+      "size": 125340
     },
     {
       "path": "docs/SUPPORT_MATRIX.md",
-      "sha256": "cbf6fc5b3c7ce4bb1444fdea769a8232e29cdd561199ced05d349608f73d69ec",
-      "size": 32680
+      "sha256": "3cd0ba9605a5167b6da56622168604852b945f1c12618d75783d21461c907530",
+      "size": 32979
     },
     {
       "path": "docs/TYPED_BAR.md",
@@ -497,7 +497,7 @@
     },
     {
       "path": "tests/test_release.py",
-      "sha256": "d8f78c69a15cf0eef41ab8eb9fdd05c62f2fd8f36c94d4d9cdaa2752a2baf5f4",
+      "sha256": "0c779dbbe40b49606ab9a85d2839c6558b69f5ae8993c5ef001ff890c8de5197",
       "size": 16004
     },
     {

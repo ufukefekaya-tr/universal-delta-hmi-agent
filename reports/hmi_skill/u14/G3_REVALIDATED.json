@@ -1,0 +1,65 @@
+{
+  "schema": "delta.hmi.goal-evidence.v1",
+  "goal_id": "G3",
+  "status": "PASS",
+  "task": "HMI-SKILL-TRANSITION",
+  "definition_sha256": "9f8929aa884b9b161040638225e143971f39c7de315960ab481704c5a7a62712",
+  "subjects": [
+    {
+      "path": "skills/delta-hmi/agents/openai.yaml",
+      "sha256": "830c449d7f96f7c3d1be9c0e7ee583e8d632bfac64d526493d7bf49c5c863cf0"
+    },
+    {
+      "path": "skills/delta-hmi/compatibility.json",
+      "sha256": "6ce308c3a31922acdb207b71f0b0a46671e933c170207670d96d173baed32f3d"
+    },
+    {
+      "path": "skills/delta-hmi/LICENSE",
+      "sha256": "8d49f6d79d64fc05133efbed47a21af6b4ce74e8460077436bea22e5fc90d810"
+    },
+    {
+      "path": "skills/delta-hmi/references/dop-100.md",
+      "sha256": "d47461f6d3ee222330249ecddb752fe0362658c79ba8a72fda4523f2e6b61154"
+    },
+    {
+      "path": "skills/delta-hmi/references/dop-b.md",
+      "sha256": "73ed05ca9f8d844a3b754de94b9c13c58683d46f7b60030fc2a9eb1f3a1d8f4c"
+    },
+    {
+      "path": "skills/delta-hmi/SKILL.md",
+      "sha256": "d7441f02b8e2743957fd7a3c8cbaeb323f035346164921a174b4edb0af669357"
+    },
+    {
+      "path": "tools/check_skill.py",
+      "sha256": "28cf4c798a563b5d041900cc46e8c58af37b43ef933ee51d2c5c76442f90ad69"
+    },
+    {
+      "path": "tests/test_skill_contract.py",
+      "sha256": "819a84d29a656cd29eb43f8872b5cb90e0f258841badffc1fc6c2196a4588bc2"
+    },
+    {
+      "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
+      "sha256": "4db31ec2f75c8c3009167f411526986afc964c93fc9e321b259554c625dc2068"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "45e33d1d157aa4b4ba84f24375e7c8f63e7c71555252a54e42c304b02aa1e467"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "3e012dee4aa32cb2fb9d3bc1711bcee66a52da4206b60a65ed710f9553d99f8a"
+    }
+  ],
+  "checks": {
+    "independent_source_static_review": "PASS",
+    "public_component_238_tests_with_one_historical_privilege_skip": "PASS",
+    "fresh_cli_and_mcp_saved_roundtrips": "PASS",
+    "unchanged_83_input_schemas": "PASS",
+    "skill_behavior_files_unchanged": "PASS"
+  },
+  "revalidation": "U14 narrow source additions and exact compatibility pins; original criteria unchanged",
+  "source_commit": "06bce4b059f839d54abc60e64390d41bfa26f020",
+  "qualification": "SOURCE_BOUND_FILE_ONLY",
+  "full_portable_distribution": "DEFERRED_G5_PENDING",
+  "independent_final_omission": "SEPARATE_FINAL_GATE"
+}

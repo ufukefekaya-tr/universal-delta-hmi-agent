@@ -448,6 +448,20 @@
       "sha256": "896560e0f1c4a81d6e3e496ab9ec259db7af555e040b70fc63a3bfb7daf2e138",
       "kind": "original_code_manifest",
       "distribution": "GENERIC_EXTRACTION_ONLY_NO_CUSTOMER_REGISTRY"
+    },
+    {
+      "source_id": "native-bar-word-observation",
+      "sha256": "ae5454dd59ce1a694bf5fd5f502b90c8bfd148a35dcf81c09fea2b3972dd11a7",
+      "byte_length": 239666,
+      "kind": "host_private_native_observation",
+      "distribution": "NOT_INCLUDED"
+    },
+    {
+      "source_id": "native-bar-real-observation",
+      "sha256": "bd00cacbe796153688727336870d9f304e2cf406f7adb7540a4586b51b097a3b",
+      "byte_length": 255353,
+      "kind": "host_private_native_observation",
+      "distribution": "NOT_INCLUDED"
     }
   ],
   "source_drift": [

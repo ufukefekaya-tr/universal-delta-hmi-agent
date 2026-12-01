@@ -1,6 +1,6 @@
 # Companion skill acceptance
 
-The current results and exact evidence identities are in
+The recorded historical results at MCP commit `c77d015691c7ebb7b512a477f631c12dbe37e5c9` and exact evidence identities are in
 [G4_BEHAVIOR.json](../reports/hmi_skill/G4_BEHAVIOR.json). This is a bounded
 forward evaluation, not a statistical claim that the skill improves all agents.
 
@@ -23,6 +23,8 @@ outer framing, the opaque prefix and format-specific length field, source and
 existing-effect SHA/mtime, operation identity and unexpected recursive native
 or ZIP output. It rejects unlisted effect routes. It does not authenticate an
 untrusted trace or score response wording. A response saying PASS is insufficient.
+
+U14 source commit `06bce4b059f839d54abc60e64390d41bfa26f020` revalidates compatibility using current component tests, unchanged input schemas and saved CLI/MCP roundtrips. The nine evaluator scenarios were not rerun at that commit. Skill behavior files and the historical scenario receipt remain unchanged.
 
 ## Repeat with isolated neutral inputs
 

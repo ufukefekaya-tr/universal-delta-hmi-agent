@@ -1,0 +1,44 @@
+{
+  "scope": "DIAScreen0.5.1 source-bound file additions; umbrella0.4.0 interfaces unchanged",
+  "source_commit": "06bce4b059f839d54abc60e64390d41bfa26f020",
+  "operations": [
+    "bar_real",
+    "visibility_none"
+  ],
+  "tools": 83,
+  "schemas_unchanged": true,
+  "source_manifest": "components/dop_100/src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
+  "qualification": {
+    "implemented": true,
+    "headless": true,
+    "native_qualified": false,
+    "vendor_compile": "NOT_RUN",
+    "runtime_qualified": false
+  },
+  "tests": {
+    "component_total": 238,
+    "local_result": "PASS_WITH_ONE_HISTORICAL_HOST_PRIVILEGE_SKIP",
+    "skipped_case": "test_release.ReleaseTests.test_links_refused_and_ignored_runtime_trees_not_read",
+    "new_neutral_tests": 6,
+    "actual_host_private_cli_and_mcp": "PASS_FILE_ONLY",
+    "public_actual_proof": "Existing strict navigation guard retained; private localized-source qualification plan explicitly normalizes24page names and163navigation owners in isolated test output only",
+    "source_originals": "READ_ONLY_UNCHANGED"
+  },
+  "preservation": [
+    "Fourbarfieldownersonly",
+    "Threevisibilityfieldownersonly",
+    "Exactinversewholeownerchecks",
+    "Application/auth/resource/unownedbytesexact",
+    "Existingdeletion/navigation/template/recoveryguardsretained"
+  ],
+  "review": {
+    "source_static": "PASS_INDEPENDENT",
+    "final_inventory": "SEPARATE_EXACT_INDEX_REVIEW_REQUIRED_BEFORE_FINAL_COMMIT"
+  },
+  "privacy": {
+    "native_witnesses_bundled": false,
+    "customer_assets_bundled": false,
+    "system_fonts_bundled": false
+  },
+  "deferred_objective": "OriginalG5portablefullreleasequalificationremainsPENDING; thispatchdoesnotclaimitscompletion"
+}

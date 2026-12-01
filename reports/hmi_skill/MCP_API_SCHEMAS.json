@@ -1,7 +1,7 @@
 {
   "schema": "delta.hmi.backend-input-schemas.v1",
-  "source_commit": "c77d015691c7ebb7b512a477f631c12dbe37e5c9",
-  "capture": "ACTUAL_INITIALIZE_AND_TOOLS_LIST_OVER_STDIO; no source project opened",
+  "source_commit": "06bce4b059f839d54abc60e64390d41bfa26f020",
+  "capture": "DOP100 actual initialize/tools-list recaptured at source commit; DOPB unchanged prior schema capture retained; no source project opened",
   "families": {
     "dop_b": {
       "version": "0.2.1",
@@ -260,7 +260,7 @@
       ]
     },
     "dop_100": {
-      "version": "0.5.0",
+      "version": "0.5.1",
       "tools": [
         {
           "name": "addresses",

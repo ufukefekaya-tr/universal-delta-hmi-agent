@@ -1218,6 +1218,51 @@
       "source_refs": [
         "shared-feature-checklist"
       ]
+    },
+    {
+      "id": "D45",
+      "feature": "Source-witnessed readonly Type3.1 REAL2 bar",
+      "historical_disposition": "REIMPLEMENT_AND_TEST",
+      "support_level": "SOURCE_BOUND_UNQUALIFIED",
+      "implementation": [
+        "extended.typed_bar",
+        "extended.hmi4_transaction.bar_real"
+      ],
+      "planned_tests": [
+        "test_typed_bar.BarTests.test_conversion_preserves_every_other_owner_byte",
+        "test_typed_bar.BarTests.test_witness_type_hash_binding_and_unknown_field_refusals",
+        "test_typed_bar.BarTests.test_general_audit_rejects_unsupported_writer_indirection_and_model",
+        "test_typed_bar.BarTests.test_durable_plan_reconstructs_witness_and_rejects_drift"
+      ],
+      "limits": "Only observed direct readonly constant0..100 bar; no generic widget/type/scale writer",
+      "known_history": "Existing native fields observed in hash-pinned host-private native owners",
+      "test_execution": "PASS_0_5_1_NEUTRAL_COMPONENT_TESTS; not vendor/runtime acceptance",
+      "human_boundary": "Vendor/native pixel/panel/runtime/physical NOT_RUN",
+      "source_refs": [
+        "native-bar-word-observation",
+        "native-bar-real-observation"
+      ]
+    },
+    {
+      "id": "D46",
+      "feature": "Same-source unbound numeric/static visibility",
+      "historical_disposition": "REIMPLEMENT_AND_TEST",
+      "support_level": "SOURCE_BOUND_UNQUALIFIED",
+      "implementation": [
+        "extended.typed_visibility.none_values",
+        "extended.hmi4_transaction.visibility_none"
+      ],
+      "planned_tests": [
+        "test_typed_bar.NoneTests.test_same_family_unbound_tuple_preserves_type_binding_and_other_bytes",
+        "test_typed_bar.NoneTests.test_guarded_witness_cannot_remove_visibility"
+      ],
+      "limits": "Same-family native None/link1/condition1 witness; only three existing fields; readonly macro-free",
+      "known_history": "Existing native fields observed in hash-pinned host-private native owners",
+      "test_execution": "PASS_0_5_1_NEUTRAL_COMPONENT_TESTS; not vendor/runtime acceptance",
+      "human_boundary": "Vendor/native pixel/panel/runtime/physical NOT_RUN",
+      "source_refs": [
+        "native-bar-word-observation"
+      ]
     }
   ],
   "legacy_tools": [
@@ -2518,6 +2563,42 @@
     {
       "test_name": "test_consolidation_risks.RiskTests.test_new_page_move_clone_and_wrong_navigation_name_refuse",
       "scope": "Original neutral consolidation counterexamples; no vendor acceptance"
+    },
+    {
+      "test_name": "test_typed_bar.BarTests.test_conversion_preserves_every_other_owner_byte",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
+      "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
+    },
+    {
+      "test_name": "test_typed_bar.BarTests.test_witness_type_hash_binding_and_unknown_field_refusals",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
+      "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
+    },
+    {
+      "test_name": "test_typed_bar.BarTests.test_general_audit_rejects_unsupported_writer_indirection_and_model",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
+      "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
+    },
+    {
+      "test_name": "test_typed_bar.BarTests.test_durable_plan_reconstructs_witness_and_rejects_drift",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
+      "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
+    },
+    {
+      "test_name": "test_typed_bar.NoneTests.test_same_family_unbound_tuple_preserves_type_binding_and_other_bytes",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
+      "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
+    },
+    {
+      "test_name": "test_typed_bar.NoneTests.test_guarded_witness_cannot_remove_visibility",
+      "availability_at_authoring": "EXISTS",
+      "execution_status": "PASS_COMPONENT238_SOURCE_0_5_1",
+      "prior_observation": "Neutral guards plus separate host-private saved CLI/MCP qualification; vendor runtime remains unqualified"
     }
   ],
   "private_qualification": {

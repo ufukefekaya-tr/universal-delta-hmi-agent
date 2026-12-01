@@ -247,8 +247,8 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("tests/test_release.py", files)
         matrix = json.loads(files["docs/SUPPORT_MATRIX.json"])
         self.assertEqual({row["id"] for row in matrix["features"]},
-                         {f"D{i:02d}" for i in range(1, 45)} | {f"U{i:02d}" for i in range(1, 10)})
-        self.assertEqual(len(matrix["features"]), 53)
+                         {f"D{i:02d}" for i in range(1, 47)} | {f"U{i:02d}" for i in range(1, 10)})
+        self.assertEqual(len(matrix["features"]), 55)
         legacy = matrix["legacy_tools"]
         self.assertEqual(len(legacy), 22)
         self.assertEqual(sum(row["status"] == "INTENTIONALLY_EXCLUDED" for row in legacy), 4)

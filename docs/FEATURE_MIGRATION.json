@@ -944,6 +944,44 @@
       "support_level": "DISCOVERED_UNQUALIFIED",
       "limitations": "Discovery retained explicitly. No generic builder, native/lifecycle rendering, or runtime qualification; preserve unknown owners or refuse the edit.",
       "evidence_boundary": "Vendor/native pixel/panel/runtime/physical NOT_RUN"
+    },
+    {
+      "id": "D45",
+      "feature": "Source-witnessed readonly Type3.1 REAL2 bar",
+      "legacy_evidence": "Existing native source observations; private witnesses retained on host",
+      "required_disposition": "REIMPLEMENT_AND_TEST",
+      "migration_status": "BACKEND_DISPOSITION_VERIFIED",
+      "implementation": [
+        "extended.typed_bar",
+        "extended.hmi4_transaction.bar_real"
+      ],
+      "test_evidence": [
+        "test_typed_bar.BarTests.test_conversion_preserves_every_other_owner_byte",
+        "test_typed_bar.BarTests.test_witness_type_hash_binding_and_unknown_field_refusals",
+        "test_typed_bar.BarTests.test_general_audit_rejects_unsupported_writer_indirection_and_model",
+        "test_typed_bar.BarTests.test_durable_plan_reconstructs_witness_and_rejects_drift"
+      ],
+      "support_level": "SOURCE_BOUND_UNQUALIFIED",
+      "limitations": "Only observed direct readonly constant0..100 bar; no generic widget/type/scale writer",
+      "evidence_boundary": "Vendor/native pixel/panel/runtime/physical NOT_RUN"
+    },
+    {
+      "id": "D46",
+      "feature": "Same-source unbound numeric/static visibility",
+      "legacy_evidence": "Existing native source observations; private witnesses retained on host",
+      "required_disposition": "REIMPLEMENT_AND_TEST",
+      "migration_status": "BACKEND_DISPOSITION_VERIFIED",
+      "implementation": [
+        "extended.typed_visibility.none_values",
+        "extended.hmi4_transaction.visibility_none"
+      ],
+      "test_evidence": [
+        "test_typed_bar.NoneTests.test_same_family_unbound_tuple_preserves_type_binding_and_other_bytes",
+        "test_typed_bar.NoneTests.test_guarded_witness_cannot_remove_visibility"
+      ],
+      "support_level": "SOURCE_BOUND_UNQUALIFIED",
+      "limitations": "Same-family native None/link1/condition1 witness; only three existing fields; readonly macro-free",
+      "evidence_boundary": "Vendor/native pixel/panel/runtime/physical NOT_RUN"
     }
   ],
   "legacy_tools": [

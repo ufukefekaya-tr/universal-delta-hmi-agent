@@ -1,8 +1,8 @@
-Current source extension: [native service update](NATIVE_SERVICE_UPDATE.md). See the current 69-tool integration inventory; historical release evidence below remains scoped to its original bytes.
+Current source extension: [native service update](NATIVE_SERVICE_UPDATE.md). See the current 83-tool integration inventory; historical release evidence below remains scoped to its original bytes.
 
 # Support matrix
 
-This inventory is not a completion or vendor certificate. The [machine ledger](SUPPORT_MATRIX.json) maps every D01–D44/U01–U09 feature,18file tools,4GUI tools,2excluded save options and R01–R21 regression. [Source identities](../SOURCE_MANIFEST.json) are neutral IDs and raw-byte hashes; private source files and locations are excluded.
+This inventory is not a completion or vendor certificate. The [machine ledger](SUPPORT_MATRIX.json) maps every D01â€“D44/U01â€“U09 feature,18file tools,4GUI tools,2excluded save options and R01â€“R21 regression. [Source identities](../SOURCE_MANIFEST.json) are neutral IDs and raw-byte hashes; private source files and locations are excluded.
 
 The nine common tools consolidate historical file intents: `open_project`, `capabilities`, `inspect`, `plan_changes`, `preview`, `validate`, `apply_plan`, `save_as`, `diff`. Their count does not reduce historical feature scope. Four GUI intents and source-overwrite/editor-reload options are intentionally excluded.
 
@@ -181,3 +181,5 @@ Fixed TRUE/FALSE bit actions remain unqualified without an observed SET/RESET so
 ## Typed readonly visibility0.4.5
 
 [Source-qualified numeric/dash visibility](TYPED_VISIBILITY.md) binds an existing direct/local BOOL visibility operand to an explicit readonly PLC BOOL. The source condition is retained; REAL data type is audited separately. Only readonly5/1 and static10/6 are qualified for these edits. Native compile/runtime remains separate.
+
+D45 and D46 add source-witnessed readonly REAL2 bar conversion and same-source unbound visibility. Their concrete method-level tests and bounded source references are recorded in the JSON ledger and [typed operation contract](TYPED_BAR.md). Native witness files are not distributed.

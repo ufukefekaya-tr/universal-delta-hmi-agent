@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "skill_check": {
+    "status": "PASS",
+    "skill": "delta-hmi",
+    "version": "0.1.0",
+    "mcp": "0.4.0",
+    "source": "06bce4b059f839d54abc60e64390d41bfa26f020",
+    "files": 6,
+    "behavioral_acceptance": "SEPARATE_G4"
+  },
+  "proposal_sha256": "32c23a459c61e2a8b9d634f4b3061f4d49aadd888ea5076b30a7d3d47acd70b1",
+  "files_copied": 93,
+  "no_source_project_opened": true
+}

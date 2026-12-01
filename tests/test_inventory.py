@@ -9,7 +9,7 @@ class InventoryTests(unittest.TestCase):
     def test_every_discovered_feature_has_explicit_pending_or_evidenced_disposition(self):
         doc=json.loads((ROOT/'docs/FEATURE_MIGRATION.json').read_text('utf8'))
         rows=doc['features'];ids=[r['id'] for r in rows]
-        self.assertEqual(set(ids),{f'D{i:02}' for i in range(1,45)}|{f'U{i:02}' for i in range(1,10)})
+        self.assertEqual(set(ids),{f'D{i:02}' for i in range(1,47)}|{f'U{i:02}' for i in range(1,10)})
         self.assertEqual(len(ids),len(set(ids)))
         for row in rows:
             self.assertTrue(row['legacy_evidence'])
