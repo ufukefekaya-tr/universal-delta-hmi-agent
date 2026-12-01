@@ -216,7 +216,7 @@
     "runtime_dependencies": [],
     "installation_required": false
   },
-  "package_version": "0.5.2",
+  "package_version": "0.5.3",
   "proposal_review": {
     "tools": [
       "preview",
@@ -282,7 +282,7 @@
     "changes_native_bytes": false,
     "changes_render_order": false
   },
-  "version": "0.5.2",
+  "version": "0.5.3",
   "optional_dependencies": {
     "visual": "Pillow==12.2.0"
   },
@@ -401,5 +401,39 @@
       "COLORREF"
     ],
     "native_qualified": false
+  },
+  "independent_page_background": {
+    "implemented": true,
+    "headless": true,
+    "native_qualified": false,
+    "operation": "edit_page",
+    "source": "Exactly one reviewed RGB24 Background bank; full sorted source owners",
+    "owned": [
+      "TargetPictureOffset",
+      "BackgroundSize",
+      "OneAppendedRGB24DIB"
+    ],
+    "preserved": [
+      "OtherPagesExact",
+      "OldBankExact",
+      "OtherOpaqueResourcesExact",
+      "ApplicationAuthExact"
+    ],
+    "hashes": [
+      "Source",
+      "Profile",
+      "Page",
+      "SourceDIB",
+      "PNG"
+    ],
+    "refusals": [
+      "APNGincludingoneframe",
+      "RGBtRNS",
+      "Wronghash",
+      "Wrongsharedowners",
+      "Unknownfields",
+      "Combinedoperations",
+      "Ambiguousbanks"
+    ]
   }
 }

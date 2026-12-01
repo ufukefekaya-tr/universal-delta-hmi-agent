@@ -76,6 +76,7 @@ class Service(CoreService):
         r['native_transactions']['operations']+=['visibility_none']
         r['visibility_none']=dict(implemented=True,headless=True,families=[[5,1],[10,6]],witness='SAME_SOURCE_SAME_FAMILY_NONE_1_1',readonly_macrofree=True,native_qualified=False,runtime_qualified=False)
         r['native_transactions']['operations']+=['state_fill']
+        r['independent_page_background']=dict(implemented=True,headless=True,operation='edit_page',exact_page_dib_png_hashes=True,append_only=True,native_qualified=False)
         r['state_fill']=dict(implemented=True,headless=True,family=[2,1],native_type='BOOL',fields=7,exact_state_hash=True,arbitrary_native_writer=False,native_qualified=False)
         r['source_login_clone']=dict(family=[12,3],credential_writer=False,retained_source_only=True)
         r['qualification_state']='SOURCE_BOUND_FILE_TESTED_VENDOR_UNQUALIFIED'
@@ -219,8 +220,8 @@ class Service(CoreService):
             return result
     def plan_native_update(self,candidate_sha256,specification,specification_sha256):
         ops=specification.get('operations') if isinstance(specification,dict) else None
-        if isinstance(ops,list) and any(isinstance(op,dict) and op.get('op') in ('bar_real','visibility_none','state_fill') for op in ops):
-            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed bar, visibility and state-fill proposals')
+        if isinstance(ops,list) and any(isinstance(op,dict) and (op.get('op') in ('bar_real','visibility_none','state_fill') or (op.get('op')=='edit_page' and 'png_base64' in op)) for op in ops):
+            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed bar, visibility, state-fill and independent page background proposals')
         self.checked(candidate_sha256,inspected=True);self.write_scope();hash_value(specification_sha256)
         require(specification_sha256==sha(canonical(specification)),'SPEC_HASH','Exact immutable specification required')
         built=self.native_build(self.current,self.current_profile,specification)

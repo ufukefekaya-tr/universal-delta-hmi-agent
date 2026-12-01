@@ -1,6 +1,6 @@
 {
   "schema": "delta.hmi.source-release.v1",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "files": [
     {
       "path": "__init__.py",
@@ -59,7 +59,7 @@
     },
     {
       "path": "extended/hmi4_bootstrap.py",
-      "sha256": "cd2abb7e1534c8d0cd47996e0f0af8b184e08dcb2b838da4ed164d7f52026007",
+      "sha256": "288f5cbe4d64371b4ab5b4cce3e7b37ad0ec8490980f9e281edca5a1732e9e3c",
       "bytes": 3350
     },
     {
@@ -74,13 +74,13 @@
     },
     {
       "path": "extended/hmi4_service.py",
-      "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75",
-      "bytes": 33029
+      "sha256": "3a9ad90af835883f1623eb21697b19cd0f1f869792c451cd6e1b2268fff8fb0b",
+      "bytes": 33285
     },
     {
       "path": "extended/hmi4_transaction.py",
-      "sha256": "943a88c18bee0a3b35aee629e27868e30144fb7912d61be328a0ddd430ea5930",
-      "bytes": 35989
+      "sha256": "dd44c476b80d89f092d495991c3ce3c021d5dedfefc2151f073499626d4487a4",
+      "bytes": 37191
     },
     {
       "path": "extended/hmi4_visual.py",
@@ -106,6 +106,11 @@
       "path": "extended/neutral_screens.py",
       "sha256": "2b24666dfc52d0d2b342eb99d52d24ccf81e39adcdc828f8aaead42fb6fe2f39",
       "bytes": 6576
+    },
+    {
+      "path": "extended/page_background.py",
+      "sha256": "ea0f728a4b3a885ecd1c54a26a48d6027e3ed6e35367f4e1e561bd1aa256410c",
+      "bytes": 4428
     },
     {
       "path": "extended/register_contract.py",

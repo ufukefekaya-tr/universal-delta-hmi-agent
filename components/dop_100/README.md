@@ -1,6 +1,6 @@
 Current correction: Type7/SubType1 is State Graphic, not a text lookup. Text generation/acceptance is withdrawn; see [withdrawal contract](docs/STATE_LOOKUP.md).
 
-Current source: DIAScreen 0.5.2, with 83 routes including explicit unsupported refusals. See [MCP consolidation](../../docs/MCP_CONSOLIDATION.md) and the source integration inventory. Historical release evidence below remains scoped to its original bytes. Native seeds and reference catalogs remain host-private and are not bundled.
+Current source: DIAScreen 0.5.3, with 83 routes including explicit unsupported refusals. See [MCP consolidation](../../docs/MCP_CONSOLIDATION.md) and the source integration inventory. Historical release evidence below remains scoped to its original bytes. Native seeds and reference catalogs remain host-private and are not bundled.
 
 # Universal DIAScreen HMI Agent
 

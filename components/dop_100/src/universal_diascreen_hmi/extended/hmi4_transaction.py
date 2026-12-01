@@ -109,13 +109,15 @@ def build(raw,profile,spec,lookup_sources=None):
           'bar_real':{'op','page_id','element_id','expected_element_sha256','witness','binding'},
           'visibility_none':{'op','page_id','element_id','expected_element_sha256','witness'},
           'state_fill':{'op','page_id','element_id','expected_element_sha256','color_space','states'},
-          'edit_page':{'op','page_id','expected_page_sha256','titles','descriptions','name','background_page_id'},
+          'edit_page':{'op','page_id','expected_page_sha256','titles','descriptions','name','background_page_id','png_base64','expected_dib_sha256','expected_png_sha256','shared_page_ids'},
           'clone_page':{'op','page_id','expected_page_sha256','new_page_id','name','titles','retain_macros','png_base64'},
           'navigation':common|{'target_page_id','target_name'},
           'background_png':{'op','page_id','expected_dib_sha256','png_base64','shared_page_ids'},
         }.get(kind)
         require(allowed is not None and set(op)<=allowed,'OPERATION_SCOPE','Unsupported operation or unknown argument')
         if kind in ('edit_page','clone_page'):
+            if kind=='edit_page' and set(op)&{'expected_dib_sha256','expected_png_sha256','shared_page_ids'}:
+                require('png_base64' in op,'PAGE_BACKGROUND_SCOPE','Background evidence requires an independent PNG append')
             pid=ident(op.get('page_id'));p=q.page(pid);require(op.get('expected_page_sha256')==sha(q.file.payload[p.section.start:p.end]),'PAGE_DRIFT','Exact source page hash required')
             target=ident(op.get('new_page_id')) if kind=='clone_page' else pid
             key=('page',target);require(key not in claimed,'DUPLICATE_OWNER','Page header owner repeated');claimed.add(key)
@@ -133,13 +135,19 @@ def build(raw,profile,spec,lookup_sources=None):
                     for n,t in enumerate(texts(op[public])):values[stem+f'{n:03d}']=t
             if 'background_page_id' in op:values['PictureOffset']=q.index.number(q.page(ident(op['background_page_id'])).section,'PictureOffset')
             if 'png_base64' in op:
-                require(background is not None,'BACKGROUND','Reviewed background bank required');dib=png_dib(op['png_base64'])
+                require(background is not None,'BACKGROUND','Reviewed background bank required')
+                if kind=='edit_page':
+                    from .page_background import prepare as background_prepare
+                    dib,background_detail=background_prepare(q,background,op,operations,frames)
+                else:dib=png_dib(op['png_base64'])
                 values['PictureOffset']=background.blob_end-background.blob_start+sum(len(b) for b in background_appends);background_appends.append(dib)
             head_end=p.elements[0].section.start if p.elements else p.end
             head=block(q,p.section.start,head_end,[token_patch(q,p.section,k,v,'native page header owner') for k,v in values.items()])
             if kind=='clone_page':clones.append((target,head+q.file.payload[head_end:p.end]))
             else:headers[pid]=head
-            proof.append(dict(op=kind,page_id=pid,target_page_id=target,fields=values));continue
+            detail=dict(op=kind,page_id=pid,target_page_id=target,fields=values)
+            if kind=='edit_page' and 'png_base64' in op:detail['page_background']=background_detail
+            proof.append(detail);continue
         if kind=='background_png':
             require(background is not None,'BACKGROUND','Reviewed background bank required');pid=ident(op.get('page_id'));offset=q.index.number(q.page(pid).section,'PictureOffset')
             owners=sorted(p.page_id for p in q.pages if q.index.number(p.section,'PictureOffset')==offset)
@@ -369,5 +377,13 @@ def build(raw,profile,spec,lookup_sources=None):
         from universal_diascreen_hmi.preview import decode_dib
         frame=next(f for f in validate_reviewed_resources(final,fp['reviewed_resources']) if f.section=='Background');blob=payload[frame.blob_start:frame.blob_end]
         fp['background_sha256']={str(p.page_id):decode_dib(blob,final.index.number(p.section,'PictureOffset'))['frame_sha256'] for p in final.pages}
+    for item in proof:
+        if 'page_background' in item:
+            from .page_background import readback as background_readback
+            banks=[f for f in validate_reviewed_resources(final,fp['reviewed_resources']) if f.section=='Background']
+            require(len(banks)==1,'BACKGROUND_AMBIGUOUS','Exactly one reopened Background bank required')
+            frame=banks[0]
+            op=operations[0]
+            item['page_background_readback']=background_readback(q,background,final,frame,op,item['page_background'])
     profile_check(final,fp)
     return dict(candidate=raw_after,profile=fp,ledger=ledger,proof=dict(operations=proof,pages=len(final.pages),objects=sum(len(p.elements) for p in final.pages),unowned_objects_exact=unowned,application_auth_globalmacros_exact=True,resource_bytes_exact=not(resource_patches or background_appends),resource_DIB_changes=len(resource_patches),resource_DIB_appends=len(background_appends),exact_inverse=True,native_qualified=False,vendor_compile='NOT_RUN'))
