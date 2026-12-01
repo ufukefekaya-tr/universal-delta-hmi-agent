@@ -108,6 +108,7 @@ def build(raw,profile,spec,lookup_sources=None):
           'state_lookup':common|{'donor','binding','view'},
           'bar_real':{'op','page_id','element_id','expected_element_sha256','witness','binding'},
           'visibility_none':{'op','page_id','element_id','expected_element_sha256','witness'},
+          'word_lamp':{'op','page_id','element_id','expected_element_sha256','witness','binding','template_state_value','expected_template_state_sha256','state_count_mode','states'},
           'state_fill':{'op','page_id','element_id','expected_element_sha256','color_space','states'},
           'edit_page':{'op','page_id','expected_page_sha256','titles','descriptions','name','background_page_id','png_base64','expected_dib_sha256','expected_png_sha256','shared_page_ids'},
           'clone_page':{'op','page_id','expected_page_sha256','new_page_id','name','titles','retain_macros','png_base64'},
@@ -159,6 +160,10 @@ def build(raw,profile,spec,lookup_sources=None):
             require(decoded['width']==800 and decoded['height']==480 and len(old)==1152040 and sha(old)==op.get('expected_dib_sha256') and end<=background.blob_end,'DIB_OWNER','Exact source800x480 24bit DIB owner required')
             new=png_dib(op['png_base64']);resource_patches.append(Patch(start,end,old,new,'native same-size source-qualified DIB'));proof.append(dict(op=kind,page_ids=owners,source_dib_sha256=sha(old),candidate_dib_sha256=sha(new)));continue
         p,i,e=checked_selector(q,op);claim(p,i);values={};donor=e
+        if kind=='word_lamp':
+            from .word_lamp import build as word_build
+            new,detail=word_build(q,e,op,contract,profile,lookup_sources or {});replacements[(p,i)]=new
+            proof.append(dict(op=kind,page_id=p,element_id=i,target_page_id=p,target_element_id=i,new_block_sha256=sha(new),word_lamp=detail));continue
         if kind=='state_fill':
             from .state_fill import build as fill_build
             new,detail=fill_build(q,e,op);replacements[(p,i)]=new
@@ -330,6 +335,11 @@ def build(raw,profile,spec,lookup_sources=None):
             if (p.page_id,eid) in claimed:continue
             fe=final.element(p.page_id,eid);require(element_hash(q,e)==element_hash(final,fe),'UNOWNED','Unowned native element changed');unowned+=1
     for op in operations:
+        if op['op']=='word_lamp':
+            from .word_lamp import readback as word_readback
+            p,i=op['page_id'],op['element_id'];detail=word_readback(q,q.element(p,i),final,final.element(p,i),op,contract)
+            next(x for x in proof if x.get('op')=='word_lamp' and x['page_id']==p and x['element_id']==i)['word_lamp_readback']=detail
+            continue
         if op['op']=='state_fill':
             from .state_fill import readback as fill_readback
             p,i=op['page_id'],op['element_id'];detail=fill_readback(q,q.element(p,i),final,final.element(p,i),op)

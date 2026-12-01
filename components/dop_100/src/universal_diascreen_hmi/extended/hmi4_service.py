@@ -77,6 +77,8 @@ class Service(CoreService):
         r['visibility_none']=dict(implemented=True,headless=True,families=[[5,1],[10,6]],witness='SAME_SOURCE_SAME_FAMILY_NONE_1_1',readonly_macrofree=True,native_qualified=False,runtime_qualified=False)
         r['native_transactions']['operations']+=['state_fill']
         r['independent_page_background']=dict(implemented=True,headless=True,operation='edit_page',exact_page_dib_png_hashes=True,append_only=True,native_qualified=False)
+        r['word_lamp']=dict(implemented=True,headless=True,family=[2,1],native_format='WORD1_UNSIGNED',contract_view='INT1_NONNEGATIVE_ENUM',observed_witness_states=4,file_constructor_max_states=128,state_expansion_vendor_qualified=False,native_qualified=False)
+        r['native_transactions']['operations']+=['word_lamp']
         r['state_fill']=dict(implemented=True,headless=True,family=[2,1],native_type='BOOL',fields=7,exact_state_hash=True,arbitrary_native_writer=False,native_qualified=False)
         r['source_login_clone']=dict(family=[12,3],credential_writer=False,retained_source_only=True)
         r['qualification_state']='SOURCE_BOUND_FILE_TESTED_VENDOR_UNQUALIFIED'
@@ -205,11 +207,12 @@ class Service(CoreService):
         sources={};held=[]
         with ExitStack() as stack:
             for op in spec.get('operations',[]):
-                if isinstance(op,dict) and op.get('op')=='bar_real':
-                    d=op.get('witness');require(isinstance(d,dict) and set(d)=={'path','source_sha256','page_id','element_id','element_sha256'},'BAR_WITNESS','Exact native witness descriptor required')
-                    name=d['path'];require(isinstance(name,str) and name and ':' not in name and '\\' not in name and not Path(name).is_absolute() and all(p not in ('','.','..')for p in name.split('/')),'BAR_WITNESS_PATH','Normalized workspace-relative witness required')
-                    hash_value(d['source_sha256']);hash_value(d['element_sha256']);require(all(type(d[k])is int and 0<=d[k]<=65534 for k in ('page_id','element_id')),'BAR_WITNESS','Bounded exact witness selectors required')
-                    data,unchanged=stack.enter_context(immutable_read(self._path(name)));require(sha(data)==d['source_sha256'],'BAR_WITNESS_HASH','Immutable native bar witness changed');sources[d['source_sha256']]=source_intake.complete_prefix(Project(data));held.append(unchanged);continue
+                if isinstance(op,dict) and op.get('op') in ('bar_real','word_lamp'):
+                    prefix='BAR' if op['op']=='bar_real' else 'WORD_LAMP'
+                    d=op.get('witness');require(isinstance(d,dict) and set(d)=={'path','source_sha256','page_id','element_id','element_sha256'},prefix+'_WITNESS','Exact native witness descriptor required')
+                    name=d['path'];require(isinstance(name,str) and name and ':' not in name and '\\' not in name and not Path(name).is_absolute() and all(p not in ('','.','..')for p in name.split('/')),prefix+'_WITNESS_PATH','Normalized workspace-relative witness required')
+                    hash_value(d['source_sha256']);hash_value(d['element_sha256']);require(all(type(d[k])is int and 0<=d[k]<=65534 for k in ('page_id','element_id')),prefix+'_WITNESS','Bounded exact witness selectors required')
+                    data,unchanged=stack.enter_context(immutable_read(self._path(name)));require(sha(data)==d['source_sha256'],prefix+'_WITNESS_HASH','Immutable native witness changed');sources[d['source_sha256']]=source_intake.complete_prefix(Project(data));held.append(unchanged);continue
                 if not isinstance(op,dict) or op.get('op')!='state_lookup':continue
                 d=op.get('donor');require(isinstance(d,dict) and set(d)=={'path','source_sha256','page_id','element_id','element_sha256','template_state_value'},'LOOKUP_DONOR','Exact source donor descriptor required')
                 name=d['path'];require(isinstance(name,str) and name and ':'not in name and '\\'not in name and not Path(name).is_absolute() and all(p not in ('','.','..')for p in name.split('/')),'LOOKUP_DONOR_PATH','Normalized workspace-relative donor path required')
@@ -220,8 +223,8 @@ class Service(CoreService):
             return result
     def plan_native_update(self,candidate_sha256,specification,specification_sha256):
         ops=specification.get('operations') if isinstance(specification,dict) else None
-        if isinstance(ops,list) and any(isinstance(op,dict) and (op.get('op') in ('bar_real','visibility_none','state_fill') or (op.get('op')=='edit_page' and 'png_base64' in op)) for op in ops):
-            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed bar, visibility, state-fill and independent page background proposals')
+        if isinstance(ops,list) and any(isinstance(op,dict) and (op.get('op') in ('bar_real','visibility_none','state_fill','word_lamp') or (op.get('op')=='edit_page' and 'png_base64' in op)) for op in ops):
+            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed bar, visibility, state-fill, WORD lamp and independent page background proposals')
         self.checked(candidate_sha256,inspected=True);self.write_scope();hash_value(specification_sha256)
         require(specification_sha256==sha(canonical(specification)),'SPEC_HASH','Exact immutable specification required')
         built=self.native_build(self.current,self.current_profile,specification)

@@ -18,6 +18,7 @@ def address(v):
 def native_type(q,e):
     t,sub=family(q,e);s=e.section
     if t in (1,2) and q.index.number(s,'MemLen',-1)==0 and q.index.number(s,'MemFmt',-1)==2:return 'BOOL'
+    if (t,sub)==(2,1) and (q.index.number(s,'MemLen',-1),q.index.number(s,'MemFmt',-1))==(1,2):return 'UINT_OR_WORD'
     if (t,sub)==(3,1):
         return {(1,2):'UINT_OR_WORD',(2,5):'REAL'}.get((q.index.number(s,'MemLen',-1),q.index.number(s,'MemFmt',-1)),'UNQUALIFIED')
     if (t,sub) in ((5,1),(6,1),(1,7)):
@@ -77,13 +78,18 @@ def check_binding(q,e,contract,tag_address=None):
     if family(q,e)==(7,1):
         from .state_lookup import withdrawn
         withdrawn()
-    tags=contract_rows(contract);s=e.section;typ=native_type(q,e)
+    tags=contract_rows(contract);s=e.section;typ=native_type(q,e);word_detail=None
     reads=address(field(q,s,'ReadVar'));writes=address(field(q,s,'WriteVar'));uses=[('read',reads),('write',writes)]
     require(any(x for _,x in uses),'BINDING','No native register binding')
     for role,b in uses:
         if b is None:continue
         if tag_address is not None and b['address']!=tag_address:continue
         t=tags.get(b['address']);require(t is not None,'TAG_MISSING','Binding missing from exact typed contract')
+        if family(q,e)==(2,1) and q.index.number(s,'MemLen',-1)==1:
+            from .word_lamp import audit
+            require(role=='read','WORD_LAMP_BINDING','WORD view cannot receive native write acceptance')
+            word_detail=audit(q,e,t)
+            continue
         if family(q,e)==(3,1):
             from .typed_bar import owner
             owner(q,e)
@@ -110,7 +116,9 @@ def check_binding(q,e,contract,tag_address=None):
     if family(q,e)==(1,7):
         t=tags[writes['address']];allowed=t.get('enum')
         require(allowed is not None and str(field(q,s,'SetValue')) in {str(v) for v in allowed},'ENUM','Constant button must target a declared sparse enum value')
-    return dict(type=typ,read=reads,write=writes,status='PASS',scope='Native declared type/width/access/security/wordorder and optional numeric_input fields; not PLC behavioral equivalence')
+    result=dict(type=typ,read=reads,write=writes,status='PASS',scope='Native declared type/width/access/security/wordorder and optional numeric_input fields; not PLC behavioral equivalence')
+    if word_detail is not None:result.update(word_lamp=word_detail,scope='Guarded native WORD1 unsigned / nonnegative INT enum view; no signed-native-type or runtime claim')
+    return result
 def audit_contract(q,contract,contract_sha256,require_all=False,lookup_markers=()):
     hash_value(contract_sha256);require(sha(canonical(contract))==contract_sha256,'CONTRACT_HASH','Contract hash differs');tags=contract_rows(contract)
     rows=[];seen=set();preserved_visibility=[]
@@ -129,6 +137,7 @@ def audit_contract(q,contract,contract_sha256,require_all=False,lookup_markers=(
                     except ValueError as error:rows.append(dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),addresses=[visible['address']],status='FAIL',role='visibility',reason=str(error)))
             declared=[b['address'] for b in bindings if b and b['address'] in tags]
             if declared:
+                binding_details=[]
                 try:
                     marker=next((m for m in lookup_markers if m.get('page_id')==p.page_id and m.get('element_id')==q.index.number(s,'nPartsID')),None)
                     if marker is not None:
@@ -136,10 +145,13 @@ def audit_contract(q,contract,contract_sha256,require_all=False,lookup_markers=(
                         require(len(declared)==1,'LOOKUP_BINDING','One explicit lookup read address required');detail=readback(q,e,marker,tags[declared[0]])
                         rows.append(dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),addresses=declared,status='PASS',lookup=detail));seen.update(declared);continue
                     # A partial contract audits only declared bindings; the full migration contract can require all.
-                    if all(b is None or b['address'] in tags for b in bindings):check_binding(q,e,contract)
+                    if all(b is None or b['address'] in tags for b in bindings):binding_details.append(check_binding(q,e,contract))
                     else:
-                        for adr in declared:check_binding(q,e,contract,adr)
-                    rows.append(dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),addresses=declared,status='PASS'));seen.update(declared)
+                        for adr in declared:binding_details.append(check_binding(q,e,contract,adr))
+                    row=dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),addresses=declared,status='PASS')
+                    views=[x['word_lamp']for x in binding_details if 'word_lamp'in x]
+                    if views:row['word_lamp']=views[0]
+                    rows.append(row);seen.update(declared)
                 except ValueError as error:rows.append(dict(page_id=p.page_id,element_id=q.index.number(s,'nPartsID'),addresses=declared,status='FAIL',reason=str(error)))
     missing=sorted(set(tags)-seen) if require_all else []
     return dict(status='PASS' if not missing and all(x['status']=='PASS' for x in rows) else 'FAIL',contract_sha256=contract_sha256,matched_addresses=len(seen),missing=missing,rows=rows,preserved_visibility=preserved_visibility,native_qualified=False)

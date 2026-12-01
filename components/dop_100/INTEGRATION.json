@@ -216,7 +216,7 @@
     "runtime_dependencies": [],
     "installation_required": false
   },
-  "package_version": "0.5.3",
+  "package_version": "0.5.4",
   "proposal_review": {
     "tools": [
       "preview",
@@ -282,7 +282,7 @@
     "changes_native_bytes": false,
     "changes_render_order": false
   },
-  "version": "0.5.3",
+  "version": "0.5.4",
   "optional_dependencies": {
     "visual": "Pillow==12.2.0"
   },
@@ -435,5 +435,27 @@
       "Combinedoperations",
       "Ambiguousbanks"
     ]
+  },
+  "word_lamp": {
+    "implemented": true,
+    "headless": true,
+    "native_qualified": false,
+    "operation": "word_lamp",
+    "native_family": [
+      2,
+      1
+    ],
+    "native_format": "WORD1_UNSIGNED",
+    "contract_view": "INT1_NONNEGATIVE_ENUM",
+    "source_observed_states": 4,
+    "file_constructor_max_states": 128,
+    "manufacturer_documented_word_limit": 256,
+    "state_expansion_vendor_qualified": false,
+    "style": 3,
+    "style_fill_visibility_qualified": false,
+    "three_languages": true,
+    "source_owner_inverse": true,
+    "state_template_inverse": true,
+    "raw_audit": "GUARDED_SHAPE_AND_ENUM_VIEW; NO_PROVENANCE_OR_RUNTIME_CREDIT"
   }
 }

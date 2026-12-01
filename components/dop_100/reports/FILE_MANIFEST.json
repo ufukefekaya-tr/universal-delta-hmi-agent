@@ -12,8 +12,8 @@
     },
     {
       "path": "INTEGRATION.json",
-      "sha256": "b835a340cc57f95a66ea5da02ee5c884fa1930501cad92eb689b58ea61b0bf18",
-      "size": 11068
+      "sha256": "f9224829bfecc0328b610f2d02b57a44d8fd45256d56dcec55fadd916a73c07a",
+      "size": 11738
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "25dd3416c9b293728854ce0b18768b019a54a044324f0a3f75a2efa7c296d5f7",
-      "size": 8659
+      "sha256": "99c907457ca55f90eb2df4ebc61f3f5bd53577c8d04eae2f22299b7e70815d42",
+      "size": 8875
     },
     {
       "path": "SOURCE_MANIFEST.json",
@@ -92,13 +92,13 @@
     },
     {
       "path": "docs/STATE_LOOKUP.md",
-      "sha256": "80bd61024b82b139f6b48174fa91178e7692d876386514c5738b70aa46514278",
-      "size": 2042
+      "sha256": "76463f3c29d8444d856bf4e062a4c35968f5619699fd85bf1c5e5629094bccbc",
+      "size": 2285
     },
     {
       "path": "docs/SUPPORT_MATRIX.json",
-      "sha256": "0be038e7563c263aae0f8ce9ba4052482b65566155dac8954ca4ce33a9f4c89c",
-      "size": 129413
+      "sha256": "c594a5dfa214e9055885ba406845fd5b9565ff5a57025c6b9ba63b86c5c58b5f",
+      "size": 130093
     },
     {
       "path": "docs/SUPPORT_MATRIX.md",
@@ -114,6 +114,11 @@
       "path": "docs/TYPED_VISIBILITY.md",
       "sha256": "8ed8e4e5980d3d64e5742f5e83c5cd4ac018e044ac5653e1f2dd8a27faa508bb",
       "size": 2821
+    },
+    {
+      "path": "docs/WORD_LAMP.md",
+      "sha256": "a2d1fce44b40a1811cc637cfaacc7d7a48bf81d3782f51fc3d6e35a361e2fe62",
+      "size": 3944
     },
     {
       "path": "docs/WORKFLOW.md",
@@ -137,7 +142,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "0533db1e3f2af7e3fd5aff84486bbd61af299fadb4e3b89d8e5593ef77036fc9",
+      "sha256": "c1e2d96a78a54ea61562fa3cec08ffd5f4d98a2877fa4034c4b0c65a725c14bf",
       "size": 1791
     },
     {
@@ -267,8 +272,8 @@
     },
     {
       "path": "src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
-      "sha256": "30e7be4d234f5887fd9667f5479df47ea941da8f901e005c97bc3f6274374afe",
-      "size": 6455
+      "sha256": "17ca2910ada283c45a19c7e8d46e736a7dc651914cd1da1b56b74bec535a9f68",
+      "size": 6612
     },
     {
       "path": "src/universal_diascreen_hmi/extended/__init__.py",
@@ -302,13 +307,13 @@
     },
     {
       "path": "src/universal_diascreen_hmi/extended/hmi4_bootstrap.py",
-      "sha256": "288f5cbe4d64371b4ab5b4cce3e7b37ad0ec8490980f9e281edca5a1732e9e3c",
+      "sha256": "530e9a0e5772b46ef818aa7434382e2caf42ca5c924d2170cba2943e33615543",
       "size": 3350
     },
     {
       "path": "src/universal_diascreen_hmi/extended/hmi4_inspect.py",
-      "sha256": "27e93c98231307450ad0e06ba451cb71fa5e913250ab58f3cafb76b32c1db0fb",
-      "size": 14920
+      "sha256": "eda2c3ce8aa2f1738005054c061a8d10a42335b8ea78ba4736cfb737abc86830",
+      "size": 15770
     },
     {
       "path": "src/universal_diascreen_hmi/extended/hmi4_registry.py",
@@ -317,18 +322,18 @@
     },
     {
       "path": "src/universal_diascreen_hmi/extended/hmi4_service.py",
-      "sha256": "3a9ad90af835883f1623eb21697b19cd0f1f869792c451cd6e1b2268fff8fb0b",
-      "size": 33285
+      "sha256": "aa1806cc83de2cb174b64ee1d8ecaff5f9bc9da3385113eb6c380d5f39f6639e",
+      "size": 33734
     },
     {
       "path": "src/universal_diascreen_hmi/extended/hmi4_transaction.py",
-      "sha256": "dd44c476b80d89f092d495991c3ce3c021d5dedfefc2151f073499626d4487a4",
-      "size": 37191
+      "sha256": "2130ef37bc86a662b072d22e8ec02d271fd64e5fa03901d1ea74aa8e10399871",
+      "size": 38089
     },
     {
       "path": "src/universal_diascreen_hmi/extended/hmi4_visual.py",
-      "sha256": "3274c7c1d2044db27a933e5e87f9a39be2c61c0ea3cf6e31ed1aa3f59925c04e",
-      "size": 5921
+      "sha256": "5c9bb847b94928048bdceb6f00051fc8b893e1398bae722b2665f67224bb597a",
+      "size": 6566
     },
     {
       "path": "src/universal_diascreen_hmi/extended/journal.py",
@@ -409,6 +414,11 @@
       "path": "src/universal_diascreen_hmi/extended/typed_visibility.py",
       "sha256": "3c0b1ed574b082cfb4faab2fdc4fcec16873508a9ca3b2d1d1a9108af5c1d8c3",
       "size": 6996
+    },
+    {
+      "path": "src/universal_diascreen_hmi/extended/word_lamp.py",
+      "sha256": "5339e4a133804afff0f122e252d872422e0029ffd61cc482df744bc376412c7d",
+      "size": 14712
     },
     {
       "path": "src/universal_diascreen_hmi/extended/worker.py",
@@ -579,6 +589,11 @@
       "path": "tests/test_typed_visibility.py",
       "sha256": "4cf76c10272bf3778cf22c93939586eda6493d7d66774fddc65efe75c6e773a6",
       "size": 10515
+    },
+    {
+      "path": "tests/test_word_lamp.py",
+      "sha256": "718aa63406b6be8f49c6d5172737841279c95db6286c8a21de65256081290ad3",
+      "size": 11076
     },
     {
       "path": "tools/private_qualification.py",

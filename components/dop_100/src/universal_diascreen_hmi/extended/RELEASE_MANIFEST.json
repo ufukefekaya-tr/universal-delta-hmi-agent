@@ -1,6 +1,6 @@
 {
   "schema": "delta.hmi.source-release.v1",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "files": [
     {
       "path": "__init__.py",
@@ -59,13 +59,13 @@
     },
     {
       "path": "extended/hmi4_bootstrap.py",
-      "sha256": "288f5cbe4d64371b4ab5b4cce3e7b37ad0ec8490980f9e281edca5a1732e9e3c",
+      "sha256": "530e9a0e5772b46ef818aa7434382e2caf42ca5c924d2170cba2943e33615543",
       "bytes": 3350
     },
     {
       "path": "extended/hmi4_inspect.py",
-      "sha256": "27e93c98231307450ad0e06ba451cb71fa5e913250ab58f3cafb76b32c1db0fb",
-      "bytes": 14920
+      "sha256": "eda2c3ce8aa2f1738005054c061a8d10a42335b8ea78ba4736cfb737abc86830",
+      "bytes": 15770
     },
     {
       "path": "extended/hmi4_registry.py",
@@ -74,18 +74,18 @@
     },
     {
       "path": "extended/hmi4_service.py",
-      "sha256": "3a9ad90af835883f1623eb21697b19cd0f1f869792c451cd6e1b2268fff8fb0b",
-      "bytes": 33285
+      "sha256": "aa1806cc83de2cb174b64ee1d8ecaff5f9bc9da3385113eb6c380d5f39f6639e",
+      "bytes": 33734
     },
     {
       "path": "extended/hmi4_transaction.py",
-      "sha256": "dd44c476b80d89f092d495991c3ce3c021d5dedfefc2151f073499626d4487a4",
-      "bytes": 37191
+      "sha256": "2130ef37bc86a662b072d22e8ec02d271fd64e5fa03901d1ea74aa8e10399871",
+      "bytes": 38089
     },
     {
       "path": "extended/hmi4_visual.py",
-      "sha256": "3274c7c1d2044db27a933e5e87f9a39be2c61c0ea3cf6e31ed1aa3f59925c04e",
-      "bytes": 5921
+      "sha256": "5c9bb847b94928048bdceb6f00051fc8b893e1398bae722b2665f67224bb597a",
+      "bytes": 6566
     },
     {
       "path": "extended/journal.py",
@@ -166,6 +166,11 @@
       "path": "extended/typed_visibility.py",
       "sha256": "3c0b1ed574b082cfb4faab2fdc4fcec16873508a9ca3b2d1d1a9108af5c1d8c3",
       "bytes": 6996
+    },
+    {
+      "path": "extended/word_lamp.py",
+      "sha256": "5339e4a133804afff0f122e252d872422e0029ffd61cc482df744bc376412c7d",
+      "bytes": 14712
     },
     {
       "path": "extended/worker.py",

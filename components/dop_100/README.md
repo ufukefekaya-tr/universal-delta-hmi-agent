@@ -1,6 +1,6 @@
 Current correction: Type7/SubType1 is State Graphic, not a text lookup. Text generation/acceptance is withdrawn; see [withdrawal contract](docs/STATE_LOOKUP.md).
 
-Current source: DIAScreen 0.5.3, with 83 routes including explicit unsupported refusals. See [MCP consolidation](../../docs/MCP_CONSOLIDATION.md) and the source integration inventory. Historical release evidence below remains scoped to its original bytes. Native seeds and reference catalogs remain host-private and are not bundled.
+Current source: DIAScreen 0.5.4, with 83 routes including explicit unsupported refusals. See [MCP consolidation](../../docs/MCP_CONSOLIDATION.md) and the source integration inventory. Historical release evidence below remains scoped to its original bytes. Native seeds and reference catalogs remain host-private and are not bundled.
 
 # Universal DIAScreen HMI Agent
 
@@ -87,3 +87,5 @@ Use an environment in which the package is installed. Final test counts, exact r
 Version 0.1.1 adds exact proposal review before application and explicit coordinate-ordered inspection. The 0.1.0 pre-application preview workflow claim is withdrawn by DIA-R2: those tools selected only the current candidate. Original 0.1.0 packages and reports remain historical evidence, not acceptance of 0.1.1. See [regressions](docs/REGRESSIONS.md).
 
 See [architecture](docs/ARCHITECTURE.md), [workflow](docs/WORKFLOW.md), [support matrix](docs/SUPPORT_MATRIX.md), [regressions](docs/REGRESSIONS.md), and [provenance](docs/PROVENANCE.md). Private native samples, paths, symbols and fonts are excluded from the package. Original distributed code is [Apache-2.0 licensed](LICENSE); see [NOTICE](NOTICE.md) for third-party and proprietary material boundaries.
+
+Current WORD text route: [WORD_LAMP.md](docs/WORD_LAMP.md). Genuine Type2 WORD source witness and bounded frame construction are available; Type7 text remains withdrawn and vendor rendering/runtime remain separate.

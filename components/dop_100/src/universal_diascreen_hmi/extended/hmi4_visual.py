@@ -42,7 +42,7 @@ def render(q,profile,page_id,language,values=None):
     values=values or {};require(isinstance(values,dict) and len(values)<=4096,'FIXTURE','Bounded explicit synthetic values only')
     page=q.page(page_id);frames=validate_reviewed_resources(q,profile['reviewed_resources']);frame=next((f for f in frames if f.section=='Background'),None);require(frame is not None,'BACKGROUND','Reviewed background bank required')
     from universal_diascreen_hmi.preview import decode_dib
-    b=decode_dib(q.file.payload[frame.blob_start:frame.blob_end],q.index.number(page.section,'PictureOffset'));im=Image.frombytes('RGB',(800,480),b['rgb']);d=ImageDraw.Draw(im);issues=[]
+    b=decode_dib(q.file.payload[frame.blob_start:frame.blob_end],q.index.number(page.section,'PictureOffset'));im=Image.frombytes('RGB',(800,480),b['rgb']);d=ImageDraw.Draw(im);issues=[];word_selection=[]
     for e in page.elements:
         s=e.section;typ=family(q,e);adr=field(q,s,'ReadVar','None');value=values.get(adr,0)
         if typ==(7,1):
@@ -52,6 +52,12 @@ def render(q,profile,page_id,language,values=None):
             if visible not in values:issues.append(dict(code='VISIBILITY_UNEVALUATED',element=q.index.number(s,'nPartsID'),address=visible))
             elif bool(values[visible])!=(not bool(q.index.number(s,'VisibleCondition',0))):continue
         states=[st for st in e.states if q.index.number(st,'Value')==value]
+        if typ==(2,1) and q.index.number(s,'MemLen',-1)==1:
+            from .word_lamp import owner
+            owner(q,e)
+            if not states or type(value)is not int:
+                issues.append(dict(code='WORD_LAMP_VALUE_OUTSIDE_VIEW',element=q.index.number(s,'nPartsID')));continue
+            word_selection.append(dict(element_id=q.index.number(s,'nPartsID'),input_value=value,state_value=q.index.number(states[0],'Value'),language=language,text=q.index.text(states[0],'wTextLen'+str(language),'').rstrip('\0'),state_sha256=sha(q.file.payload[states[0].start:states[0].end])))
         chosen=states[0] if states else e.states[0];st=state_row(q,chosen);text=st['text'][language]
         if typ[0] in (5,6):
             from .hmi4_inspect import numeric,dec
@@ -68,4 +74,4 @@ def render(q,profile,page_id,language,values=None):
     out=Image.new('RGB',(800,508),'#172D43');out.paste(im,(0,28));draw=ImageDraw.Draw(out);f,_=font('Arial',11,False)
     draw.text((8,8),'SYNTHETIC SAVED NATIVE LAYERS - NOT VENDOR PIXELS OR RUNTIME',font=f,fill='white')
     buffer=BytesIO();out.save(buffer,format='PNG');raw=buffer.getvalue()
-    return dict(candidate_sha256=sha(q.file.original),page_id=page_id,language=language,png_base64=base64.b64encode(raw).decode(),png_sha256=sha(raw),issues=issues,scope='SYNTHETIC_NATIVE_SAVED_LAYERS',runtime_qualified=False)
+    return dict(candidate_sha256=sha(q.file.original),page_id=page_id,language=language,png_base64=base64.b64encode(raw).decode(),png_sha256=sha(raw),issues=issues,word_lamp_selection=word_selection,scope='SYNTHETIC_NATIVE_SAVED_LAYERS',runtime_qualified=False)
