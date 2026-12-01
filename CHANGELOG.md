@@ -1,5 +1,9 @@
 # DIAScreen component0.5.2
 
+## 0.5.3
+
+Add an exact hash-bound PNG append for one existing page, preserving shared source backgrounds and every other page. Static opaque RGB PNG only; APNG/transparency and ambiguous banks refuse. Vendor/runtime qualification remains separate.
+
 Withdraws the incorrect Type7 State Graphic text interpretation after human vendor UI/emulator counterevidence. Generation and audit credit fail closed; text metrics exclude ignored graphic metadata. Source-safe retirement to existing BOOL/static controls remains available. A real WORD text producer remains unqualified.
 
 # DIAScreen component 0.5.1

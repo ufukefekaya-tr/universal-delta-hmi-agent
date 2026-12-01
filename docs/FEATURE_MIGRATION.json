@@ -1277,5 +1277,39 @@
     ],
     "native_qualified": false,
     "runtime_qualified": false
+  },
+  "independent_page_background_extension": {
+    "implemented": true,
+    "headless": true,
+    "native_qualified": false,
+    "operation": "edit_page",
+    "source": "Exactly one reviewed RGB24 Background bank; full sorted source owners",
+    "owned": [
+      "TargetPictureOffset",
+      "BackgroundSize",
+      "OneAppendedRGB24DIB"
+    ],
+    "preserved": [
+      "OtherPagesExact",
+      "OldBankExact",
+      "OtherOpaqueResourcesExact",
+      "ApplicationAuthExact"
+    ],
+    "hashes": [
+      "Source",
+      "Profile",
+      "Page",
+      "SourceDIB",
+      "PNG"
+    ],
+    "refusals": [
+      "APNGincludingoneframe",
+      "RGBtRNS",
+      "Wronghash",
+      "Wrongsharedowners",
+      "Unknownfields",
+      "Combinedoperations",
+      "Ambiguousbanks"
+    ]
   }
 }

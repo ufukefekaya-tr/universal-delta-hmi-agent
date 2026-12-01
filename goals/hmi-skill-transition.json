@@ -150,13 +150,13 @@
       "state": "PASS",
       "evidence": [
         {
-          "path": "reports/hmi_skill/u15/G1_REVALIDATED.json",
-          "sha256": "1b2e06293465b9c09cf80febaa98dfb8f38a52a08f737e94b12a70540d40ce53"
+          "path": "reports/hmi_skill/u17/G1_REVALIDATED.json",
+          "sha256": "d7dfdf38c6c0a9bea4cdba64e1d09a3fea522d3ebe5892eaf494bfaf5c4d40b9"
         }
       ],
       "open_findings": [],
       "next_step": null,
-      "reopen_reason": "Type7 is State Graphic, not text; source-only old tests did not establish display",
+      "reopen_reason": "U17 standalone page background source and exact compatibility pin change",
       "rollback": "Immutable baseline and new-only versioned artifacts",
       "history": [
         {
@@ -392,16 +392,105 @@
           "state": "PASS",
           "reason": "U15/U16 source-bound revalidation; Type7 text claim withdrawn; no vendor/runtime acceptance",
           "source_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450"
+        },
+        {
+          "state": "PASS",
+          "evidence": [
+            {
+              "path": "reports/hmi_skill/u15/G1_REVALIDATED.json",
+              "sha256": "1b2e06293465b9c09cf80febaa98dfb8f38a52a08f737e94b12a70540d40ce53"
+            }
+          ],
+          "accepted_subjects": [
+            {
+              "path": "components/dop_100/INTEGRATION.json",
+              "sha256": "db55144deb86adc4201683bfb21a4cee9d8803eaacd6a17000a83b0cbe51f849"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
+              "sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/common.py",
+              "sha256": "b9ce51bef1b4fd18abcb546110aa195886648387b6219b6e055fa95b0a7de78d"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/core.py",
+              "sha256": "03d3dbd47da35225d2bcc59e5a3170a5c0be7bd0a81f6445fb52c270049811b8"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_registry.py",
+              "sha256": "933254f3afc36ce1b55be506f253c99ae9959e8d472f1bb535ee314f368a8444"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_service.py",
+              "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/neutral_screens.py",
+              "sha256": "2b24666dfc52d0d2b342eb99d52d24ccf81e39adcdc828f8aaead42fb6fe2f39"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/template_catalog.py",
+              "sha256": "1ca21b4646fd9bbc9417442e7d6de5a67bc5fd0e171805037f2ea1e4382fb36d"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/template_lifecycle.py",
+              "sha256": "d32e075b16c4784401adaf83ebaba041c250f7e525507cb6011a5ceae52868c7"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/transport.py",
+              "sha256": "9c868e1627401a2a961a257aa83b22ea6e3c72d7b21a2914037b8698ca50b528"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/session.py",
+              "sha256": "0ebc337d3d19fe6f5b48d8aea3ece27e373bc600a392e5d714a5428a9cc8fff9"
+            },
+            {
+              "path": "components/dop_100/tests/test_reference_surface.py",
+              "sha256": "0c8c2f0bed87364afa62a234390a436b05cbfee06ba2c125d6c78213251ab628"
+            },
+            {
+              "path": "components/dop_100/tests/test_resource_bank_surface.py",
+              "sha256": "c95dcdae8a4bfe131905b675eac380795271e165912a04d72c3b5b4b343623f6"
+            },
+            {
+              "path": "components/dop_100/tests/test_template_lifecycle.py",
+              "sha256": "f95b172a061d3692af40df39f69e2d2c9a6c5d36386132f77f5bf038c8905652"
+            },
+            {
+              "path": "docs/HMI_SKILL_MIGRATION.json",
+              "sha256": "a77a007ca9ba6c8d5c59abdac37b207f12f652891cc3de5919fd25f4cc595cb0"
+            },
+            {
+              "path": "docs/TEMPLATE_CATALOG.md",
+              "sha256": "6ba55171cd6c87cf641e759e3178d3022b458727159455ae4cf4136a35830743"
+            },
+            {
+              "path": "src/delta_hmi/gateway.py",
+              "sha256": "058187bf8d0ccd63b9caa0414d6f9d88cadc6125ea7fcec2fb72635203e68370"
+            },
+            {
+              "path": "tests/test_diascreen_gateway.py",
+              "sha256": "590979b6ae0cf1afd727a11391bfa98d25646f7fd51e67c6298a3c8ff4dfb09c"
+            }
+          ],
+          "reason": "Prior0.5.2 source accepted; reopen for U17 additive background route"
+        },
+        {
+          "state": "PASS",
+          "source_commit": "7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13",
+          "reason": "U17 source-only compatibility revalidation; no vendor qualification"
         }
       ],
       "accepted_subjects": [
         {
           "path": "components/dop_100/INTEGRATION.json",
-          "sha256": "db55144deb86adc4201683bfb21a4cee9d8803eaacd6a17000a83b0cbe51f849"
+          "sha256": "b835a340cc57f95a66ea5da02ee5c884fa1930501cad92eb689b58ea61b0bf18"
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
-          "sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64"
+          "sha256": "30e7be4d234f5887fd9667f5479df47ea941da8f901e005c97bc3f6274374afe"
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/common.py",
@@ -417,7 +506,7 @@
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_service.py",
-          "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75"
+          "sha256": "3a9ad90af835883f1623eb21697b19cd0f1f869792c451cd6e1b2268fff8fb0b"
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/neutral_screens.py",
@@ -536,13 +625,13 @@
       "state": "PASS",
       "evidence": [
         {
-          "path": "reports/hmi_skill/u15/G2_REVALIDATED.json",
-          "sha256": "2d6d16a8f21b3bc3396aba4d8714a5f8767a223e8236d86541477a0a5ca15d25"
+          "path": "reports/hmi_skill/u17/G2_REVALIDATED.json",
+          "sha256": "b194149d9fee9245db00f9cca3eb12bd90a8b3f74a836fcd0f264eef0d5ddc79"
         }
       ],
       "open_findings": [],
       "next_step": null,
-      "reopen_reason": "Type7 is State Graphic, not text; source-only old tests did not establish display",
+      "reopen_reason": "U17 standalone page background source and exact compatibility pin change",
       "rollback": "Immutable baseline and new-only versioned artifacts",
       "history": [
         {
@@ -1074,6 +1163,275 @@
           "state": "PASS",
           "reason": "U15/U16 source-bound revalidation; Type7 text claim withdrawn; no vendor/runtime acceptance",
           "source_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450"
+        },
+        {
+          "state": "PASS",
+          "evidence": [
+            {
+              "path": "reports/hmi_skill/u15/G2_REVALIDATED.json",
+              "sha256": "2d6d16a8f21b3bc3396aba4d8714a5f8767a223e8236d86541477a0a5ca15d25"
+            }
+          ],
+          "accepted_subjects": [
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/__init__.py",
+              "sha256": "9c174a85806daebb4a7758ab3c5a04b8e4e699a287750362050d0c96dee8d5ea"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/cli.py",
+              "sha256": "4a3a4dbd7bafba3ceef3aadf9999bf5261c3647bb77e29627e1fab57e5b0bc02"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/contracts.py",
+              "sha256": "6c03cd57c9ddb419f19d926c3e87b2d7bf1bffe54dd8647e1ee332b98900bfc2"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/deletion_guard.py",
+              "sha256": "2b42ca4149fe3591988caab06df3e94e02997e0822b62af818e713927a79fa46"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/errors.py",
+              "sha256": "a66c5c1369f5786bb186bc02a7cda4f67ebbfe6d2ab6c52989e311d11ca7a8a3"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/__init__.py",
+              "sha256": "2d10750f1f0e23d3aa56b2def40eafff5313f7f2cc7481d6eeb15dbcff2c816d"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/catalog.py",
+              "sha256": "ec25fcaf0be23e9c5ab447be5e214e3aca41d67bf978eed52f3c9e7dd58302c3"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/common.py",
+              "sha256": "b9ce51bef1b4fd18abcb546110aa195886648387b6219b6e055fa95b0a7de78d"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/core.py",
+              "sha256": "03d3dbd47da35225d2bcc59e5a3170a5c0be7bd0a81f6445fb52c270049811b8"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/file_ownership.py",
+              "sha256": "2d939117377eb0b2774722770a1260f76b23a009611020f0cf6249e9f9b6cc29"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_artifacts.py",
+              "sha256": "72d2e013b43b1eb5eab27e3bfa1b14e91ccdd7a138a5f07722567bab927db403"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_bootstrap.py",
+              "sha256": "cd2abb7e1534c8d0cd47996e0f0af8b184e08dcb2b838da4ed164d7f52026007"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_inspect.py",
+              "sha256": "27e93c98231307450ad0e06ba451cb71fa5e913250ab58f3cafb76b32c1db0fb"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_registry.py",
+              "sha256": "933254f3afc36ce1b55be506f253c99ae9959e8d472f1bb535ee314f368a8444"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_service.py",
+              "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_transaction.py",
+              "sha256": "943a88c18bee0a3b35aee629e27868e30144fb7912d61be328a0ddd430ea5930"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_visual.py",
+              "sha256": "3274c7c1d2044db27a933e5e87f9a39be2c61c0ea3cf6e31ed1aa3f59925c04e"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/journal.py",
+              "sha256": "1230ef74ac14fd101ae5b928f43e98b65631afd053b97dc9f4f4389cab19a3ca"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/native_index.py",
+              "sha256": "9323ca8d29945d2516b70589961c55e63280bf73761ec2ba49820f198d5a9afb"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/native_resource_intake.py",
+              "sha256": "1f6f497f91cf4506d3f328cb979c092d990c7fbec67315e72fa1823fbc4018a4"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/neutral_screens.py",
+              "sha256": "2b24666dfc52d0d2b342eb99d52d24ccf81e39adcdc828f8aaead42fb6fe2f39"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/register_contract.py",
+              "sha256": "e70e8be0382a81939391788196ecc48b0110c9d8128f4a9de951b80f4945a7dd"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/runner.py",
+              "sha256": "e7eff464fd19e12307e08d6f9263befe2ba0f0998e81d279c5b975732af7bdd4"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/source_intake.py",
+              "sha256": "7e49f2a4071885b7e889793c1e530ad41c5e3824f8b0509eee21d4933d75339b"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/state_lookup.py",
+              "sha256": "9c4cfe169c01bd9d7629ddf01af0b946f35dec3faaab2350eef70c9c3e4132cf"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/template_catalog.py",
+              "sha256": "1ca21b4646fd9bbc9417442e7d6de5a67bc5fd0e171805037f2ea1e4382fb36d"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/template_lifecycle.py",
+              "sha256": "d32e075b16c4784401adaf83ebaba041c250f7e525507cb6011a5ceae52868c7"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/tool_support.py",
+              "sha256": "3748d73913b44917ed18f92a1608cdac72e46aabd919acef7db23e076cac2616"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/transport.py",
+              "sha256": "9c868e1627401a2a961a257aa83b22ea6e3c72d7b21a2914037b8698ca50b528"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/typed_visibility.py",
+              "sha256": "3c0b1ed574b082cfb4faab2fdc4fcec16873508a9ca3b2d1d1a9108af5c1d8c3"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/worker.py",
+              "sha256": "afb5bfd90c34d7ac239afe9693747cb6652ba0cdbd9dd1eec7463c7abe7ad122"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/macros.py",
+              "sha256": "9477445b60610e836ffb44b77e72e0d09c54b75e1e0192cfffd9d854bccd78a5"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/native.py",
+              "sha256": "85b3a22c48905d6bf21140b971e37294abac7af7291b800aaa3962dc35ad700d"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/operations.py",
+              "sha256": "70bf2c9a4d97e88557d9c3758403bfe3bd2b7ed9a404d62b4b28ccdc88f598eb"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/preview.py",
+              "sha256": "957d78309bed4c9f8c66885d8339680388bc0e4e15a825216e6a4e6f7c37d962"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/resources.py",
+              "sha256": "312aa3adc6a91b87703b748787a223510fbed29559a7f01d126d47a6ee0390b7"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/session.py",
+              "sha256": "0ebc337d3d19fe6f5b48d8aea3ece27e373bc600a392e5d714a5428a9cc8fff9"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/symbols.py",
+              "sha256": "1d5e26a918144801436ae287c4b4a03a43c5eda2c21c4227b615070a8d45574e"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
+              "sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64"
+            },
+            {
+              "path": "src/delta_hmi/__init__.py",
+              "sha256": "8c78fdd15aa2ca4932b3ae84a7c3f079a4f46553aef01c6c70c01ef36cf126c4"
+            },
+            {
+              "path": "src/delta_hmi/cli.py",
+              "sha256": "40d8e3a7e0054e635afebf62083602302596bebbe7c46a28cfb23a54a2b44520"
+            },
+            {
+              "path": "src/delta_hmi/config.py",
+              "sha256": "a690ba5da690604d97542b6e94f5e52facd5c13143a518e44b45e07094339e66"
+            },
+            {
+              "path": "src/delta_hmi/gateway.py",
+              "sha256": "058187bf8d0ccd63b9caa0414d6f9d88cadc6125ea7fcec2fb72635203e68370"
+            },
+            {
+              "path": "pyproject.toml",
+              "sha256": "06842d16bb50b1ed8e9f63d15b9bcab6492896e512e7066e7f3b1ad290cd3e27"
+            },
+            {
+              "path": "components/dop_100/pyproject.toml",
+              "sha256": "86e3cbeef6d3dfd711619b775ebad7a0323a36a43fb01f5f728ef0769290bb12"
+            },
+            {
+              "path": "components/dop_100/INTEGRATION.json",
+              "sha256": "db55144deb86adc4201683bfb21a4cee9d8803eaacd6a17000a83b0cbe51f849"
+            },
+            {
+              "path": "components/dop_100/tools/session_guard.py",
+              "sha256": "73fcc08ef499b5ff1f95278fad92a63081006d9052be4a48caa2ea3d51663ab8"
+            },
+            {
+              "path": "components/dop_100/tests/test_consolidation_risks.py",
+              "sha256": "392f51fe44830dc5b85453657c5925e81e93f739991f0a512efe28129ffcd94a"
+            },
+            {
+              "path": "components/dop_100/tests/test_template_lifecycle.py",
+              "sha256": "f95b172a061d3692af40df39f69e2d2c9a6c5d36386132f77f5bf038c8905652"
+            },
+            {
+              "path": "tests/test_diascreen_gateway.py",
+              "sha256": "590979b6ae0cf1afd727a11391bfa98d25646f7fd51e67c6298a3c8ff4dfb09c"
+            },
+            {
+              "path": "tests/test_vendored_guard.py",
+              "sha256": "e85bd7c75fb2eb713856bfc0a6cf63b8109e2e753c933afd1569b546c6bd3ff2"
+            },
+            {
+              "path": "docs/MCP_CONSOLIDATION.md",
+              "sha256": "8810078a794b87e47b5f85ba93e2a0b7273df9194a67f62995b60b116bb6a857"
+            },
+            {
+              "path": "docs/SUPPORT.md",
+              "sha256": "f41c2716ab683a9bb1a0e5654111d02260c6da8fc9600d438e11a8b04d3a3373"
+            },
+            {
+              "path": "reports/TYPED_VISIBILITY.json",
+              "sha256": "d6954595127a199f7bccb1c03cf8c28168a204ad80cbb7c5b816817d5d75bc15"
+            },
+            {
+              "path": "reports/hmi_skill/G2_INDEPENDENT_REVIEW.json",
+              "sha256": "552aa876fb45f7b7f68b8669614d69a7acd53fac67c339851d2c29b3b642ce7f"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/typed_bar.py",
+              "sha256": "7ef46d5ab5eba0a519a563e40b76842f5fbea51bb3d9a1a970b85dda0414b0ae"
+            },
+            {
+              "path": "components/dop_100/tests/test_typed_bar.py",
+              "sha256": "1d7f6dd5fdeb0ae209eefdc5039393666357fc17f5fb7877a4b8271172b89477"
+            },
+            {
+              "path": "components/dop_100/docs/TYPED_BAR.md",
+              "sha256": "f895004ff028e38e821459320721161d9e1094f75723c8fd948c11e8b9cfcad2"
+            },
+            {
+              "path": "components/dop_100/src/universal_diascreen_hmi/extended/state_fill.py",
+              "sha256": "31c4be53f2af0bc636cd92f10acd10db6bb61c7dc0a11d1c0c694247b918a2e3"
+            },
+            {
+              "path": "components/dop_100/tests/test_state_fill.py",
+              "sha256": "777c895ff998c5a207c51e194daf0e42d43691c8e7af6b1ea6564faab0bfdc0b"
+            },
+            {
+              "path": "components/dop_100/tests/test_text_withdrawal.py",
+              "sha256": "4def2069125498d746d045ac2aece7dd832afd8b707e900d804f0d27ac361d7b"
+            },
+            {
+              "path": "components/dop_100/docs/STATE_FILL.md",
+              "sha256": "4840506a50aea65d14e60a107a1c2d644bc95924ef4ba5f75b8e9377024ff29c"
+            },
+            {
+              "path": "components/dop_100/docs/STATE_LOOKUP.md",
+              "sha256": "80bd61024b82b139f6b48174fa91178e7692d876386514c5738b70aa46514278"
+            }
+          ],
+          "reason": "Prior0.5.2 source accepted; reopen for U17 additive background route"
+        },
+        {
+          "state": "PASS",
+          "source_commit": "7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13",
+          "reason": "U17 source-only compatibility revalidation; no vendor qualification"
         }
       ],
       "accepted_subjects": [
@@ -1123,7 +1481,7 @@
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_bootstrap.py",
-          "sha256": "cd2abb7e1534c8d0cd47996e0f0af8b184e08dcb2b838da4ed164d7f52026007"
+          "sha256": "288f5cbe4d64371b4ab5b4cce3e7b37ad0ec8490980f9e281edca5a1732e9e3c"
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_inspect.py",
@@ -1135,11 +1493,11 @@
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_service.py",
-          "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75"
+          "sha256": "3a9ad90af835883f1623eb21697b19cd0f1f869792c451cd6e1b2268fff8fb0b"
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_transaction.py",
-          "sha256": "943a88c18bee0a3b35aee629e27868e30144fb7912d61be328a0ddd430ea5930"
+          "sha256": "dd44c476b80d89f092d495991c3ce3c021d5dedfefc2151f073499626d4487a4"
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_visual.py",
@@ -1231,7 +1589,7 @@
         },
         {
           "path": "components/dop_100/src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
-          "sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64"
+          "sha256": "30e7be4d234f5887fd9667f5479df47ea941da8f901e005c97bc3f6274374afe"
         },
         {
           "path": "src/delta_hmi/__init__.py",
@@ -1255,11 +1613,11 @@
         },
         {
           "path": "components/dop_100/pyproject.toml",
-          "sha256": "86e3cbeef6d3dfd711619b775ebad7a0323a36a43fb01f5f728ef0769290bb12"
+          "sha256": "0533db1e3f2af7e3fd5aff84486bbd61af299fadb4e3b89d8e5593ef77036fc9"
         },
         {
           "path": "components/dop_100/INTEGRATION.json",
-          "sha256": "db55144deb86adc4201683bfb21a4cee9d8803eaacd6a17000a83b0cbe51f849"
+          "sha256": "b835a340cc57f95a66ea5da02ee5c884fa1930501cad92eb689b58ea61b0bf18"
         },
         {
           "path": "components/dop_100/tools/session_guard.py",
@@ -1283,7 +1641,7 @@
         },
         {
           "path": "docs/MCP_CONSOLIDATION.md",
-          "sha256": "8810078a794b87e47b5f85ba93e2a0b7273df9194a67f62995b60b116bb6a857"
+          "sha256": "752c2f7361f2a280418171549f6ed777c1fd7a869e33c6a8812680af48f4e5a7"
         },
         {
           "path": "docs/SUPPORT.md",
@@ -1328,6 +1686,18 @@
         {
           "path": "components/dop_100/docs/STATE_LOOKUP.md",
           "sha256": "80bd61024b82b139f6b48174fa91178e7692d876386514c5738b70aa46514278"
+        },
+        {
+          "path": "components/dop_100/src/universal_diascreen_hmi/extended/page_background.py",
+          "sha256": "ea0f728a4b3a885ecd1c54a26a48d6027e3ed6e35367f4e1e561bd1aa256410c"
+        },
+        {
+          "path": "components/dop_100/tests/test_page_background.py",
+          "sha256": "8451f76c3d30c3c973a1dd65551b1e54fa8d11f9e8d1fae97c067c3c7c7dd487"
+        },
+        {
+          "path": "components/dop_100/docs/PAGE_BACKGROUND.md",
+          "sha256": "e3a7e43ba2d907b3aa07f3baf2b57601b71c34dd6a65863b24caa2bd200a29cf"
         }
       ]
     },
@@ -1373,13 +1743,13 @@
       "state": "PASS",
       "evidence": [
         {
-          "path": "reports/hmi_skill/u15/G3_REVALIDATED.json",
-          "sha256": "472a31cf8ee3296d6dd693557273ddf6577be720602cbd59e99ec832b427ef74"
+          "path": "reports/hmi_skill/u17/G3_REVALIDATED.json",
+          "sha256": "45e644c637047911de54348cec7d0f808ea45f2261b4f99bebcce725dff0ab11"
         }
       ],
       "open_findings": [],
       "next_step": null,
-      "reopen_reason": "Type7 is State Graphic, not text; source-only old tests did not establish display",
+      "reopen_reason": "U17 standalone page background source and exact compatibility pin change",
       "rollback": "Immutable baseline and new-only versioned artifacts",
       "history": [
         {
@@ -1577,6 +1947,67 @@
           "state": "PASS",
           "reason": "U15/U16 source-bound revalidation; Type7 text claim withdrawn; no vendor/runtime acceptance",
           "source_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450"
+        },
+        {
+          "state": "PASS",
+          "evidence": [
+            {
+              "path": "reports/hmi_skill/u15/G3_REVALIDATED.json",
+              "sha256": "472a31cf8ee3296d6dd693557273ddf6577be720602cbd59e99ec832b427ef74"
+            }
+          ],
+          "accepted_subjects": [
+            {
+              "path": "skills/delta-hmi/agents/openai.yaml",
+              "sha256": "830c449d7f96f7c3d1be9c0e7ee583e8d632bfac64d526493d7bf49c5c863cf0"
+            },
+            {
+              "path": "skills/delta-hmi/compatibility.json",
+              "sha256": "1b4dc37c666961c735349a5809320159a9c1b653a80b945ff8d085fd2345aafa"
+            },
+            {
+              "path": "skills/delta-hmi/LICENSE",
+              "sha256": "8d49f6d79d64fc05133efbed47a21af6b4ce74e8460077436bea22e5fc90d810"
+            },
+            {
+              "path": "skills/delta-hmi/references/dop-100.md",
+              "sha256": "d47461f6d3ee222330249ecddb752fe0362658c79ba8a72fda4523f2e6b61154"
+            },
+            {
+              "path": "skills/delta-hmi/references/dop-b.md",
+              "sha256": "73ed05ca9f8d844a3b754de94b9c13c58683d46f7b60030fc2a9eb1f3a1d8f4c"
+            },
+            {
+              "path": "skills/delta-hmi/SKILL.md",
+              "sha256": "d7441f02b8e2743957fd7a3c8cbaeb323f035346164921a174b4edb0af669357"
+            },
+            {
+              "path": "tools/check_skill.py",
+              "sha256": "28cf4c798a563b5d041900cc46e8c58af37b43ef933ee51d2c5c76442f90ad69"
+            },
+            {
+              "path": "tests/test_skill_contract.py",
+              "sha256": "819a84d29a656cd29eb43f8872b5cb90e0f258841badffc1fc6c2196a4588bc2"
+            },
+            {
+              "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
+              "sha256": "45f7830740713639398531f36d37757a895388209b44f37685b568afe2d64be4"
+            },
+            {
+              "path": "NOTICE",
+              "sha256": "45e33d1d157aa4b4ba84f24375e7c8f63e7c71555252a54e42c304b02aa1e467"
+            },
+            {
+              "path": "THIRD_PARTY_NOTICES.md",
+              "sha256": "3e012dee4aa32cb2fb9d3bc1711bcee66a52da4206b60a65ed710f9553d99f8a"
+            }
+          ],
+          "reason": "Prior0.5.2 source accepted; reopen for U17 additive background route"
+        },
+        {
+          "state": "PASS",
+          "source_commit": "7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13",
+          "reason": "U17 source-only compatibility revalidation; no vendor qualification"
         }
       ],
       "accepted_subjects": [
@@ -1586,7 +2017,7 @@
         },
         {
           "path": "skills/delta-hmi/compatibility.json",
-          "sha256": "1b4dc37c666961c735349a5809320159a9c1b653a80b945ff8d085fd2345aafa"
+          "sha256": "f682a59c3bb88981bff6103c069baec0c98b211f586f7bb45339a1b8440b7019"
         },
         {
           "path": "skills/delta-hmi/LICENSE",
@@ -1614,7 +2045,7 @@
         },
         {
           "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
-          "sha256": "45f7830740713639398531f36d37757a895388209b44f37685b568afe2d64be4"
+          "sha256": "b3703822f8cb91f8750d390fb9e02b5a18a8262cddddf7df6823b5d62b2d8a51"
         },
         {
           "path": "NOTICE",
@@ -1673,13 +2104,13 @@
       "state": "PASS",
       "evidence": [
         {
-          "path": "reports/hmi_skill/u15/G4_REVALIDATED.json",
-          "sha256": "e65bc6528c0df57cc39d125f951d7be631ce5852159f860e47b600463b315c52"
+          "path": "reports/hmi_skill/u17/G4_REVALIDATED.json",
+          "sha256": "3f4d7dc5c17b454ce2b4a64cc7b10105d5efaca8a855aa2abbf6062c7381fd53"
         }
       ],
       "open_findings": [],
       "next_step": null,
-      "reopen_reason": "Type7 is State Graphic, not text; source-only old tests did not establish display",
+      "reopen_reason": "U17 standalone page background source and exact compatibility pin change",
       "rollback": "Immutable baseline and new-only versioned artifacts",
       "history": [
         {
@@ -1869,6 +2300,75 @@
           "state": "PASS",
           "reason": "U15/U16 source-bound revalidation; Type7 text claim withdrawn; no vendor/runtime acceptance",
           "source_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450"
+        },
+        {
+          "state": "PASS",
+          "evidence": [
+            {
+              "path": "reports/hmi_skill/u15/G4_REVALIDATED.json",
+              "sha256": "e65bc6528c0df57cc39d125f951d7be631ce5852159f860e47b600463b315c52"
+            }
+          ],
+          "accepted_subjects": [
+            {
+              "path": "tools/check_behavioral_evidence.py",
+              "sha256": "bc6446d5565bf0ba3cc8af5a25a451ae8702004f37b62b4361a805a8391183f8"
+            },
+            {
+              "path": "tools/prepare_behavioral_cases.py",
+              "sha256": "f0b7451a1b7be33918482c3ede488852540872fb03df94de4319cb18e4016c3f"
+            },
+            {
+              "path": "tests/test_behavioral_evidence.py",
+              "sha256": "c18c2406f193b22e9f14a63beec502b2b2a0c938ed233581b415b165a044e26c"
+            },
+            {
+              "path": "tests/test_behavioral_preparation.py",
+              "sha256": "2da8271404d1619ad42d80c6b31bf539a8d71fe68be2465b07b13c2154280851"
+            },
+            {
+              "path": "tests/behavioral/tasks.json",
+              "sha256": "b2c5f6ce256390fae455160ca9db9bde36d3335c092933ee7a126fcfe9d1ff64"
+            },
+            {
+              "path": "docs/SKILL_EVALUATION.md",
+              "sha256": "13ed389a3c5ddcc4c434035f5d62ef6d5e3874a77072ed585c1df604f510cd69"
+            },
+            {
+              "path": "reports/hmi_skill/G4_BEHAVIOR.json",
+              "sha256": "91c2831afe171375aff5d181c0bbfe60cdd23d1848be2192ca651a4f3dfa99d2"
+            },
+            {
+              "path": "skills/delta-hmi/agents/openai.yaml",
+              "sha256": "830c449d7f96f7c3d1be9c0e7ee583e8d632bfac64d526493d7bf49c5c863cf0"
+            },
+            {
+              "path": "skills/delta-hmi/compatibility.json",
+              "sha256": "1b4dc37c666961c735349a5809320159a9c1b653a80b945ff8d085fd2345aafa"
+            },
+            {
+              "path": "skills/delta-hmi/LICENSE",
+              "sha256": "8d49f6d79d64fc05133efbed47a21af6b4ce74e8460077436bea22e5fc90d810"
+            },
+            {
+              "path": "skills/delta-hmi/references/dop-100.md",
+              "sha256": "d47461f6d3ee222330249ecddb752fe0362658c79ba8a72fda4523f2e6b61154"
+            },
+            {
+              "path": "skills/delta-hmi/references/dop-b.md",
+              "sha256": "73ed05ca9f8d844a3b754de94b9c13c58683d46f7b60030fc2a9eb1f3a1d8f4c"
+            },
+            {
+              "path": "skills/delta-hmi/SKILL.md",
+              "sha256": "d7441f02b8e2743957fd7a3c8cbaeb323f035346164921a174b4edb0af669357"
+            }
+          ],
+          "reason": "Prior0.5.2 source accepted; reopen for U17 additive background route"
+        },
+        {
+          "state": "PASS",
+          "source_commit": "7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13",
+          "reason": "U17 source-only compatibility revalidation; no vendor qualification"
         }
       ],
       "accepted_subjects": [
@@ -1906,7 +2406,7 @@
         },
         {
           "path": "skills/delta-hmi/compatibility.json",
-          "sha256": "1b4dc37c666961c735349a5809320159a9c1b653a80b945ff8d085fd2345aafa"
+          "sha256": "f682a59c3bb88981bff6103c069baec0c98b211f586f7bb45339a1b8440b7019"
         },
         {
           "path": "skills/delta-hmi/LICENSE",

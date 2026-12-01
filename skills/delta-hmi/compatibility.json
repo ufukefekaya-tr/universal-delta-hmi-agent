@@ -7,7 +7,7 @@
   },
   "mcp": {
     "repository": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent",
-    "accepted_source_commit": "92fe23f8f58b3c5a0b3b04033bca0042e6c5d450",
+    "accepted_source_commit": "7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13",
     "umbrella_version": "0.4.0",
     "components": {
       "dop_b": {
@@ -16,16 +16,16 @@
         "schema_tools": 9
       },
       "dop_100": {
-        "version": "0.5.2",
+        "version": "0.5.3",
         "input_schema_sha256": "1ae8734323308fe50ce0bdf6b080e5da4b7803147364cd97c221ee016e0ef0ac",
         "schema_tools": 83
       }
     },
-    "diascreen_source_manifest_sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64",
+    "diascreen_source_manifest_sha256": "30e7be4d234f5887fd9667f5479df47ea941da8f901e005c97bc3f6274374afe",
     "gateway_source_sha256": "058187bf8d0ccd63b9caa0414d6f9d88cadc6125ea7fcec2fb72635203e68370",
     "schema_snapshot": {
       "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
-      "sha256": "45f7830740713639398531f36d37757a895388209b44f37685b568afe2d64be4",
+      "sha256": "b3703822f8cb91f8750d390fb9e02b5a18a8262cddddf7df6823b5d62b2d8a51",
       "layer": "RAW_BACKEND_INPUT_SCHEMAS; gateway adds namespace/session authority"
     }
   },
@@ -58,17 +58,17 @@
     {
       "path": "AGENTS.md",
       "sha256": "2ee765bbd53a37826f11c21688ff500b538dbc6f584d3af5df1b10926d445f9e",
-      "url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/blob/92fe23f8f58b3c5a0b3b04033bca0042e6c5d450/AGENTS.md"
+      "url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/blob/7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13/AGENTS.md"
     },
     {
       "path": "SYSTEM_PROMPT.md",
       "sha256": "deb5d0b395a8b6ce7f11411ca94e6a67ccdd554a12b88a1644ced410e949a098",
-      "url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/blob/92fe23f8f58b3c5a0b3b04033bca0042e6c5d450/SYSTEM_PROMPT.md"
+      "url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/blob/7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13/SYSTEM_PROMPT.md"
     },
     {
       "path": "INDEX.md",
       "sha256": "9db0e85d496af23c4a9c00f331de6594b25a6b49c42614a22c7a85bc524b6873",
-      "url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/blob/92fe23f8f58b3c5a0b3b04033bca0042e6c5d450/INDEX.md"
+      "url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/blob/7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13/INDEX.md"
     }
   ],
   "policy": "Read actual governing files; do not copy or override them. Discovery hashes are compatibility evidence, not user authorization.",

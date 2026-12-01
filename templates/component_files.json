@@ -1949,7 +1949,7 @@
       ]
     },
     "dop_100": {
-      "version": "0.5.2",
+      "version": "0.5.3",
       "original_commit": "e39d2a3b3a48a28ed034a05b30e08a97e380cd0c",
       "files": [
         {
@@ -1962,7 +1962,7 @@
         },
         {
           "path": "INTEGRATION.json",
-          "sha256": "db55144deb86adc4201683bfb21a4cee9d8803eaacd6a17000a83b0cbe51f849"
+          "sha256": "b835a340cc57f95a66ea5da02ee5c884fa1930501cad92eb689b58ea61b0bf18"
         },
         {
           "path": "LICENSE",
@@ -1974,7 +1974,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "4d338f7b609c630cad18f0998d19914d778d33e57cd37f3942ecf018c82d9359"
+          "sha256": "25dd3416c9b293728854ce0b18768b019a54a044324f0a3f75a2efa7c296d5f7"
         },
         {
           "path": "SOURCE_MANIFEST.json",
@@ -2009,6 +2009,10 @@
           "sha256": "75b088a087babd12ce1a7a0996679853160fc047b5dee3a5dd9832197168a6d0"
         },
         {
+          "path": "docs/PAGE_BACKGROUND.md",
+          "sha256": "e3a7e43ba2d907b3aa07f3baf2b57601b71c34dd6a65863b24caa2bd200a29cf"
+        },
+        {
           "path": "docs/PROVENANCE.md",
           "sha256": "5dee98fe5b0bb3acc77164daa870754a217cb1ed749820be986f7c5d2c0e5685"
         },
@@ -2026,7 +2030,7 @@
         },
         {
           "path": "docs/SUPPORT_MATRIX.json",
-          "sha256": "bb6df71fa073ed28cf827272cdbf0b4aff70dd7fdb67e593b79bb2e7dd86906d"
+          "sha256": "0be038e7563c263aae0f8ce9ba4052482b65566155dac8954ca4ce33a9f4c89c"
         },
         {
           "path": "docs/SUPPORT_MATRIX.md",
@@ -2058,7 +2062,7 @@
         },
         {
           "path": "pyproject.toml",
-          "sha256": "86e3cbeef6d3dfd711619b775ebad7a0323a36a43fb01f5f728ef0769290bb12"
+          "sha256": "0533db1e3f2af7e3fd5aff84486bbd61af299fadb4e3b89d8e5593ef77036fc9"
         },
         {
           "path": "reports/BUILD_VERIFICATION.json",
@@ -2066,7 +2070,7 @@
         },
         {
           "path": "reports/FILE_MANIFEST.json",
-          "sha256": "cda78d939ba5d1f5c59031bf99171b96eb975f20052d1b1b1014200711a5eb08"
+          "sha256": "7bf55d7d93cbf758ca774759482da5dc1f1fe6bf80f9683e906379c5c00df46b"
         },
         {
           "path": "reports/FINAL_REVIEW.md",
@@ -2166,7 +2170,7 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
-          "sha256": "bc9acb783e6dc61e4860514f02da7cebf55e43c7bddbfafac24c0a34a9f93c64"
+          "sha256": "30e7be4d234f5887fd9667f5479df47ea941da8f901e005c97bc3f6274374afe"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/__init__.py",
@@ -2194,7 +2198,7 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_bootstrap.py",
-          "sha256": "cd2abb7e1534c8d0cd47996e0f0af8b184e08dcb2b838da4ed164d7f52026007"
+          "sha256": "288f5cbe4d64371b4ab5b4cce3e7b37ad0ec8490980f9e281edca5a1732e9e3c"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_inspect.py",
@@ -2206,11 +2210,11 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_service.py",
-          "sha256": "9a30541f74affd2f8b0dc81d6056363f8654d4d24ba4d0d0b71b2e5d2cfe0a75"
+          "sha256": "3a9ad90af835883f1623eb21697b19cd0f1f869792c451cd6e1b2268fff8fb0b"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_transaction.py",
-          "sha256": "943a88c18bee0a3b35aee629e27868e30144fb7912d61be328a0ddd430ea5930"
+          "sha256": "dd44c476b80d89f092d495991c3ce3c021d5dedfefc2151f073499626d4487a4"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_visual.py",
@@ -2231,6 +2235,10 @@
         {
           "path": "src/universal_diascreen_hmi/extended/neutral_screens.py",
           "sha256": "2b24666dfc52d0d2b342eb99d52d24ccf81e39adcdc828f8aaead42fb6fe2f39"
+        },
+        {
+          "path": "src/universal_diascreen_hmi/extended/page_background.py",
+          "sha256": "ea0f728a4b3a885ecd1c54a26a48d6027e3ed6e35367f4e1e561bd1aa256410c"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/register_contract.py",
@@ -2339,6 +2347,10 @@
         {
           "path": "tests/test_operations.py",
           "sha256": "935c2fbb301cbf8f554adf6a6425754dd49196c5b767a2f11209d0cf4c5f897b"
+        },
+        {
+          "path": "tests/test_page_background.py",
+          "sha256": "8451f76c3d30c3c973a1dd65551b1e54fa8d11f9e8d1fae97c067c3c7c7dd487"
         },
         {
           "path": "tests/test_plan_review.py",

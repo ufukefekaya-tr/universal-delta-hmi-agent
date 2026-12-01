@@ -1,0 +1,31 @@
+{
+  "scope": "SOURCE_BOUND_FILE_ONLY",
+  "source_commit": "7dfce3d7e7d33463ad844e2d878b12a6ebcd8f13",
+  "version": "0.5.3",
+  "runtime_engine_sha256": "3f36a36e776c3a50bdebc77a2123c9d5a7cb28533c73c2a5e642484e5b53f399",
+  "tests": {
+    "total": 246,
+    "executed_successfully": 245,
+    "skipped": 1,
+    "skip": "Historical host symbolic-link privilege",
+    "new_png_methods": 6,
+    "optional_visuals": "Pillow12.2.0 installed on positive test host; missing host dependency has no capability qualification"
+  },
+  "fresh_cli_mcp": {
+    "status": "PASS_FILE_ONLY",
+    "qualification_only_input_normalization": "24page headers and163navigation aliases normalized in isolated prior stage; no production output",
+    "original_sources_unchanged": true,
+    "write_flag_negative": true,
+    "approval_negative": true,
+    "newonlysave": true,
+    "freshreopen": true,
+    "other_pages_oldbank_and_opaque_resources": "BYTE_EXACT"
+  },
+  "independent_static": "PASS",
+  "metadata": "PASS_EXACT_PROPOSAL",
+  "native_qualified": false,
+  "vendor_compile": "NOT_RUN",
+  "runtime_qualified": false,
+  "portable_archive": "NOT_RELEASED_G5_PENDING",
+  "privacy": "No native/customer source, witness, font, picture or addresses distributed"
+}

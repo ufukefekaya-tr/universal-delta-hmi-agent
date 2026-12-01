@@ -1,6 +1,6 @@
 Current correction: Type7/SubType1 is State Graphic, not a text lookup. Text generation/acceptance is withdrawn; see [withdrawal contract](STATE_LOOKUP.md).
 
-# MCP consolidation 0.4.0 / DIAScreen 0.5.2
+# MCP consolidation 0.4.0 / DIAScreen 0.5.3
 
 The umbrella exposes the unchanged DOP-B 0.2.1 file/job backend and 83 DIAScreen
 routes, plus the gateway's project-session closer. The family backends remain
