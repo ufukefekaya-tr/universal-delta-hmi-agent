@@ -3,7 +3,7 @@
   "scope": "Clean original component snapshots; generated build metadata excluded",
   "components": {
     "dop_b": {
-      "version": "0.2.1",
+      "version": "0.2.3",
       "original_commit": "2df894099853ca16a32e36e2f4b5da1a112daead",
       "files": [
         {
@@ -880,7 +880,7 @@
         },
         {
           "path": "pyproject.toml",
-          "sha256": "753f5221e122c8b553dacd19bd3ad0dec56907b89d167b80b6895d56877345e6"
+          "sha256": "e5c4f9b5e39a3c99669900583074329cf5bcbac30fb210f34af2591d27b546d7"
         },
         {
           "path": "README.md",
@@ -1376,7 +1376,7 @@
         },
         {
           "path": "scripts/build_release.py",
-          "sha256": "1a12cb54a03b719e1560b6d118a671b79a6f29bbfc4624533f90fcb0517de923"
+          "sha256": "400c48d2bafeeeebb4236c90a2d15dd9010e18e2109e77885673e0766fd9247f"
         },
         {
           "path": "scripts/calibrate_controls.py",
@@ -1464,7 +1464,7 @@
         },
         {
           "path": "src/universal_hmi/__init__.py",
-          "sha256": "1b8ec28f458fabdb975847e4aa14a3a55a3b54b5f34a08cbd3813a4a7d846345"
+          "sha256": "1af341d8cd22f2b60a03dd8e2617e2ad8c94efcbf68ec509537c7d7415f6a0e3"
         },
         {
           "path": "src/universal_hmi/cli.py",
@@ -1949,7 +1949,7 @@
       ]
     },
     "dop_100": {
-      "version": "0.5.4",
+      "version": "0.5.5",
       "original_commit": "e39d2a3b3a48a28ed034a05b30e08a97e380cd0c",
       "files": [
         {
@@ -1962,7 +1962,7 @@
         },
         {
           "path": "INTEGRATION.json",
-          "sha256": "f9224829bfecc0328b610f2d02b57a44d8fd45256d56dcec55fadd916a73c07a"
+          "sha256": "1867f8132175ba23b49612858cf57aafde38ac6cf2c8a1d73c71942f538e39a0"
         },
         {
           "path": "LICENSE",
@@ -1974,7 +1974,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "99c907457ca55f90eb2df4ebc61f3f5bd53577c8d04eae2f22299b7e70815d42"
+          "sha256": "62798b334697cfc85fec66199be7a0120fd5bbcf681c49bf62bf9e8d5080ed98"
         },
         {
           "path": "SOURCE_MANIFEST.json",
@@ -2066,7 +2066,7 @@
         },
         {
           "path": "pyproject.toml",
-          "sha256": "c1e2d96a78a54ea61562fa3cec08ffd5f4d98a2877fa4034c4b0c65a725c14bf"
+          "sha256": "0c0e2ef5aeb74398d7bd258baf99ff978e4c8637591ecf9001c31786a362118e"
         },
         {
           "path": "reports/BUILD_VERIFICATION.json",
@@ -2074,7 +2074,7 @@
         },
         {
           "path": "reports/FILE_MANIFEST.json",
-          "sha256": "ea20b8dc08abeea3807ac0f846997b167dd9b5f8a4be791ec5aefe218c23429c"
+          "sha256": "6562b543fcbaeb971c97d63e4e7eeb50f128d39204bf1147321432841021afad"
         },
         {
           "path": "reports/FINAL_REVIEW.md",
@@ -2150,11 +2150,11 @@
         },
         {
           "path": "src/universal_diascreen_hmi/__init__.py",
-          "sha256": "9c174a85806daebb4a7758ab3c5a04b8e4e699a287750362050d0c96dee8d5ea"
+          "sha256": "7a4e492e773198d8aeb91b63ed70762f4466f3802fc6629fb2dc002688b5b35a"
         },
         {
           "path": "src/universal_diascreen_hmi/cli.py",
-          "sha256": "4a3a4dbd7bafba3ceef3aadf9999bf5261c3647bb77e29627e1fab57e5b0bc02"
+          "sha256": "d765df6a8dffeb6b02d588faea161e1872c41810ba17f28da9314946aff0bcd4"
         },
         {
           "path": "src/universal_diascreen_hmi/contracts.py",
@@ -2174,7 +2174,7 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
-          "sha256": "17ca2910ada283c45a19c7e8d46e736a7dc651914cd1da1b56b74bec535a9f68"
+          "sha256": "4e615a1468177f60619e3b7b05a9cb3d07c070e316dbd99bd8059a5a4a8c547f"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/__init__.py",
@@ -2202,11 +2202,11 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_bootstrap.py",
-          "sha256": "530e9a0e5772b46ef818aa7434382e2caf42ca5c924d2170cba2943e33615543"
+          "sha256": "71596372cb69bdba15fff0794ea19edf23c75d80d13bfd75075fe8456e053a79"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_inspect.py",
-          "sha256": "eda2c3ce8aa2f1738005054c061a8d10a42335b8ea78ba4736cfb737abc86830"
+          "sha256": "1931487653bfa2e88656e8860eb67e6ac40767ebbc7db23b69879f23eec6e066"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_registry.py",
@@ -2214,11 +2214,11 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_service.py",
-          "sha256": "aa1806cc83de2cb174b64ee1d8ecaff5f9bc9da3385113eb6c380d5f39f6639e"
+          "sha256": "0b12725277f7c98e2526cd2a1c7bcb3dcd20c0b9e3688fa517996a93986cd727"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_transaction.py",
-          "sha256": "2130ef37bc86a662b072d22e8ec02d271fd64e5fa03901d1ea74aa8e10399871"
+          "sha256": "c8eaf19aea14791f3bf3161599ea6f92888026376bc9ed7831b8591b55b02c6c"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/hmi4_visual.py",
@@ -2230,11 +2230,11 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/native_index.py",
-          "sha256": "9323ca8d29945d2516b70589961c55e63280bf73761ec2ba49820f198d5a9afb"
+          "sha256": "7369004c4cf51a04623093cb058c5867bc3d8a30b4f8fced5ab75ab8a3b33eb0"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/native_resource_intake.py",
-          "sha256": "1f6f497f91cf4506d3f328cb979c092d990c7fbec67315e72fa1823fbc4018a4"
+          "sha256": "847cc902a18c355ed093842705894d3bcf46f149cf30a62731c8ea92cdb47735"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/neutral_screens.py",
@@ -2254,7 +2254,7 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/source_intake.py",
-          "sha256": "7e49f2a4071885b7e889793c1e530ad41c5e3824f8b0509eee21d4933d75339b"
+          "sha256": "27fe4bb5595c4a7946376f7e89706fbed1ccb80b7755673781c03d90f10b8459"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/state_fill.py",
@@ -2274,7 +2274,7 @@
         },
         {
           "path": "src/universal_diascreen_hmi/extended/tool_support.py",
-          "sha256": "3748d73913b44917ed18f92a1608cdac72e46aabd919acef7db23e076cac2616"
+          "sha256": "31fb27a62c4644fc8b8da5c087ea1f2cc1c3be7989a4df654f0943d8853a4cfd"
         },
         {
           "path": "src/universal_diascreen_hmi/extended/transport.py",
@@ -2447,6 +2447,14 @@
         {
           "path": "tools/start.py",
           "sha256": "acd68c8b79969b9a1b8b1126f72e420b9eab37911deda1367d6c98d99ec32278"
+        },
+        {
+          "path": "src/universal_diascreen_hmi/extended/bv.py",
+          "sha256": "ade3785d623d0ce601e986c9fbb596094a4cfa741c6aa90d6c3f682b9fa49e63"
+        },
+        {
+          "path": "tests/test_bv.py",
+          "sha256": "ed6d4b7cd1ace58ac662f628d1d045e705a8d546d1bbe607943a4e9c0ce18fff"
         }
       ],
       "base_component_version": "0.1.1",

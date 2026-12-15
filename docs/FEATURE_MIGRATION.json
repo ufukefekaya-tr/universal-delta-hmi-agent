@@ -1333,5 +1333,12 @@
     "source_owner_inverse": true,
     "state_template_inverse": true,
     "raw_audit": "GUARDED_SHAPE_AND_ENUM_VIEW; NO_PROVENANCE_OR_RUNTIME_CREDIT"
+  },
+  "bv_file_extension": {
+    "scope": "DOP-107BV 800x480 6.6.2.48 single slot-zero DVP file profile",
+    "implementation": "components/dop_100/src/universal_diascreen_hmi/extended/bv.py",
+    "tests": "components/dop_100/tests/test_bv.py",
+    "support": "Counted alarm captions, readonly indicators, source-derived layouts",
+    "limits": "No alarm catalog generation or vendor qualification"
   }
 }

@@ -1,10 +1,10 @@
 {
   "schema": "delta.hmi.backend-input-schemas.v1",
-  "source_commit": "1139692102f86f536c2aaacfdd5ba1d4438d8bb9",
-  "capture": "DOP100 actual initialize/tools-list at0.5.4 source commit;83input schemas unchanged; DOPB prior9capture retained; no source project opened",
+  "source_commit": "a7b039274eb9ed549fe9ecd3e8dcfa08e163a7d7",
+  "capture": "Installed stdio initialize and tools/list from reviewed 0.4.1 engine sources. DOP-B save_as includes source_copy. 83 DIAScreen input schemas preserved.",
   "families": {
     "dop_b": {
-      "version": "0.2.1",
+      "version": "0.2.3",
       "tools": [
         {
           "name": "apply_plan",
@@ -226,6 +226,11 @@
               "output_path": {
                 "title": "Output Path",
                 "type": "string"
+              },
+              "source_copy": {
+                "default": false,
+                "title": "Source Copy",
+                "type": "boolean"
               }
             },
             "required": [
@@ -260,7 +265,7 @@
       ]
     },
     "dop_100": {
-      "version": "0.5.4",
+      "version": "0.5.5",
       "tools": [
         {
           "name": "addresses",

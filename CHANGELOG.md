@@ -1,4 +1,10 @@
-# DIAScreen component0.5.2
+# Universal Delta HMI Agent
+
+## Gateway 0.4.1, DOP-B 0.2.3 and DIAScreen 0.5.5
+
+The installer builds both backends from pinned source and checks the installed modules.
+DOP-B includes thumbnail-less gzip inputs, exact source copies and digit formatting.
+DIAScreen adds [BV file support](docs/RELEASE_0_4_1.md) for the observed slot-zero DVP profile.
 
 ## 0.5.4
 

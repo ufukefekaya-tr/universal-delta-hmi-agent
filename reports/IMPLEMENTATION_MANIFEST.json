@@ -1,5 +1,5 @@
 {
-  "scope": "Current0.4.0 complete reviewed root public membership; separately pinned components and self manifest excluded",
+  "scope": "0.4.1 reviewed public root membership. Components are pinned separately. This manifest excludes itself.",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,7 +19,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "5d924bd9943ba167d581488e377d949101ba8ef44fc161fbf7f289bcda182c43"
+      "sha256": "b7a7fadcaf1be80a2030724a63ec17691390eae1d92f3cef4c3d54d2f96e54b6"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a926d519084159e829ac78624d30ff1a9877d2b256e145da91596d62189c105a"
+      "sha256": "8428854b9c9c786d9c0b28ca411dc07f4b86ee0497d39ccb470ff238200f911a"
     },
     {
       "path": "SECURITY.md",
@@ -67,7 +67,7 @@
     },
     {
       "path": "docs/FEATURE_MIGRATION.json",
-      "sha256": "95d4eed2243ccd543d17e91a08910e6384ff8bf897b77d1fbe991280ec8b8ea6"
+      "sha256": "a3bf8437eeefd224ed4024bf00264a18425447d36237750c94fe27604d9f2eac"
     },
     {
       "path": "docs/GAUGE_SOURCE_PROFILE.md",
@@ -114,6 +114,10 @@
       "sha256": "683226aa28b91c5b99eb4d88dd2022c11cb092855732f896b950294275c18e2c"
     },
     {
+      "path": "docs/RELEASE_0_4_1.md",
+      "sha256": "b30f9a715f6edb8ad7ebcb1c346091c19a2b976863f27d794ff70967fa92e643"
+    },
+    {
       "path": "docs/SKILL_EVALUATION.md",
       "sha256": "13ed389a3c5ddcc4c434035f5d62ef6d5e3874a77072ed585c1df604f510cd69"
     },
@@ -151,7 +155,7 @@
     },
     {
       "path": "goals/hmi-skill-transition.json",
-      "sha256": "b6690148ec06197dacfdf55b98ac7c663c28e986f36572b4ef44b5a75953bbe1"
+      "sha256": "7c14e2778c7342d2a6882c0f4bf11956b18bf00d3ff424f17445f3f1f10ea81e"
     },
     {
       "path": "projects/README.md",
@@ -167,7 +171,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "06842d16bb50b1ed8e9f63d15b9bcab6492896e512e7066e7f3b1ad290cd3e27"
+      "sha256": "f4506a47991ffcf166409d60a13dc2f74da8cc7c59b46dc183a986dc3e90eaca"
     },
     {
       "path": "reports/GAUGE_SOURCE_PROFILE.json",
@@ -295,7 +299,23 @@
     },
     {
       "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
-      "sha256": "1fce61ee17a9adc9a4067c99a91fa72d1b7c0ef4b84be749f2883b077424b1b2"
+      "sha256": "362818081abec667a30b0b943825a9a5f3e630357c2bde17404af73009e2cabc"
+    },
+    {
+      "path": "reports/hmi_skill/sync_041/G1_REVALIDATED.json",
+      "sha256": "ed5d928f08cc764073bc6535d5d5dda9a5333fbeddf39d77e26c91697943becd"
+    },
+    {
+      "path": "reports/hmi_skill/sync_041/G2_REVALIDATED.json",
+      "sha256": "9c287681e3c9b62656778bc9f115930494b1a6f9aa538b96727d42eff6d4a9ec"
+    },
+    {
+      "path": "reports/hmi_skill/sync_041/G3_REVALIDATED.json",
+      "sha256": "e4ac1056c33ac7ef9ea3e361795821b7baf362019ae4864096dbd56df122cf1b"
+    },
+    {
+      "path": "reports/hmi_skill/sync_041/G4_REVALIDATED.json",
+      "sha256": "d6d91b86de0e07c8536e9e0d1e04f1b997a3b2b450f3bb5cb030e161a6bdb478"
     },
     {
       "path": "reports/hmi_skill/u14/G1_REVALIDATED.json",
@@ -407,7 +427,7 @@
     },
     {
       "path": "scripts/finish_install.py",
-      "sha256": "56dfc58f61bef58177c4caf50011938d536b524d35d171113669cc0626497aa4"
+      "sha256": "2b814644c11f5a94348a4b39d34f9b197084c67ec17bc02c78d2f406aeba3d59"
     },
     {
       "path": "scripts/probe_both.py",
@@ -431,7 +451,7 @@
     },
     {
       "path": "skills/delta-hmi/compatibility.json",
-      "sha256": "7e7aefde11f1644cc9ceee413bade5493b9fdfa70277b3c0297806e705e6dafc"
+      "sha256": "59b8f8fcc6ceff478aee86db09ca06d44df20fa278736fc5a88e6b782c3fa198"
     },
     {
       "path": "skills/delta-hmi/references/dop-100.md",
@@ -443,7 +463,7 @@
     },
     {
       "path": "src/delta_hmi/__init__.py",
-      "sha256": "8c78fdd15aa2ca4932b3ae84a7c3f079a4f46553aef01c6c70c01ef36cf126c4"
+      "sha256": "35791e23b44cdc393a6760f8d3c5a2bb2faa2795f393f49a56898feb3a0cfd6d"
     },
     {
       "path": "src/delta_hmi/cli.py",
@@ -455,7 +475,7 @@
     },
     {
       "path": "src/delta_hmi/gateway.py",
-      "sha256": "058187bf8d0ccd63b9caa0414d6f9d88cadc6125ea7fcec2fb72635203e68370"
+      "sha256": "84444a86fd2e5ccd440ba64b6293b6022d4c0354681a1e479b17b9278df13c5d"
     },
     {
       "path": "templates/backends.json",
@@ -463,11 +483,11 @@
     },
     {
       "path": "templates/component_files.json",
-      "sha256": "2a41cc3e0a5febc20f65ecc111ee35cf557179183b583f583b3ed2950f505ea5"
+      "sha256": "0b147627b0ac08048db9c2920c4a655cb0004fbcb77a0f03d0dde2f57a17180d"
     },
     {
       "path": "templates/releases.lock.json",
-      "sha256": "e692165f6623693b54c0ad55a341764f46fb39adeba5726d2e13d1ca3a68367d"
+      "sha256": "91a9de8a7b93d2c80dff42d0ce1da5f719d2e3c754a018044d03973cf244f8cc"
     },
     {
       "path": "tests/behavioral/tasks.json",
@@ -495,7 +515,7 @@
     },
     {
       "path": "tests/test_distribution_contract.py",
-      "sha256": "2e1a9260e11a811b48263b9e2b33c514e436a18413890d541a6acd662cbcf374"
+      "sha256": "536543d25895c93359dcdc5a1ee085728585cc89e648e5a0af566ea3ce668031"
     },
     {
       "path": "tests/test_gateway.py",
@@ -508,6 +528,10 @@
     {
       "path": "tests/test_installation.py",
       "sha256": "93c6c0fc5a578e11f0525fe8e17b6f0f89a29d21cb3b32ca9a73ea11ec035759"
+    },
+    {
+      "path": "tests/test_installed_source.py",
+      "sha256": "f01244c3d5f0bd165b9254884e5f999b359701dc7810427e1c58f8b8666dce2b"
     },
     {
       "path": "tests/test_inventory.py",
@@ -555,7 +579,7 @@
     },
     {
       "path": "tools/package_contract.py",
-      "sha256": "70112f743ebc6a126af5f85991501fa7975ef1269312f330046e185ee9e80641"
+      "sha256": "4bfabaf4a15cf3800e709efd5e342b4a6e39255bd32fe62c3f717cc4805b30bd"
     },
     {
       "path": "tools/portable_probe.py",

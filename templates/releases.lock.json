@@ -11,14 +11,16 @@
     "linux_archive": "dop-b-0.2.1.tar.gz",
     "linux_sha256": "6355895c18be288dd7f50a9e9d730eb530e420b313583b8ea0c939f8e507851a",
     "linux_url": "https://github.com/ufukefekaya-tr/universal-delta-hmi-agent/releases/download/v0.2.0/dop-b-0.2.1.tar.gz",
-    "source_export_sha256": "9c05351b23114371fa065874e5aebf4ddd7c9013df4b7806d357aea409c49355"
+    "source_export_sha256": "9c05351b23114371fa065874e5aebf4ddd7c9013df4b7806d357aea409c49355",
+    "source_version": "0.2.3",
+    "accepted_source_commit": "a7b039274eb9ed549fe9ecd3e8dcfa08e163a7d7"
   },
   "dop_100": {
-    "version": "0.5.4",
+    "version": "0.5.5",
     "license": "Apache-2.0",
     "source_snapshot": "components/dop_100",
-    "accepted_runtime_commit": "1139692102f86f536c2aaacfdd5ba1d4438d8bb9",
-    "extended_source_manifest_sha256": "17ca2910ada283c45a19c7e8d46e736a7dc651914cd1da1b56b74bec535a9f68",
+    "accepted_runtime_commit": "a7b039274eb9ed549fe9ecd3e8dcfa08e163a7d7",
+    "extended_source_manifest_sha256": "4e615a1468177f60619e3b7b05a9cb3d07c070e316dbd99bd8059a5a4a8c547f",
     "install_method": "Build this reviewed source snapshot locally with the pinned runtime/wheelhouse; never install the historical DIA archive as current",
     "status": "OFFLINE_SOURCE_ACCEPTED_VENDOR_UNQUALIFIED",
     "historical_archive": {
@@ -33,7 +35,7 @@
     }
   },
   "gateway": {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "source": "src/delta_hmi"
   },
   "skill": {

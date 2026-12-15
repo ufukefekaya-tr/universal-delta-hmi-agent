@@ -1,0 +1,120 @@
+{
+  "schema": "delta.hmi.goal-evidence.v1",
+  "goal_id": "G1",
+  "status": "PASS",
+  "task": "HMI-SKILL-TRANSITION",
+  "definition_sha256": "f8dd9200c56d410e9e647d2d0f2fbd38d17055bfef926f37411b0af172e2db6b",
+  "subjects": [
+    {
+      "path": "components/dop_100/INTEGRATION.json",
+      "sha256": "1867f8132175ba23b49612858cf57aafde38ac6cf2c8a1d73c71942f538e39a0"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/RELEASE_MANIFEST.json",
+      "sha256": "4e615a1468177f60619e3b7b05a9cb3d07c070e316dbd99bd8059a5a4a8c547f"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/common.py",
+      "sha256": "b9ce51bef1b4fd18abcb546110aa195886648387b6219b6e055fa95b0a7de78d"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/core.py",
+      "sha256": "03d3dbd47da35225d2bcc59e5a3170a5c0be7bd0a81f6445fb52c270049811b8"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_registry.py",
+      "sha256": "933254f3afc36ce1b55be506f253c99ae9959e8d472f1bb535ee314f368a8444"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/hmi4_service.py",
+      "sha256": "0b12725277f7c98e2526cd2a1c7bcb3dcd20c0b9e3688fa517996a93986cd727"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/neutral_screens.py",
+      "sha256": "2b24666dfc52d0d2b342eb99d52d24ccf81e39adcdc828f8aaead42fb6fe2f39"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/template_catalog.py",
+      "sha256": "1ca21b4646fd9bbc9417442e7d6de5a67bc5fd0e171805037f2ea1e4382fb36d"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/template_lifecycle.py",
+      "sha256": "d32e075b16c4784401adaf83ebaba041c250f7e525507cb6011a5ceae52868c7"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/transport.py",
+      "sha256": "9c868e1627401a2a961a257aa83b22ea6e3c72d7b21a2914037b8698ca50b528"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/session.py",
+      "sha256": "0ebc337d3d19fe6f5b48d8aea3ece27e373bc600a392e5d714a5428a9cc8fff9"
+    },
+    {
+      "path": "components/dop_100/tests/test_reference_surface.py",
+      "sha256": "0c8c2f0bed87364afa62a234390a436b05cbfee06ba2c125d6c78213251ab628"
+    },
+    {
+      "path": "components/dop_100/tests/test_resource_bank_surface.py",
+      "sha256": "c95dcdae8a4bfe131905b675eac380795271e165912a04d72c3b5b4b343623f6"
+    },
+    {
+      "path": "components/dop_100/tests/test_template_lifecycle.py",
+      "sha256": "f95b172a061d3692af40df39f69e2d2c9a6c5d36386132f77f5bf038c8905652"
+    },
+    {
+      "path": "docs/HMI_SKILL_MIGRATION.json",
+      "sha256": "a77a007ca9ba6c8d5c59abdac37b207f12f652891cc3de5919fd25f4cc595cb0"
+    },
+    {
+      "path": "docs/TEMPLATE_CATALOG.md",
+      "sha256": "6ba55171cd6c87cf641e759e3178d3022b458727159455ae4cf4136a35830743"
+    },
+    {
+      "path": "src/delta_hmi/gateway.py",
+      "sha256": "84444a86fd2e5ccd440ba64b6293b6022d4c0354681a1e479b17b9278df13c5d"
+    },
+    {
+      "path": "tests/test_diascreen_gateway.py",
+      "sha256": "590979b6ae0cf1afd727a11391bfa98d25646f7fd51e67c6298a3c8ff4dfb09c"
+    },
+    {
+      "path": "components/dop_100/src/universal_diascreen_hmi/extended/bv.py",
+      "sha256": "ade3785d623d0ce601e986c9fbb596094a4cfa741c6aa90d6c3f682b9fa49e63"
+    },
+    {
+      "path": "components/dop_100/tests/test_bv.py",
+      "sha256": "ed6d4b7cd1ace58ac662f628d1d045e705a8d546d1bbe607943a4e9c0ce18fff"
+    },
+    {
+      "path": "components/dop_b/src/universal_hmi/__init__.py",
+      "sha256": "1af341d8cd22f2b60a03dd8e2617e2ad8c94efcbf68ec509537c7d7415f6a0e3"
+    },
+    {
+      "path": "components/dop_b/pyproject.toml",
+      "sha256": "e5c4f9b5e39a3c99669900583074329cf5bcbac30fb210f34af2591d27b546d7"
+    },
+    {
+      "path": "scripts/finish_install.py",
+      "sha256": "2b814644c11f5a94348a4b39d34f9b197084c67ec17bc02c78d2f406aeba3d59"
+    },
+    {
+      "path": "reports/hmi_skill/MCP_API_SCHEMAS.json",
+      "sha256": "362818081abec667a30b0b943825a9a5f3e630357c2bde17404af73009e2cabc"
+    }
+  ],
+  "checks": {
+    "isolated_gateway_routing": "PASS",
+    "bv_positive_negative_and_new_file_reopen": "PASS",
+    "installed_9_and_83_tool_schemas": "PASS",
+    "pinned_module_verification": "PASS"
+  },
+  "source_commit": "a7b039274eb9ed549fe9ecd3e8dcfa08e163a7d7",
+  "qualification": "FILE_ONLY",
+  "full_portable_distribution": "SEPARATE_G5_PENDING",
+  "previous_evidence": [
+    {
+      "path": "reports/hmi_skill/u18/G1_REVALIDATED.json",
+      "sha256": "c6475c57e54be9acc245a852a43d2484634123cc8d50b3bf4085fbe2e13cac56"
+    }
+  ]
+}

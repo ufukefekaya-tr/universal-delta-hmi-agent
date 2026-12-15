@@ -6,7 +6,7 @@ Portable, file-only MCP tools for Delta HMI engineering. DOP-B/DOPSoft 2 and DOP
 
 This release integrates the existing qualified offline capabilities of two independent components. It preserves unknown native bytes, requires explicit target/source/plan contracts, and saves new candidates. It does not claim support for every model, driver or native widget. See [support](docs/SUPPORT.md) before choosing a task.
 
-Current source update: [MCP consolidation](docs/MCP_CONSOLIDATION.md), umbrella 0.4.0 and DIAScreen 0.5.4. The source backend has 83 routes; published v0.2.1 offline archives remain historical 30-tool bundles.
+[Release 0.4.1](docs/RELEASE_0_4_1.md) installs gateway 0.4.1, DOP-B 0.2.3 and DIAScreen 0.5.5. It supports DOP-107BV slot-zero file intake, alarm caption review and guarded offline edits. Both backends are built from the reviewed source in the package.
 
 Earlier source additions: [gauge readback/profile intake](docs/GAUGE_SOURCE_PROFILE.md)
 and the historical [State Graphic text withdrawal](docs/STATE_LOOKUP.md).
@@ -82,7 +82,7 @@ python tools/ci.py test
 CI tests the gateway and both component suites on Windows and Linux. A separate
 portable job installs an exact source archive in a fresh directory using bundled
 runtimes and exercises `scripts/probe_both.py`. Current evidence and publication
-ordering are in the [0.4.0 distribution contract](docs/RELEASE_0_4.md); earlier
+ordering are in the [0.4.1 distribution notes](docs/RELEASE_0_4_1.md). Earlier
 native-service reports remain historical.
 
 - [Architecture](docs/ARCHITECTURE.md), [workflow](docs/WORKFLOW.md), [goals](docs/GOALS.md)
