@@ -132,11 +132,12 @@ def serve(session, incoming=None, outgoing=None):
                 # Client notifications are not requests and receive no stdout response.
                 continue
             if method == 'initialize':
+                from . import __version__
                 requested = params.get('protocolVersion')
                 initialized = True
                 result = {'protocolVersion': requested if requested in PROTOCOLS else PROTOCOLS[0],
                           'capabilities': {'tools': {'listChanged': False}},
-                          'serverInfo': {'name': 'universal-diascreen-hmi', 'version': '0.5.0'},
+                          'serverInfo': {'name': 'universal-diascreen-hmi', 'version': __version__},
                           'instructions': 'File workspace only. Inspect first. Proposals require exact plan approval and --allow-write. Vendor/runtime acceptance is separate.'}
             elif method == 'ping':
                 result = {}

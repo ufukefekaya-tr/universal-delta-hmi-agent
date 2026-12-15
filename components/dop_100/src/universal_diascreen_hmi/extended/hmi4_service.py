@@ -9,7 +9,7 @@ from . import hmi4_transaction as transaction
 from . import hmi4_registry as reference
 from . import hmi4_visual as visual
 from . import hmi4_artifacts as artifacts
-from . import source_intake
+from . import source_intake, bv
 from . import template_catalog, template_lifecycle, neutral_screens
 class Service(CoreService):
     def __init__(self,workspace,*,allow_write=False,read_roots=()):
@@ -31,7 +31,11 @@ class Service(CoreService):
         hash_value(source_sha256)
         with immutable_read(self._path(path)) as (raw,unchanged):
             require(sha(raw)==source_sha256,'SOURCE_HASH','Source changed before complete readback')
-            source_intake.complete_prefix(Project(raw));unchanged()
+            q = source_intake.complete_prefix(Project(raw))
+            if bv.is_bv(q):
+                bv.check_profile(q, profile)
+                source_intake.Walk(q).run()
+            unchanged()
         return super().open_project(path,source_sha256,profile,profile_sha256)
     def _project(self):
         return source_intake.complete_prefix(super()._project())
@@ -78,7 +82,10 @@ class Service(CoreService):
         r['native_transactions']['operations']+=['state_fill']
         r['independent_page_background']=dict(implemented=True,headless=True,operation='edit_page',exact_page_dib_png_hashes=True,append_only=True,native_qualified=False)
         r['word_lamp']=dict(implemented=True,headless=True,family=[2,1],native_format='WORD1_UNSIGNED',contract_view='INT1_NONNEGATIVE_ENUM',observed_witness_states=4,file_constructor_max_states=128,state_expansion_vendor_qualified=False,native_qualified=False)
-        r['native_transactions']['operations']+=['word_lamp']
+        r['native_transactions']['operations']+=['word_lamp', 'bv_alarm_caption']
+        r['dop_107bv'] = dict(slot=0, driver='Delta DVP PLC', version='6.6.2.48',
+                             alarm_readback='inspect_native_resource_banks',
+                             native_qualified=False, runtime_qualified=False)
         r['state_fill']=dict(implemented=True,headless=True,family=[2,1],native_type='BOOL',fields=7,exact_state_hash=True,arbitrary_native_writer=False,native_qualified=False)
         r['source_login_clone']=dict(family=[12,3],credential_writer=False,retained_source_only=True)
         r['qualification_state']='SOURCE_BOUND_FILE_TESTED_VENDOR_UNQUALIFIED'
@@ -100,6 +107,12 @@ class Service(CoreService):
         return template_lifecycle.configure(self,candidate_sha256,from_template_id,target_template_id,output_path)
     def inspect_target_configuration(self,candidate_sha256):
         self.checked(candidate_sha256);q=self._project()
+        if bv.is_bv(q):
+            actual = bv.check_profile(q, self.current_profile)
+            return dict(candidate_sha256=candidate_sha256, model=bv.MODEL,
+                        native_application_communication=actual, missing_native_fields=[],
+                        status='NATIVE_READBACK_PASS', arbitrary_model_conversion=False,
+                        vendor_qualified=False, runtime_driver_qualified=False)
         fields={'driver':'ControllerName1','link':'CommName1','station':'DefPLCStationNr1','interface':'Interface1','port':'PLCPort1','ipv4_integer':'PLCIP1','interface0':'Interface0'}
         numeric={'station','interface','port','ipv4_integer','interface0'};actual={}
         for key,field in fields.items():
@@ -171,7 +184,7 @@ class Service(CoreService):
     def inspect_navigation(self,candidate_sha256):self.checked(candidate_sha256);return inspect4.navigation(self._project())
     def inspect_endpoint(self,candidate_sha256,expected_endpoint=None):
         self.checked(candidate_sha256);result=inspect4.endpoint(self._project())
-        if expected_endpoint is not None:require(isinstance(expected_endpoint,dict) and set(expected_endpoint)=={'ip','port'} and all(result[k]==v for k,v in expected_endpoint.items()),'ENDPOINT','Native endpoint differs')
+        if expected_endpoint is not None:require(result['ip'] is not None and isinstance(expected_endpoint,dict) and set(expected_endpoint)=={'ip','port'} and all(result[k]==v for k,v in expected_endpoint.items()),'ENDPOINT','Native endpoint differs')
         return {**result,'status':'PASS'}
     def inspect_parameters(self,revision=None):return dict(revision=reference.entry(revision)['revision'],matrix=reference.matrix(revision),scope='Frozen per-field native parameter matrix; not PLC runtime values')
     def get_reference_contract(self,revision=None):return reference.reference_contract(revision)
@@ -223,8 +236,8 @@ class Service(CoreService):
             return result
     def plan_native_update(self,candidate_sha256,specification,specification_sha256):
         ops=specification.get('operations') if isinstance(specification,dict) else None
-        if isinstance(ops,list) and any(isinstance(op,dict) and (op.get('op') in ('bar_real','visibility_none','state_fill','word_lamp') or (op.get('op')=='edit_page' and 'png_base64' in op)) for op in ops):
-            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed bar, visibility, state-fill, WORD lamp and independent page background proposals')
+        if isinstance(ops,list) and any(isinstance(op,dict) and (op.get('op') in ('bar_real','visibility_none','state_fill','word_lamp','bv_alarm_caption') or (op.get('op')=='edit_page' and 'png_base64' in op)) for op in ops):
+            require(self.allow_write,'WRITE_DISABLED','--allow-write required for typed, alarm and background proposals')
         self.checked(candidate_sha256,inspected=True);self.write_scope();hash_value(specification_sha256)
         require(specification_sha256==sha(canonical(specification)),'SPEC_HASH','Exact immutable specification required')
         built=self.native_build(self.current,self.current_profile,specification)

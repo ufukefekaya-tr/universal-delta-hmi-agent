@@ -5,6 +5,8 @@ from decimal import Decimal
 from io import BytesIO
 import base64,re,struct
 from .hmi4_bootstrap import *
+from . import bv
+from .native_resource_intake import Walk
 from .hmi4_inspect import element_hash,family,native_type,field,dec,address,check_binding,contract_rows
 SUPPORTED={(1,3),(1,4),(1,7),(1,10),(2,1),(5,1),(6,1),(10,6)}
 GEOMETRY={'X','Y','Width','Height'}
@@ -48,7 +50,20 @@ def build(raw,profile,spec,lookup_sources=None):
     operations=spec.get('operations');require(isinstance(operations,list) and 1<=len(operations)<=1000,'OPERATIONS','1..1000 explicit operations required')
     q=Project(raw);profile_check(q,profile)
     require(not q.index.unqualified_records and q.index.stop_reason in ('end','resource:SubMacro','resource:Alarm'),'INDEX_UNQUALIFIED','Unknown counted/indexed records cannot be edited')
-    require(field(q,q.app,'ModelName')=='268502788' and q.index.number(q.app,'PanelResWidth')==800 and q.index.number(q.app,'PanelResHeight')==480 and all(field(q,q.app,k)=='6.6.2.48' for k in ('Version','NewVersion')),'TARGET','Observed DOP-107EV800x480 native6.6.2.48 only')
+    is_bv = bv.is_bv(q)
+    captions = {}
+    if is_bv:
+        bv.check_profile(q, profile)
+        walk = Walk(q)
+        layout = walk.run()['layout']
+        require(profile.get('reviewed_resources') == layout, 'BV_PROFILE', 'Use the current counted BV resource profile')
+        require(all(isinstance(o,dict) and o.get('op') in {
+            'edit_element', 'edit_page', 'clone_element', 'clone_page', 'move_element',
+            'navigation', 'bind_element', 'state_fill', 'bv_alarm_caption'} and
+            'visibility' not in o and 'png_base64' not in o and 'background_page_id' not in o
+            for o in operations), 'BV_OPERATION', 'Only reviewed BV operations are available')
+    else:
+        require(field(q,q.app,'ModelName')=='268502788' and q.index.number(q.app,'PanelResWidth')==800 and q.index.number(q.app,'PanelResHeight')==480 and all(field(q,q.app,k)=='6.6.2.48' for k in ('Version','NewVersion')),'TARGET','Observed DOP-107EV800x480 native6.6.2.48 only')
     contract=spec.get('contract')
     if contract is not None:
         require(spec.get('contract_sha256')==sha(canonical(contract)),'CONTRACT_HASH','Exact typed contract required');contract_rows(contract)
@@ -93,6 +108,13 @@ def build(raw,profile,spec,lookup_sources=None):
         return block(q,s.start,e.end,patches)
     for op in operations:
         kind=op['op']
+        if is_bv and kind == 'bv_alarm_caption':
+            patch, key = bv.caption_patch(q, walk, op)
+            require(key not in captions, 'DUPLICATE_OWNER', 'Repeated alarm caption')
+            captions[key] = (patch, op['text'])
+            proof.append(dict(op=kind, row=op['row'], language=op['language'],
+                              old_sha256=sha(patch.old), new_sha256=sha(patch.new)))
+            continue
         if kind=='state_lookup':
             from .state_lookup import withdrawn
             withdrawn()
@@ -275,8 +297,17 @@ def build(raw,profile,spec,lookup_sources=None):
             tags=contract_rows(contract);tag=tags.get(b['address']);require(tag and tag['type']==b['type'] and tag['access']==b['access'],'TAG_MISSING','Exact typed contract entry required')
             typ=native_type(q,bind_e);require(typ==b['type'],'TYPE_PRESERVE','Use a donor with the exact intended IEC native type; type enums are not invented')
             require(q.index.number(bind_e.section,'ReadMemType',0)==0 and q.index.number(bind_e.section,'WriteMemType',0)==0 and q.index.number(bind_e.section,'OffsetLength',0)==0,'MEMORY_VARIANT','Offset/indirect binding variants remain read-only')
+            if is_bv:
+                src = address(field(q, bind_e.section, 'ReadVar'))
+                require(b['access'] == 'READ_ONLY' and family(q, bind_e) in ((2,1), (5,1))
+                        and field(q, bind_e.section, 'WriteVar') in ('','None')
+                        and src and src['link'] == profile['link'] and src['station'] == profile['station']
+                        and 'level' not in b and 'constant' not in b,
+                        'BV_BINDING', 'Direct readonly BV donor with matching endpoint required')
+            elif b['address'][0] in 'XYC':
+                require(False, 'BV_BINDING', 'DVP binding requires a qualified BV source')
             for key,link in [('ReadVar','ReadLink'),('WriteVar','WriteLink')]:
-                if address(field(q,bind_e.section,key)):require(q.index.number(bind_e.section,link)==2,'BINDING_LINK','Only source-observed direct native link2 is qualified')
+                if address(field(q,bind_e.section,key)):require(q.index.number(bind_e.section,link)==(1 if is_bv else 2),'BINDING_LINK','Direct native link differs from the source slot')
             require(macro_free(q,bind_e),'MACRO_BINDING','Retargeting macro-bearing objects needs a separately qualified macro contract')
             require(isinstance(b['link'],str) and re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,30}',b['link']) and type(b['station']) is int and 0<=b['station']<=255,'BINDING_SPEC','Explicit native link/station')
             require(b['link']==profile['link'] and b['station']==profile['station'],'BINDING_LINK','Binding differs from reviewed project link/station')
@@ -306,6 +337,7 @@ def build(raw,profile,spec,lookup_sources=None):
         if new!=old:patches.append(Patch(p.section.start,p.end,old,new,'atomic native page owner'))
     if clones:patches.append(Patch(q.index.tail_start,q.index.tail_start,b'',b''.join(b for _,b in clones),'source-derived native page frames'))
     patches+=resource_patches
+    patches.extend(patch for patch, _ in captions.values())
     if background_appends:
         data=b''.join(background_appends);old=q.file.payload[background.length_start:background.blob_start]
         new=b'Size='+str(background.blob_end-background.blob_start+len(data)).encode()+b'\r\n'
@@ -314,12 +346,21 @@ def build(raw,profile,spec,lookup_sources=None):
     require(len(q.file.payload)+sum(len(p.new)-len(p.old) for p in patches)<=128*1024*1024,'PAYLOAD_LIMIT','Native payload exceeds128MiB')
     payload,ledger=apply_spans(q.file.payload,patches);require(restore_spans(payload,ledger)==q.file.payload,'INVERSE','Exact source payload inverse required')
     raw_after=q.file.encode(payload);final=Project(raw_after);validate_references(final)
+    preserved_navigation = []
     for page in final.pages:
         for element in page.elements:
             if family(final,element)==(1,10):
                 target=final.index.number(element.section,'GoToScreenID',0)
-                require(field(final,element.section,'GoToScreenName')==final.index.text(final.page(target).section,'wTextLen','').rstrip('\0'),
-                        'NAVIGATION_NAME','Final active navigation ID/name must match the actual target page')
+                target_name = final.index.text(final.page(target).section,'wTextLen','').rstrip('\0')
+                if field(final,element.section,'GoToScreenName') != target_name:
+                    # A source alias may be stale. Only an untouched BV owner and
+                    # unchanged destination can retain it, with an explicit finding.
+                    eid = final.index.number(element.section, 'nPartsID')
+                    require(is_bv and target in source_page_ids and eid in original_ids.get(page.page_id, set())
+                            and target_name == q.index.text(q.page(target).section, 'wTextLen', '').rstrip('\0')
+                            and element_hash(q, q.element(page.page_id,eid)) == element_hash(final,element),
+                            'NAVIGATION_NAME','New or changed navigation must match the target page')
+                    preserved_navigation.append(dict(page_id=page.page_id, element_id=eid, target_id=target))
     for item in proof:
         if item.get('deleted'):require(all(final.index.number(z.section,'nPartsID')!=item['element_id'] for z in final.page(item['page_id']).elements),'TARGET_READBACK','Deleted source owner still exists')
         if 'new_block_sha256' in item:
@@ -378,6 +419,15 @@ def build(raw,profile,spec,lookup_sources=None):
             write=address(field(final,e.section,'WriteVar'))
             if write:require(write['address'] not in policy.get('forbidden_writes',[]),'RESERVED_WRITE','Forbidden write still present')
     fp=deepcopy(profile);fp['indexed_layout_sha256']=layout_digest(final);fp['reviewed_resources']=map_resources(q,profile,payload,patches)
+    if is_bv:
+        bv.check_profile(final, fp)
+        reread = Walk(final)
+        require(reread.run()['layout'] == fp['reviewed_resources'] and walk.alarm == reread.alarm
+                and walk.captions.keys() == reread.captions.keys(), 'BV_READBACK', 'Resource ownership drift')
+        for key, (a, z, value) in reread.captions.items():
+            start, end, old = walk.captions[key]
+            expected = captions[key][0].new if key in captions else walk.body[start:end]
+            require(reread.body[a:z] == expected, 'BV_READBACK', 'Caption readback differs')
     # Historical closed reconstruction metadata becomes lineage, never a new acceptance claim.
     for key in ('machine_candidate','r06_candidate','r07_candidate','home_native_pilot','r08_clean17','r09_clean17'):
         if key in fp:fp.setdefault('source_lineage',{})[key]=fp.pop(key)
@@ -396,4 +446,4 @@ def build(raw,profile,spec,lookup_sources=None):
             op=operations[0]
             item['page_background_readback']=background_readback(q,background,final,frame,op,item['page_background'])
     profile_check(final,fp)
-    return dict(candidate=raw_after,profile=fp,ledger=ledger,proof=dict(operations=proof,pages=len(final.pages),objects=sum(len(p.elements) for p in final.pages),unowned_objects_exact=unowned,application_auth_globalmacros_exact=True,resource_bytes_exact=not(resource_patches or background_appends),resource_DIB_changes=len(resource_patches),resource_DIB_appends=len(background_appends),exact_inverse=True,native_qualified=False,vendor_compile='NOT_RUN'))
+    return dict(candidate=raw_after,profile=fp,ledger=ledger,proof=dict(operations=proof,pages=len(final.pages),objects=sum(len(p.elements) for p in final.pages),unowned_objects_exact=unowned,application_auth_globalmacros_exact=True,resource_bytes_exact=not(resource_patches or background_appends or captions),alarm_caption_changes=len(captions),preserved_navigation_name_mismatches=preserved_navigation,resource_DIB_changes=len(resource_patches),resource_DIB_appends=len(background_appends),exact_inverse=True,native_qualified=False,vendor_compile='NOT_RUN'))

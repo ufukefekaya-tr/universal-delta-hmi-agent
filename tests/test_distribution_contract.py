@@ -25,18 +25,24 @@ class DistributionContractTests(unittest.TestCase):
             p=self.root/key;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw);return {'path':key,'sha256':mod.digest(raw)}
         rows=[put('LICENSE',b'original neutral test license'),put('README.md',b'original neutral test metadata')]
         for key in mod.SKILL:rows.append(put('skills/delta-hmi/'+key,b'original neutral instruction fixture'))
+        version = b'[project]\nversion="1.2.3"\n'
+        rows.append(put('pyproject.toml', version))
         components={}
         for family in ('dop_b','dop_100'):
             raw=b'# original neutral code fixture\n';key='src/neutral.py';put('components/'+family+'/'+key,raw)
-            components[family]={'files':[{'path':key,'sha256':mod.digest(raw)}]}
+            put('components/'+family+'/pyproject.toml', version)
+            components[family]={'files':[{'path':key,'sha256':mod.digest(raw)},
+                                         {'path':'pyproject.toml','sha256':mod.digest(version)}]}
         rows.append(put('templates/component_files.json',json.dumps({'components':components}).encode()))
-        rows.append(put('templates/releases.lock.json',json.dumps({'dop_b':{'archive':'pinned.zip','sha256':'0'*64,'bytes':1,'linux_archive':'pinned.tar.gz','linux_sha256':'1'*64}}).encode()))
+        rows.append(put('templates/releases.lock.json',json.dumps({'gateway':{'version':'1.2.3'},'dop_100':{'version':'1.2.3'},'skill':{'version':'1.0.0'},'dop_b':{'version':'0.1.0','source_version':'1.2.3','archive':'pinned.zip','sha256':'0'*64,'bytes':1,'linux_archive':'pinned.tar.gz','linux_sha256':'1'*64}}).encode()))
         put('reports/IMPLEMENTATION_MANIFEST.json',json.dumps({'files':rows}).encode())
 
     def test_exact_source_skill_and_tar_readback(self):
         for name in ('source.zip','source.tar.gz'):
             result=mod.build(self.root/'dist'/name)
             self.assertEqual(result['status'],'TWO_FAMILY_FILE_MCP_OFFLINE')
+            versions = json.loads(mod.read_archive(result['path'])['PACKAGE_MANIFEST.json'])['versions']
+            self.assertEqual(versions, dict(gateway='1.2.3', dop_b='1.2.3', dop_100='1.2.3', skill='1.0.0'))
             self.assertEqual(mod.audit(result['path'])['status'],'PASS')
         result=mod.build(self.root/'dist/skill.zip',skill=True)
         self.assertEqual(set(mod.read_archive(result['path'])),{'delta-hmi/'+p for p in mod.SKILL})
@@ -56,7 +62,7 @@ class DistributionContractTests(unittest.TestCase):
             staged=mod.stage_source(self.root/'staged')
             self.assertFalse(any((staged/p.relative_to(self.root)).exists() for p in sentinel))
             component=mod.stage_source(self.root/'component-staged','dop_b')
-            self.assertEqual({p.relative_to(component).as_posix() for p in component.rglob('*') if p.is_file()},{'src/neutral.py'})
+            self.assertEqual({p.relative_to(component).as_posix() for p in component.rglob('*') if p.is_file()},{'src/neutral.py', 'pyproject.toml'})
 
     def test_changed_component_and_hardlinked_reviewed_file_refuse(self):
         p=self.root/'components/dop_b/src/neutral.py';old=p.read_bytes();p.write_bytes(b'changed')

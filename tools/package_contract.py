@@ -16,7 +16,18 @@ GENERATED = {'.git','.agent-state','.local','.venv','__pycache__','build','dist'
 TOP = {'src','docs','prompts','scripts','templates','tests','tools','reports','components','.github','examples','goals','skills','projects'}
 FLAT = {'LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','AGENTS.md','SYSTEM_PROMPT.md','INDEX.md','README.md','CONTRIBUTING.md','SECURITY.md','CHANGELOG.md','pyproject.toml','.gitignore','.gitattributes','MANIFEST.in','requirements.lock'}
 SKILL = {'SKILL.md','references/dop-b.md','references/dop-100.md','compatibility.json','agents/openai.yaml','LICENSE'}
-VERSIONS = dict(gateway='0.4.0',dop_b='0.2.1',dop_100='0.5.0',skill='0.1.0')
+def package_versions(entries):
+    """Use shipped source identities. The bootstrap archive has its own version."""
+    import tomllib
+    pins = document(entries['templates/releases.lock.json'])
+    result = {}
+    for name, prefix in [('gateway', ''), ('dop_b', 'components/dop_b/'), ('dop_100', 'components/dop_100/')]:
+        version = tomllib.loads(entries[prefix+'pyproject.toml'].decode('utf8'))['project']['version']
+        if version != pins[name].get('source_version', pins[name]['version']):
+            raise ValueError('Source version differs from release lock: '+name)
+        result[name] = version
+    result['skill'] = pins['skill']['version']
+    return result
 MAX_ARCHIVE=256*1024*1024
 MAX_TAR=256*1024*1024
 MAX_DIRECTORY=4*1024*1024
@@ -150,7 +161,7 @@ def build(output,archive=None,linux_archive=None,skill=False):
             raw=no_links(path).read_bytes()
             if digest(raw)!=lock[pin] or (size and len(raw)!=lock[size]):raise ValueError('Pinned backend archive mismatch')
             entries['bundles/'+lock[key]]=raw
-    manifest=dict(scope='TWO_FAMILY_FILE_MCP_OFFLINE',versions=VERSIONS,files=[dict(path=p,sha256=digest(raw),bytes=len(raw)) for p,raw in sorted(entries.items())])
+    manifest=dict(scope='TWO_FAMILY_FILE_MCP_OFFLINE',versions=package_versions(entries),files=[dict(path=p,sha256=digest(raw),bytes=len(raw)) for p,raw in sorted(entries.items())])
     entries['PACKAGE_MANIFEST.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     return dict(write_archive(output,entries),status=manifest['scope'])
 
@@ -160,7 +171,7 @@ def audit(path):
         if set(entries)!={'delta-hmi/'+p for p in SKILL} or any(raw!=approved['skills/'+p] for p,raw in entries.items()):raise ValueError('Wrong skill members/prefix/bytes')
     else:
         manifest=document(entries['PACKAGE_MANIFEST.json']);rows=manifest['files']
-        if manifest.get('scope')!='TWO_FAMILY_FILE_MCP_OFFLINE' or manifest.get('versions')!=VERSIONS:raise ValueError('Archive scope/version mismatch')
+        if manifest.get('scope')!='TWO_FAMILY_FILE_MCP_OFFLINE' or manifest.get('versions')!=package_versions(approved):raise ValueError('Archive scope/version mismatch')
         if len(rows)!=len({r['path'].casefold() for r in rows}) or set(entries)!={r['path'] for r in rows}|{'PACKAGE_MANIFEST.json'}:raise ValueError('Manifest membership mismatch')
         if any(digest(entries[r['path']])!=r['sha256'] or len(entries[r['path']])!=r['bytes'] for r in rows):raise ValueError('Manifest content mismatch')
         extra=set(entries)-set(approved)-{'PACKAGE_MANIFEST.json'};lock=document(approved['templates/releases.lock.json'])['dop_b']

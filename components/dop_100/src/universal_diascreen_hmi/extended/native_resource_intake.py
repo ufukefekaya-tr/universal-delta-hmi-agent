@@ -21,7 +21,14 @@ HISTORY=set('HistoryCtrlAddrContinue HistorySamplingVar HistoryClearVar HistoryS
 DEVICE={'EnableDownload','DisplayLength','DisplayFormat'}
 
 
+from . import bv
+
 def target(q):
+    if bv.is_bv(q):
+        bv.endpoint(q)
+        require(not q.index.unqualified_records and q.index.stop_reason=='resource:SubMacro',
+                'RESOURCE_INDEX','Qualified BV prefix and SubMacro tail required')
+        return
     require(q.index.scalar(q.app,'ModelName')=='268502788'
             and q.index.number(q.app,'PanelResWidth')==800 and q.index.number(q.app,'PanelResHeight')==480
             and q.index.scalar(q.app,'Version')=='6.6.2.48' and q.index.scalar(q.app,'NewVersion')=='6.6.2.48'
@@ -33,6 +40,9 @@ def target(q):
 
 class Walk:
     def __init__(self,q):
+        self.alarm = {}
+        self.captions = {}
+        self.bv = bv.is_bv(q)
         target(q);self.q=q;self.body=q.file.payload;self.pos=q.index.tail_start
         self.owner=None;self.ordinal=-1;self.seen={};self.counts=Counter();self.frames=[];self.sram=None
         self.header_start=None
@@ -112,6 +122,8 @@ class Walk:
     def field(self,start,key,value):
         require(self.owner is not None and key not in self.seen,'RESOURCE_DUPLICATE','Duplicate or unowned resource record')
         kind=self.field_kind(key,value);self.seen[key]=value;self.counts[self.owner]+=1
+        if self.bv and self.owner == 'Alarm' and kind == 'scalar':
+            self.alarm[key] = value
         if kind=='wide':
             amount=integer(value);_,blob=self.take(amount)
             if amount:
@@ -119,6 +131,11 @@ class Walk:
                 try:blob[:-2].decode('utf-16-le','strict')
                 except UnicodeDecodeError:require(False,'RESOURCE_UTF16','Malformed UTF16 resource text')
                 self.crlf()
+                if self.bv and self.owner == 'Alarm' and key.startswith('wMessageLen'):
+                    require(re.fullmatch(r'wMessageLen[0-9]{3,6}-[0-9]{3}', key),
+                            'BV_ALARM_TEXT', 'Unknown alarm caption owner')
+                    require(len(self.captions) < 8192 and amount <= 8192, 'BV_ALARM_LIMIT', 'Alarm caption limit')
+                    self.captions[key] = (start, self.pos, blob[:-2].decode('utf-16-le'))
         elif kind=='bank':
             amount=integer(value);blob_start,blob=self.take(amount);self.crlf()
             self.frames.append(dict(section=self.owner,header_start=self.header_start,
@@ -150,9 +167,14 @@ class Walk:
 def inspect_banks(service,candidate_sha256):
     service.project_creation.engine();service._loaded();hash_value(candidate_sha256)
     require(candidate_sha256==sha(service.current),'CANDIDATE_HASH','Wrong native resource candidate')
-    result=Walk(service._project()).run();profile=deepcopy(service.current_profile)
+    q=service._project()
+    walk=Walk(q)
+    result=walk.run();profile=deepcopy(service.current_profile)
+    if bv.is_bv(q):
+        bv.check_profile(q, profile)
+        result['alarm_table'] = bv.alarm_table(q, walk)
     profile['reviewed_resources']=result['layout']
     return dict(candidate_sha256=candidate_sha256,**result,resource_profile=profile,
         resource_profile_sha256=sha(canonical(profile)),native_file_written=False,
         native_qualified=False,vendor_compile='NOT_RUN',
-        scope='PICTURE_BACKGROUND_BYTE_OWNERSHIP_ONLY; no alarm/tag/SRAM semantics or vendor acceptance')
+        scope='Picture and background framing. BV includes contiguous alarm file readback when indicated. Vendor acceptance remains separate.')

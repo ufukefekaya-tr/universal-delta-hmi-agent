@@ -1,16 +1,16 @@
 {
   "schema": "delta.hmi.source-release.v1",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "files": [
     {
       "path": "__init__.py",
-      "sha256": "9c174a85806daebb4a7758ab3c5a04b8e4e699a287750362050d0c96dee8d5ea",
+      "sha256": "7a4e492e773198d8aeb91b63ed70762f4466f3802fc6629fb2dc002688b5b35a",
       "bytes": 111
     },
     {
       "path": "cli.py",
-      "sha256": "4a3a4dbd7bafba3ceef3aadf9999bf5261c3647bb77e29627e1fab57e5b0bc02",
-      "bytes": 10399
+      "sha256": "d765df6a8dffeb6b02d588faea161e1872c41810ba17f28da9314946aff0bcd4",
+      "bytes": 10445
     },
     {
       "path": "contracts.py",
@@ -31,6 +31,11 @@
       "path": "extended/__init__.py",
       "sha256": "2d10750f1f0e23d3aa56b2def40eafff5313f7f2cc7481d6eeb15dbcff2c816d",
       "bytes": 86
+    },
+    {
+      "path": "extended/bv.py",
+      "sha256": "ade3785d623d0ce601e986c9fbb596094a4cfa741c6aa90d6c3f682b9fa49e63",
+      "bytes": 5414
     },
     {
       "path": "extended/catalog.py",
@@ -59,13 +64,13 @@
     },
     {
       "path": "extended/hmi4_bootstrap.py",
-      "sha256": "530e9a0e5772b46ef818aa7434382e2caf42ca5c924d2170cba2943e33615543",
+      "sha256": "71596372cb69bdba15fff0794ea19edf23c75d80d13bfd75075fe8456e053a79",
       "bytes": 3350
     },
     {
       "path": "extended/hmi4_inspect.py",
-      "sha256": "eda2c3ce8aa2f1738005054c061a8d10a42335b8ea78ba4736cfb737abc86830",
-      "bytes": 15770
+      "sha256": "1931487653bfa2e88656e8860eb67e6ac40767ebbc7db23b69879f23eec6e066",
+      "bytes": 17095
     },
     {
       "path": "extended/hmi4_registry.py",
@@ -74,13 +79,13 @@
     },
     {
       "path": "extended/hmi4_service.py",
-      "sha256": "aa1806cc83de2cb174b64ee1d8ecaff5f9bc9da3385113eb6c380d5f39f6639e",
-      "bytes": 33734
+      "sha256": "0b12725277f7c98e2526cd2a1c7bcb3dcd20c0b9e3688fa517996a93986cd727",
+      "bytes": 34549
     },
     {
       "path": "extended/hmi4_transaction.py",
-      "sha256": "2130ef37bc86a662b072d22e8ec02d271fd64e5fa03901d1ea74aa8e10399871",
-      "bytes": 38089
+      "sha256": "c8eaf19aea14791f3bf3161599ea6f92888026376bc9ed7831b8591b55b02c6c",
+      "bytes": 41449
     },
     {
       "path": "extended/hmi4_visual.py",
@@ -94,13 +99,13 @@
     },
     {
       "path": "extended/native_index.py",
-      "sha256": "9323ca8d29945d2516b70589961c55e63280bf73761ec2ba49820f198d5a9afb",
-      "bytes": 22199
+      "sha256": "7369004c4cf51a04623093cb058c5867bc3d8a30b4f8fced5ab75ab8a3b33eb0",
+      "bytes": 23248
     },
     {
       "path": "extended/native_resource_intake.py",
-      "sha256": "1f6f497f91cf4506d3f328cb979c092d990c7fbec67315e72fa1823fbc4018a4",
-      "bytes": 10241
+      "sha256": "847cc902a18c355ed093842705894d3bcf46f149cf30a62731c8ea92cdb47735",
+      "bytes": 11302
     },
     {
       "path": "extended/neutral_screens.py",
@@ -124,8 +129,8 @@
     },
     {
       "path": "extended/source_intake.py",
-      "sha256": "7e49f2a4071885b7e889793c1e530ad41c5e3824f8b0509eee21d4933d75339b",
-      "bytes": 2620
+      "sha256": "27fe4bb5595c4a7946376f7e89706fbed1ccb80b7755673781c03d90f10b8459",
+      "bytes": 2710
     },
     {
       "path": "extended/state_fill.py",
@@ -149,8 +154,8 @@
     },
     {
       "path": "extended/tool_support.py",
-      "sha256": "3748d73913b44917ed18f92a1608cdac72e46aabd919acef7db23e076cac2616",
-      "bytes": 2615
+      "sha256": "31fb27a62c4644fc8b8da5c087ea1f2cc1c3be7989a4df654f0943d8853a4cfd",
+      "bytes": 2639
     },
     {
       "path": "extended/transport.py",

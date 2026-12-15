@@ -46,7 +46,22 @@ def materialize_internal_links(root):
                 shutil.copy2(target, path)
 
 
+def verify_installed_source(package, family, entries):
+    """Reject incomplete, stale or unexpected Python modules before pinning a runtime."""
+    prefix = f'components/{family}/src/{package.name}/'
+    expected = {p[len(prefix):]: hashlib.sha256(raw).hexdigest()
+                for p, raw in entries.items() if p.startswith(prefix) and p.endswith('.py')}
+    actual = {p.relative_to(package).as_posix(): digest(p) for p in package.rglob('*.py')}
+    if not expected or actual != expected:
+        raise ValueError(f'Installed {family} code differs from reviewed source')
+    if family == 'dop_100':
+        key = 'extended/RELEASE_MANIFEST.json'
+        if (package / key).read_bytes() != entries[prefix + key]:
+            raise ValueError('DIAScreen manifest differs from reviewed source')
+
+
 def main():
+    reviewed = _contract.source_entries()
     base = ROOT / '.local'
     backends = {name: base / 'backends' / name for name in ('dop_b', 'dop_100')}
     config_file = base / 'gateway.json'
@@ -67,6 +82,15 @@ def main():
     with tempfile.TemporaryDirectory(prefix='gateway-build-',dir=base) as scratch:
         staged=_contract.stage_source(Path(scratch)/'source')
         run(gateway_python,'-I','-B','-m','pip','install','--no-deps','--no-build-isolation','--no-index',staged)
+
+    # The historical DOP-B bundle supplies Python, dependencies and notices.
+    # Replace its old wheel only inside this fresh installation.
+    with tempfile.TemporaryDirectory(prefix='dop-b-build-', dir=base) as scratch:
+        staged = _contract.stage_source(Path(scratch) / 'source', 'dop_b')
+        run(python, '-I', '-B', '-m', 'pip', 'install', '--no-index',
+            '--find-links', dop_b / 'wheelhouse', 'setuptools==84.0.0')
+        run(python, '-I', '-B', '-m', 'pip', 'install', '--no-deps', '--no-index',
+            '--no-build-isolation', '--force-reinstall', staged)
 
     # Each family receives its own interpreter, stdlib and site-packages.
     dia = backends['dop_100']
@@ -91,6 +115,7 @@ def main():
             f'import {module},pathlib; print(pathlib.Path({module}.__file__).parent)'], text=True).strip())
         if not package.resolve().is_relative_to(backend.resolve()):
             raise ValueError('Backend package escaped its installation')
+        verify_installed_source(package, name, reviewed)
         roots = {key: base / 'families' / name / key for key in ('workspace', 'profiles', 'state')}
         for path in roots.values():
             path.mkdir(parents=True, exist_ok=False)

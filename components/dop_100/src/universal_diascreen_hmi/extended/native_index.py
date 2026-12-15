@@ -211,6 +211,21 @@ class NativeIndex:
                 pos = default_end + 2
                 current.tokens.append(Token(begin, pos, key, value, kind='opaque'))
                 continue
+            # Alarm-history point size is a scalar only for this observed BV record.
+            if key == 'FieldFontSize' and current.name == 'Element':
+                app = self.sections[0]
+                if (app.name == 'Application' and value == b'12'
+                        and all(self.scalar(app, k, '') == v for k, v in (
+                            ('Version', '6.6.2.48'), ('NewVersion', '6.6.2.48'),
+                            ('ModelName', '268502787'), ('PanelName', 'DOP-107BV 65536 Colors')))
+                        and self.scalar(current, 'Type', '') == '11'
+                        and self.scalar(current, 'SubType', '') == '1'
+                        and current.one(key, optional=True) is None
+                        and current.tokens and current.tokens[-1].key == 'MaxItemCount'
+                        and current.tokens[-1].value == b'1000'
+                        and body.startswith(b'FunctionKeyW=60\r\n', pos)):
+                    current.tokens.append(Token(begin, pos, key, value))
+                    continue
             # Literal point-size owner observed on native6.6.2.48 Type3/SubType1.
             # Other versions/sections/families retain the unknown-frame boundary.
             gauge_font = (key == 'ScaleFontSize' and current.name == 'Element'

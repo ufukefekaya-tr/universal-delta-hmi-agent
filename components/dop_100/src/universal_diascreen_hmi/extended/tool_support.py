@@ -16,7 +16,7 @@ def record(name):
     elif name in TEMPLATES:
         row.update(support_level='QUALIFIED_HOST_TEMPLATE_FILE_SERVICE',boundary='Exact host-owned neutral seed/profile/review; byte copy or stock-frame derivation, not vendor construction or model conversion')
     elif name=='inspect_native_resource_banks':
-        row.update(boundary='Closed DOP-107EV native6.6.2.48 framing; not semantic alarm/history/tag support')
+        row.update(boundary='Closed DOP-107EV/BV native6.6.2.48 framing. BV supports indexed alarm captions on a contiguous M table.')
     elif name=='inspect_target_configuration':
         row.update(boundary='Actual Application readback separate from declared metadata; no template catalog or running IDE required')
     elif name in ('validate_register_contract','verify_symbol_contract'):

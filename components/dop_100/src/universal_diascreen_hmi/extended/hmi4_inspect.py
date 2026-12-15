@@ -3,6 +3,7 @@
 from decimal import Decimal,InvalidOperation
 import re
 from .hmi4_bootstrap import *
+from . import bv
 NATIVE_FIELDS=('Type','SubType','X','Y','Width','Height','Style','nPartsID','ReadVar','WriteVar','ReadLink','WriteLink','MemLen','MemFmt','ReadMemType','WriteMemType','Level','GainValue','OffsetValue','DotNum','IntNum','MinValue','MaxValue','HiWordFirst','HiDwordFirst','Order','Variation','VisibleLink','VisibleVar','VisibleCondition','InterLockVar','InterLockLevel','InterLockViewMode','TriggerVar','ReadOffsetVar','WriteOffsetVar','GoToScreenID','GoToScreenName','SetValue','EventID','SetLowSecurity','ScaleFontSize','ScaleFontColor','ScaleColor','ScaleDock','ScaleWidth','ScaleStyle','MainScale','SubScale')
 def dec(x):
     require(isinstance(x,(str,int)) and not isinstance(x,bool),'DECIMAL','Exact decimal string/integer required')
@@ -13,7 +14,7 @@ def element_hash(q,e):return sha(q.file.payload[e.section.start:e.end])
 def field(q,s,k,default=''):return q.index.scalar(s,k,default)
 def family(q,e):return q.index.number(e.section,'Type'),q.index.number(e.section,'SubType')
 def address(v):
-    m=re.fullmatch(r'\{([^{}]+)\}([0-9]+)@([MD][0-9]+)',v or '')
+    m=re.fullmatch(r'\{([^{}]+)\}([0-9]+)@([MDXYC][0-9]+)',v or '')
     return dict(link=m[1],station=int(m[2]),address=m[3]) if m else None
 def native_type(q,e):
     t,sub=family(q,e);s=e.section
@@ -40,6 +41,8 @@ def inventory(q,profile,page_id=None):
     require(not q.index.unqualified_records and (q.index.stop_reason=='end' or q.index.stop_reason.startswith('resource:')),'INDEX_INCOMPLETE','Partial native page counts are not a complete inventory')
     return dict(candidate_sha256=sha(q.file.original),model=q.metadata(),pages=len(q.pages),objects=sum(len(p.elements) for p in q.pages),coverage=dict(stop_reason=q.index.stop_reason,indexed_bytes=q.index.tail_start,opaque_bytes=len(q.file.payload)-q.index.tail_start,unqualified_records=len(q.index.unqualified_records)),items=[row(q,p,e) for p in pages for e in p.elements],native_qualified=False,vendor_compile='NOT_RUN')
 def endpoint(q):
+    if bv.is_bv(q):
+        return bv.endpoint(q)
     n=q.index.number(q.app,'PLCIP1')&0xffffffff
     return dict(ip='.'.join(str(n>>s&255) for s in (24,16,8,0)),port=q.index.number(q.app,'PLCPort1'),station=q.index.number(q.app,'DefPLCStationNr1'),driver=field(q,q.app,'ControllerName1'),native_version=field(q,q.app,'Version'),runtime_test='NOT_RUN')
 def navigation(q):
@@ -64,7 +67,18 @@ def contract_rows(contract):
         require(isinstance(t,dict) and all(k in t for k in ('address','type','words','access')),'TAG','Typed address/width/access required')
         allowed={'tag','address','type','words','access','level','HiWordFirst','HiDwordFirst','enum','numeric_input'}
         require(set(t)<=allowed,'TAG_FIELD_UNQUALIFIED','Unsupported tag constraint/metadata; use explicit numeric_input fields for native gain/range/format')
-        adr=t['address'];require(isinstance(adr,str) and re.fullmatch('[MD][0-9]+',adr) and adr not in out,'TAG_DUPLICATE','Unique explicit M/D register required')
+        adr = t['address']
+        require(isinstance(adr,str) and adr not in out, 'TAG_DUPLICATE', 'Unique register required')
+        if re.fullmatch(r'[XY][0-7]{1,3}|C[0-9]{1,3}', adr):
+            counter = adr.startswith('C')
+            require(contract.get('model') == 'DOP-107BV' and t['access'] == 'READ_ONLY'
+                    and type(t['words']) is int and not set(t) - {'tag','address','type','words','access'}
+                    and ((counter and t['type'] == 'UDINT_OR_DWORD' and t['words'] == 2)
+                         or (not counter and t['type'] == 'BOOL' and t['words'] == 0)),
+                    'BV_TAG', 'BV readonly X/Y BOOL or C unsigned two-word view required')
+            out[adr] = t
+            continue
+        require(re.fullmatch('[MD][0-9]+',adr),'ADDRESS_SPACE','Unsupported address space')
         require(t['type'] in ('BOOL','INT','DINT','REAL'),'TYPE_NOT_IMPLEMENTED','Native BOOL/INT/DINT/REAL only; other logical types remain unsupported')
         require(t['words']==(0 if t['type']=='BOOL' else 1 if t['type']=='INT' else 2),'TAG_WIDTH','Wrong native word width')
         require(t['access'] in ('READ_ONLY','HMI_WRITE','PARAMETER_EDIT'),'TAG_ACCESS','Explicit supported access required')
@@ -85,6 +99,13 @@ def check_binding(q,e,contract,tag_address=None):
         if b is None:continue
         if tag_address is not None and b['address']!=tag_address:continue
         t=tags.get(b['address']);require(t is not None,'TAG_MISSING','Binding missing from exact typed contract')
+        if b['address'][0] in 'XYC':
+            ep = bv.endpoint(q)
+            require(role == 'read' and b['link'] == ep['link'] and b['station'] == ep['station']
+                    and field(q,s,'WriteVar') in ('','None') and q.index.number(s,'ReadLink',-1)==1
+                    and family(q,e) == ((5,1) if b['address'].startswith('C') else (2,1))
+                    and all(q.index.number(s,k,0)==0 for k in ('ReadMemType','OffsetLength')),
+                    'BV_BINDING','Direct read-only file view required')
         if family(q,e)==(2,1) and q.index.number(s,'MemLen',-1)==1:
             from .word_lamp import audit
             require(role=='read','WORD_LAMP_BINDING','WORD view cannot receive native write acceptance')
@@ -121,6 +142,8 @@ def check_binding(q,e,contract,tag_address=None):
     return result
 def audit_contract(q,contract,contract_sha256,require_all=False,lookup_markers=()):
     hash_value(contract_sha256);require(sha(canonical(contract))==contract_sha256,'CONTRACT_HASH','Contract hash differs');tags=contract_rows(contract)
+    if any(k[0] in 'XYC' for k in tags):
+        bv.endpoint(q)
     rows=[];seen=set();preserved_visibility=[]
     for p in q.pages:
         for e in p.elements:

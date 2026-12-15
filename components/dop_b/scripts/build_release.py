@@ -14,7 +14,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.2.1'
+VERSION = '0.2.3'
 STAMP = (2026, 1, 1, 0, 0, 0)
 SOURCE_DIRS = ('src', 'profiles', 'templates', 'scripts', 'docs', 'prompts', 'tools', 'tests', 'kaizen', 'reports/headless', 'reports/public_release', 'licenses')
 SOURCE_FILES = ('AGENTS.md', 'SYSTEM_PROMPT.md', 'INDEX.md', 'README.md', 'pyproject.toml',

@@ -13,13 +13,15 @@ def complete_prefix(q):
 def intake(raw,source_sha256,expected_link,expected_station):
     hash_value(source_sha256);require(sha(raw)==source_sha256,'SOURCE_HASH','Exact current snapshot hash required')
     q=complete_prefix(Project(raw));require(q.pages,'SOURCE_PAGES','A source with existing pages is required')
+    from . import bv
+    slot = 0 if bv.is_bv(q) else 1
     require(isinstance(expected_link,str) and re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,30}',expected_link)
-        and q.index.scalar(q.app,'CommName1','')==expected_link,'SOURCE_LINK','Expected link differs from actual native communication name')
+        and q.index.scalar(q.app,f'CommName{slot}','')==expected_link,'SOURCE_LINK','Expected link differs from actual native communication name')
     require(type(expected_station) is int and 0<=expected_station<=255
-        and q.index.number(q.app,'DefPLCStationNr1')==expected_station,'SOURCE_STATION','Expected station differs from native readback')
+        and q.index.number(q.app,f'DefPLCStationNr{slot}')==expected_station,'SOURCE_STATION','Expected station differs from native readback')
     resources=Walk(q).run()  # Closed, counted version/model-specific walk through END.
     profile=dict(schema_version=1,family='diascreen-dop100',panel=dict(width=800,height=480),
-        model_name='268502788',application_versions=['6.6.2.48'],link=expected_link,station=expected_station,
+        model_name=q.index.scalar(q.app,'ModelName'),application_versions=['6.6.2.48'],link=expected_link,station=expected_station,
         reviewed_index_ack=True,indexed_layout_sha256=layout_digest(q),reviewed_resources=resources['layout'],
         native_source_origin=dict(source_sha256=source_sha256,scope='COMPLETE_INDEX_AND_COUNTED_RESOURCE_FRAMING_ONLY',
             vendor_qualified=False,semantics_imported_from_prior_profile=False))
